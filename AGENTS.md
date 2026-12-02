@@ -196,6 +196,8 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
 - **Mọi file mã nguồn đặt tên theo dạng `kebab-case`** (ví dụ: `user-card.tsx`, `related-categories.tsx`, `use-auth.ts`, `format-date.ts`, `auth.constant.ts`).
 - Tên React component bên trong file vẫn đặt theo `PascalCase` (ví dụ `function UserCard()` trong `user-card.tsx`), custom hook đặt theo `camelCase` bắt đầu bằng `use` (ví dụ `useAuth` trong `use-auth.ts`).
 - **File đặt đúng thư mục đúng chức năng** (tạo mới khi dự án cần, không để lẫn lộn):
+  - `src/providers/`: toàn bộ các Provider bọc ứng dụng (ví dụ `antd.tsx`, `react-query.tsx`, `auth.tsx`, `router.tsx`). **Không viết cấu hình Provider trực tiếp trong `src/main.tsx` hay `src/app.tsx`** — mỗi Provider tách thành 1 file riêng theo `kebab-case` (`rfce`, `export default`) trong `src/providers/` rồi bọc ở entry point.
+  - `src/layouts/`: các khung bố cục dùng chung (ví dụ `cms-layout.tsx`, `auth-layout.tsx`).
   - `src/pages/`: các trang (route-level views).
   - `src/components/`: UI component tái sử dụng (mỗi component 1 file `.tsx`).
   - `src/hooks/`: custom React hooks dùng chung (`use-*.ts`).
@@ -204,6 +206,39 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
   - `src/types/`: interface/type dùng chung (`*.type.ts`).
   - `src/services/`: tầng gọi API / tích hợp bên ngoài (`*.service.ts`).
 - **Linter enforce:** `unicorn/filename-case: ["error", { "case": "kebabCase" }]`.
+
+**❌ Không được — viết thẳng cấu hình Provider vào `src/main.tsx`:**
+```tsx
+// src/main.tsx
+<StyleProvider layer>
+  <ConfigProvider theme={{ token: { fontFamily: '...' } }} locale={viVN}>
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  </ConfigProvider>
+</StyleProvider>
+```
+
+**✅ Đúng — tách từng Provider ra `src/providers/`:**
+```tsx
+// src/providers/antd.tsx
+function AntdProvider({ children }: PropsWithChildren) {
+  return (
+    <StyleProvider layer>
+      <ConfigProvider theme={antdTheme} locale={viVN}>
+        <AntdApp>{children}</AntdApp>
+      </ConfigProvider>
+    </StyleProvider>
+  )
+}
+
+export default AntdProvider
+
+// src/main.tsx
+<AntdProvider>
+  <App />
+</AntdProvider>
+```
 
 ---
 
