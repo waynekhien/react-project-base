@@ -1,10 +1,11 @@
 import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
+import { Suspense } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import PageLoading from '../components/page-loading.tsx'
 import { LAYOUT_CONFIG, LAYOUT_ROUTE_CONFIG } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
 import {
-  createProLayoutFooter,
   renderProLayoutBreadcrumbItem,
   renderProLayoutMenuItem,
 } from '../lib/pro-layout.ts'
@@ -14,8 +15,6 @@ import { setSidebarCollapsed } from '../store/slices/ui.slice.ts'
 const MENU_SETTINGS: ProLayoutProps['menu'] = {
   locale: false,
 }
-
-const renderMainFooter = createProLayoutFooter(LAYOUT_CONFIG.COPYRIGHT)
 
 function MainLayout() {
   const location = useLocation()
@@ -40,9 +39,11 @@ function MainLayout() {
       onMenuHeaderClick={() => navigate(ROUTES.HOME)}
       menuItemRender={renderProLayoutMenuItem}
       itemRender={renderProLayoutBreadcrumbItem}
-      footerRender={renderMainFooter}
+      footerRender={false}
     >
-      <Outlet />
+      <Suspense fallback={<PageLoading />}>
+        <Outlet />
+      </Suspense>
     </ProLayout>
   )
 }

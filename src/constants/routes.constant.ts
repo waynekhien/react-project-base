@@ -1,4 +1,4 @@
 export const ROUTES = {
   HOME: '/',
-  TEST_ROUTER: '/test-router',
+  SETTINGS: '/settings',
 } as const

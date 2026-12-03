@@ -1,6 +1,6 @@
 import { Button, Result } from 'antd'
 import { Link } from 'react-router-dom'
-import { ROUTES } from '../constants/routes.constant.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
 
 function NotFoundPage() {
   return (

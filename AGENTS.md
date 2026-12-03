@@ -199,7 +199,11 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
   - `src/providers/`: toàn bộ các Provider bọc ứng dụng (ví dụ `antd.tsx`, `react-query.tsx`, `redux.tsx`, `router.tsx`). **Không viết cấu hình Provider trực tiếp trong `src/main.tsx` hay `src/app.tsx`** — mỗi Provider tách thành 1 file riêng theo `kebab-case` (`rfce`, `export default`) trong `src/providers/` rồi bọc ở entry point.
   - `src/store/`: cấu hình Redux Toolkit (`index.ts`, `hooks.ts`, `slices/*.slice.ts`).
   - `src/layouts/`: các khung bố cục dùng chung (ví dụ `cms-layout.tsx`, `auth-layout.tsx`).
-  - `src/pages/`: các trang (route-level views).
+  - `src/pages/`: các trang (route-level views), **tổ chức theo thư mục từng phân hệ/route và đặt tên file khớp đường dẫn (không thêm hậu tố `-page`)**. Trang chính và các trang con liên quan đặt chung trong cùng thư mục của phân hệ đó:
+    - Route `/` -> `src/pages/home/home.tsx`
+    - Route `/settings` -> `src/pages/settings/settings.tsx`
+    - Route `/users` & `/users/:id` -> `src/pages/users/users.tsx` và `src/pages/users/user-detail.tsx`
+    - Route `*` (404) -> `src/pages/not-found/not-found.tsx`
   - `src/components/`: UI component tái sử dụng (mỗi component 1 file `.tsx`).
   - `src/hooks/`: custom React hooks dùng chung (`use-*.ts`).
   - `src/lib/` hoặc `src/utils/`: helper/utility thuần, client cấu hình (API client, formatter...).

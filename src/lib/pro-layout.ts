@@ -1,11 +1,9 @@
-import { DefaultFooter } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import { Link } from 'react-router-dom'
 
 type MenuItemRender = Exclude<NonNullable<ProLayoutProps['menuItemRender']>, false>
 type BreadcrumbItemRender = NonNullable<ProLayoutProps['itemRender']>
-type FooterRender = Exclude<NonNullable<ProLayoutProps['footerRender']>, false>
 
 export const renderProLayoutMenuItem: MenuItemRender = (item, defaultDom) => {
   if (item.isUrl || !item.path) {
@@ -22,8 +20,4 @@ export const renderProLayoutBreadcrumbItem: BreadcrumbItemRender = (route, _para
   }
 
   return createElement(Link, { to: route.path }, route.title)
-}
-
-export function createProLayoutFooter(copyright: string): FooterRender {
-  return () => createElement(DefaultFooter, { copyright })
 }

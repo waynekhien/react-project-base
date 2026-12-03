@@ -1,4 +1,4 @@
-import { CompassOutlined, HomeOutlined } from '@ant-design/icons'
+import { HomeOutlined, SettingOutlined } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import { ROUTES } from './routes.constant.ts'
@@ -10,7 +10,6 @@ export const LAYOUT_CONFIG = {
   SIDER_WIDTH: 240,
   FIXED_HEADER: true,
   FIX_SIDERBAR: true,
-  COPYRIGHT: 'React Project Base',
 } as const
 
 export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
@@ -22,9 +21,9 @@ export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
       icon: createElement(HomeOutlined),
     },
     {
-      path: ROUTES.TEST_ROUTER,
-      name: 'Test Router',
-      icon: createElement(CompassOutlined),
+      path: ROUTES.SETTINGS,
+      name: 'Cài đặt',
+      icon: createElement(SettingOutlined),
     },
   ],
 }
