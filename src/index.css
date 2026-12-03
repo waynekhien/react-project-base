@@ -7,3 +7,22 @@
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
+
+@layer base {
+  body {
+    color: #111827;
+    font-weight: 500;
+  }
+}
+
+@layer components {
+  .ant-menu .ant-menu-item,
+  .ant-menu .ant-menu-submenu-title {
+    font-weight: 500;
+  }
+
+  .ant-menu .ant-menu-item-selected,
+  .ant-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
+    font-weight: 600;
+  }
+}

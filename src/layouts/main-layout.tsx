@@ -3,7 +3,11 @@ import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import PageLoading from '../components/page-loading.tsx'
-import { LAYOUT_CONFIG, LAYOUT_ROUTE_CONFIG } from '../constants/layout.constant.ts'
+import {
+  LAYOUT_CONFIG,
+  LAYOUT_ROUTE_CONFIG,
+  LAYOUT_TOKEN,
+} from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
 import {
   renderProLayoutBreadcrumbItem,
@@ -31,6 +35,7 @@ function MainLayout() {
       siderWidth={LAYOUT_CONFIG.SIDER_WIDTH}
       fixedHeader={LAYOUT_CONFIG.FIXED_HEADER}
       fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
+      token={LAYOUT_TOKEN}
       menu={MENU_SETTINGS}
       route={LAYOUT_ROUTE_CONFIG}
       location={{ pathname: location.pathname }}
