@@ -1,0 +1,50 @@
+import { ProLayout } from '@ant-design/pro-components'
+import type { ProLayoutProps } from '@ant-design/pro-components'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { LAYOUT_CONFIG, LAYOUT_ROUTE_CONFIG } from '../constants/layout.constant.ts'
+import { ROUTES } from '../constants/routes.constant.ts'
+import {
+  createProLayoutFooter,
+  renderProLayoutBreadcrumbItem,
+  renderProLayoutMenuItem,
+} from '../lib/pro-layout.ts'
+import { useAppDispatch, useAppSelector } from '../store/hooks.ts'
+import { setSidebarCollapsed } from '../store/slices/ui.slice.ts'
+
+const MENU_SETTINGS: ProLayoutProps['menu'] = {
+  locale: false,
+}
+
+const renderMainFooter = createProLayoutFooter(LAYOUT_CONFIG.COPYRIGHT)
+
+function MainLayout() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const sidebarCollapsed = useAppSelector((state) => state.ui.sidebarCollapsed)
+
+  return (
+    <ProLayout
+      className="min-h-screen"
+      title={LAYOUT_CONFIG.TITLE}
+      layout={LAYOUT_CONFIG.LAYOUT_MODE}
+      navTheme={LAYOUT_CONFIG.NAV_THEME}
+      siderWidth={LAYOUT_CONFIG.SIDER_WIDTH}
+      fixedHeader={LAYOUT_CONFIG.FIXED_HEADER}
+      fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
+      menu={MENU_SETTINGS}
+      route={LAYOUT_ROUTE_CONFIG}
+      location={{ pathname: location.pathname }}
+      collapsed={sidebarCollapsed}
+      onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
+      onMenuHeaderClick={() => navigate(ROUTES.HOME)}
+      menuItemRender={renderProLayoutMenuItem}
+      itemRender={renderProLayoutBreadcrumbItem}
+      footerRender={renderMainFooter}
+    >
+      <Outlet />
+    </ProLayout>
+  )
+}
+
+export default MainLayout
