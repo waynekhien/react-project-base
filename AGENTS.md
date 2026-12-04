@@ -209,6 +209,7 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
   - `src/hooks/`: custom React hooks dùng chung (`use-*.ts`).
   - `src/lib/` hoặc `src/utils/`: helper/utility thuần, client cấu hình (API client, formatter...).
   - `src/constants/`: hằng số dùng chung (`*.constant.ts`).
+  - `src/schemas/`: schema validation dùng chung bằng Zod (`*.schema.ts`).
   - `src/types/`: interface/type dùng chung (`*.type.ts`).
   - `src/services/`: tầng gọi API / tích hợp bên ngoài (`*.service.ts`).
 - **Linter enforce:** `unicorn/filename-case: ["error", { "case": "kebabCase" }]`.
@@ -260,4 +261,5 @@ export default AntdProvider
 - **Theming & Semantic Tokens (Tailwind v4 + Ant Design):** [.agents/rules/theming.md](./.agents/rules/theming.md) — *Bắt buộc dùng semantic tokens (`bg-surface`, `text-foreground`, `border-default`, `bg-primary`...), cấm viết `dark:bg-*` / `dark:border-*` hay màu palette thô trong JSX.*
 - **TanStack Query + Axios (Server State):** [.agents/rules/tanstack-query.md](./.agents/rules/tanstack-query.md)
 - **Redux Toolkit + React-Redux (Global Client/UI State):** [.agents/rules/redux.md](./.agents/rules/redux.md)
+- **React Hook Form + Zod v4 + Ant Design (Form & Validation):** [.agents/rules/react-hook-form-zod.md](./.agents/rules/react-hook-form-zod.md)
 
