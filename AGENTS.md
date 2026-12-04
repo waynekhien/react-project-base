@@ -196,6 +196,7 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
 - **Mọi file mã nguồn đặt tên theo dạng `kebab-case`** (ví dụ: `user-card.tsx`, `related-categories.tsx`, `use-auth.ts`, `format-date.ts`, `auth.constant.ts`).
 - Tên React component bên trong file vẫn đặt theo `PascalCase` (ví dụ `function UserCard()` trong `user-card.tsx`), custom hook đặt theo `camelCase` bắt đầu bằng `use` (ví dụ `useAuth` trong `use-auth.ts`).
 - **File đặt đúng thư mục đúng chức năng** (tạo mới khi dự án cần, không để lẫn lộn):
+  - `src/styles/`: CSS toàn cục và cấu hình semantic design tokens (`tokens.css`).
   - `src/providers/`: toàn bộ các Provider bọc ứng dụng (ví dụ `antd.tsx`, `react-query.tsx`, `redux.tsx`, `router.tsx`). **Không viết cấu hình Provider trực tiếp trong `src/main.tsx` hay `src/app.tsx`** — mỗi Provider tách thành 1 file riêng theo `kebab-case` (`rfce`, `export default`) trong `src/providers/` rồi bọc ở entry point.
   - `src/store/`: cấu hình Redux Toolkit (`index.ts`, `hooks.ts`, `slices/*.slice.ts`).
   - `src/layouts/`: các khung bố cục dùng chung (ví dụ `cms-layout.tsx`, `auth-layout.tsx`).
@@ -254,8 +255,9 @@ export default AntdProvider
 ---
 
 ## 10. Bộ rule chuyên biệt trong `.agents/rules/` (BẮT BUỘC đọc trước khi code)
-Để giữ file rule chính gọn gàng, quy tắc chuyên sâu của các thư viện quản lý state được tách vào thư mục `.agents/rules/`. Khi làm việc với các thư viện dưới đây, **bắt buộc đọc và tuân thủ đầy đủ file rule tương ứng**:
+Để giữ file rule chính gọn gàng, quy tắc chuyên sâu theo từng mảng được tách vào thư mục `.agents/rules/`. Khi làm việc với các mảng dưới đây, **bắt buộc đọc và tuân thủ đầy đủ file rule tương ứng**:
 
+- **Theming & Semantic Tokens (Tailwind v4 + Ant Design):** [.agents/rules/theming.md](./.agents/rules/theming.md) — *Bắt buộc dùng semantic tokens (`bg-surface`, `text-foreground`, `border-default`, `bg-primary`...), cấm viết `dark:bg-*` / `dark:border-*` hay màu palette thô trong JSX.*
 - **TanStack Query + Axios (Server State):** [.agents/rules/tanstack-query.md](./.agents/rules/tanstack-query.md)
 - **Redux Toolkit + React-Redux (Global Client/UI State):** [.agents/rules/redux.md](./.agents/rules/redux.md)
 
