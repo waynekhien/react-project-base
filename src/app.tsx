@@ -1,17 +1,33 @@
 import { Suspense, lazy } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import PageLoading from './components/page-loading.tsx'
-import { ROUTES } from './constants/routes.constant.ts'
+import { AUTH_ROUTE_REDIRECTS, ROUTES } from './constants/routes.constant.ts'
+import AuthLayout from './layouts/auth-layout.tsx'
 import MainLayout from './layouts/main-layout.tsx'
 
+const ForgotPasswordPage = lazy(() => import('./pages/auth/forgot-password.tsx'))
 const HomePage = lazy(() => import('./pages/home/home.tsx'))
+const LoginPage = lazy(() => import('./pages/auth/login.tsx'))
 const NotFoundPage = lazy(() => import('./pages/not-found/not-found.tsx'))
+const RegisterPage = lazy(() => import('./pages/auth/register.tsx'))
 const SettingsPage = lazy(() => import('./pages/settings/settings.tsx'))
 
 function App() {
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
+        {AUTH_ROUTE_REDIRECTS.map((redirect) => (
+          <Route
+            key={redirect.from}
+            path={redirect.from}
+            element={<Navigate to={redirect.to} replace />}
+          />
+        ))}
+        <Route element={<AuthLayout />}>
+          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+          <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+        </Route>
         <Route element={<MainLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
           <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
