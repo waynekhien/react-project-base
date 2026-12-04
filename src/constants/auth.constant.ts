@@ -1,5 +1,10 @@
 import { ROUTES } from './routes.constant.ts'
 
+export const AUTH_TOKEN_STORAGE_KEYS = {
+  ACCESS_TOKEN: 'react-project-base:access-token',
+  REFRESH_TOKEN: 'react-project-base:refresh-token',
+} as const
+
 export type AuthRoutePath =
   | typeof ROUTES.LOGIN
   | typeof ROUTES.REGISTER

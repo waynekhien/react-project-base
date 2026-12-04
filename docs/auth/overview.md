@@ -16,7 +16,7 @@ Quy ước trạng thái:
 - [x] Các Provider toàn cục đã sẵn sàng: `AntdProvider`, `ReactQueryProvider` (TanStack Query v5), `ReduxProvider` (Redux Toolkit), `RouterProvider` (React Router v7)
 
 ### Danh sách các Phase triển khai
-- [ ] [Phase 1 — Nền tảng HTTP Client, Token Storage & Auth Service (`Axios` + `TanStack Query`)](./phase-1.md)
+- [x] [Phase 1 — Nền tảng HTTP Client, Token Storage & Auth Service (`Axios` + `TanStack Query`)](./phase-1.md)
 - [ ] [Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Header User Menu](./phase-2.md)
 - [ ] [Phase 3 — Giao diện Đăng nhập & Đăng ký (`React Hook Form` + `Zod v4` + `Ant Design`)](./phase-3.md)
 - [ ] [Phase 4 — Trang Thông tin tài khoản, Cập nhật hồ sơ & Đổi mật khẩu](./phase-4.md)
@@ -27,12 +27,12 @@ Quy ước trạng thái:
 ## 2. Chi tiết nhanh các phần việc theo từng Phase
 
 ### Phase 1 — Nền tảng HTTP Client, Token Storage & Auth Service ([chi tiết](./phase-1.md))
-- [ ] Cấu hình `VITE_API_BASE_URL` trong `.env.example` và `src/constants/env.constant.ts`
-- [ ] Khai báo hằng số API endpoints (`src/constants/api.constant.ts`), Query Keys (`src/constants/query-key.constant.ts`) và quy tắc validate Auth (`src/constants/auth-validation.constant.ts`)
-- [ ] Định nghĩa đầy đủ TypeScript types cho API wrapper & Auth (`src/types/api.type.ts`, `src/types/auth.type.ts` — gồm `UserGender`, `UserProfile`, `LoginResponseData`, payloads)
-- [ ] Xây dựng `src/lib/auth-token.ts` (lưu/đọc/xóa cặp token) và `src/lib/api-error.ts` (chuẩn hóa lỗi Axios không dùng `any`)
-- [ ] Xây dựng `src/lib/http-client.ts` với Request Interceptor gắn `Authorization: Bearer` và Response Interceptor **Single-Flight Refresh Queue** cho `POST /auth/refresh`
-- [ ] Xây dựng tầng TanStack Query v5 (`src/services/auth/`: `auth.keys.ts`, `auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`)
+- [x] Cấu hình `VITE_API_BASE_URL` trong `.env.example` và `src/constants/env.constant.ts`
+- [x] Khai báo hằng số API endpoints (`src/constants/api.constant.ts`), Query Keys (`src/constants/query-key.constant.ts`) và quy tắc validate Auth (`src/constants/auth-validation.constant.ts`)
+- [x] Định nghĩa đầy đủ TypeScript types cho API wrapper & Auth (`src/types/api.type.ts`, `src/types/auth.type.ts` — gồm `UserGender`, `UserProfile`, `LoginResponseData`, payloads)
+- [x] Xây dựng `src/lib/auth-token.ts` (lưu/đọc/xóa cặp token) và `src/lib/api-error.ts` (chuẩn hóa lỗi Axios không dùng `any`)
+- [x] Xây dựng `src/lib/http-client.ts` với Request Interceptor gắn `Authorization: Bearer` và Response Interceptor **Single-Flight Refresh Queue** cho `POST /auth/refresh`
+- [x] Xây dựng tầng TanStack Query v5 (`src/services/auth/`: `auth.keys.ts`, `auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`)
 
 ### Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Header User Menu ([chi tiết](./phase-2.md))
 - [ ] Tạo `src/store/slices/auth.slice.ts` lưu cờ trạng thái phiên tối thiểu (không nhân bản `UserProfile` vào Redux) và đăng ký vào `src/store/index.ts`
