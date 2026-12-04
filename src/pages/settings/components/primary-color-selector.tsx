@@ -31,7 +31,7 @@ function PrimaryColorSelector() {
             title={preset.label}
             style={{ backgroundColor: preset.value }}
             onClick={() => dispatch(colorPrimaryChanged(preset.value))}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full text-xs text-white shadow-xs transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full text-xs text-primary-foreground shadow-xs transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             {normalizedActiveColor === normalizeHexColor(preset.value) && <CheckOutlined />}
           </button>

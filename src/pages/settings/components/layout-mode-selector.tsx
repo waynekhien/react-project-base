@@ -8,7 +8,6 @@ import { layoutModeChanged } from '../../../store/slices/layout-settings.slice.t
 function LayoutModeSelector() {
   const dispatch = useAppDispatch()
   const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
-  const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
 
   return (
     <div className="space-y-3">
@@ -34,34 +33,27 @@ function LayoutModeSelector() {
             type="button"
             aria-pressed={layoutMode === option.value}
             onClick={() => dispatch(layoutModeChanged(option.value))}
-            style={layoutMode === option.value ? { borderColor: colorPrimary } : undefined}
             className={cn(
               'relative flex cursor-pointer flex-col gap-3 rounded-lg border-2 p-3 text-left transition-all',
               layoutMode === option.value
-                ? 'bg-slate-50/70 shadow-sm dark:bg-slate-800/60'
-                : 'border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600',
+                ? 'border-primary bg-surface-subtle/70 shadow-sm'
+                : 'border-default hover:border-strong',
             )}
           >
-            <div className="relative h-20 w-full overflow-hidden rounded-md border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-950">
+            <div className="relative h-20 w-full overflow-hidden rounded-md border border-default bg-surface-muted">
               {option.value === 'mix' && (
                 <div className="flex h-full flex-col">
-                  <div className="flex h-4 items-center gap-1 border-b border-slate-200 bg-slate-800 px-1.5 dark:border-slate-700 dark:bg-slate-900">
-                    <span
-                      className="size-1.5 rounded-full"
-                      style={{ backgroundColor: colorPrimary }}
-                    />
-                    <span className="h-1 w-6 rounded-xs bg-slate-500" />
+                  <div className="flex h-4 items-center gap-1 border-b border-default bg-chrome px-1.5">
+                    <span className="size-1.5 rounded-full bg-primary" />
+                    <span className="h-1 w-6 rounded-xs bg-chrome-muted" />
                   </div>
                   <div className="flex flex-1">
-                    <div className="w-7 space-y-1 border-r border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900">
-                      <div
-                        className="h-1.5 w-full rounded-xs"
-                        style={{ backgroundColor: colorPrimary }}
-                      />
-                      <div className="h-1.5 w-4/5 rounded-xs bg-slate-300 dark:bg-slate-700" />
+                    <div className="w-7 space-y-1 border-r border-subtle bg-surface p-1.5">
+                      <div className="h-1.5 w-full rounded-xs bg-primary" />
+                      <div className="h-1.5 w-4/5 rounded-xs bg-skeleton" />
                     </div>
                     <div className="flex-1 p-1.5">
-                      <div className="h-full w-full rounded-xs border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+                      <div className="h-full w-full rounded-xs border border-subtle bg-surface" />
                     </div>
                   </div>
                 </div>
@@ -69,18 +61,15 @@ function LayoutModeSelector() {
 
               {option.value === 'side' && (
                 <div className="flex h-full">
-                  <div className="w-7 space-y-1.5 border-r border-slate-200 bg-slate-800 p-1.5 dark:border-slate-800 dark:bg-slate-900">
-                    <div
-                      className="h-2 w-full rounded-xs"
-                      style={{ backgroundColor: colorPrimary }}
-                    />
-                    <div className="h-1.5 w-4/5 rounded-xs bg-slate-500" />
-                    <div className="h-1.5 w-3/5 rounded-xs bg-slate-600" />
+                  <div className="w-7 space-y-1.5 border-r border-subtle bg-chrome p-1.5">
+                    <div className="h-2 w-full rounded-xs bg-primary" />
+                    <div className="h-1.5 w-4/5 rounded-xs bg-chrome-muted" />
+                    <div className="h-1.5 w-3/5 rounded-xs bg-chrome-subtle" />
                   </div>
                   <div className="flex flex-1 flex-col">
-                    <div className="h-3.5 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+                    <div className="h-3.5 border-b border-subtle bg-surface" />
                     <div className="flex-1 p-1.5">
-                      <div className="h-full w-full rounded-xs border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+                      <div className="h-full w-full rounded-xs border border-subtle bg-surface" />
                     </div>
                   </div>
                 </div>
@@ -88,25 +77,19 @@ function LayoutModeSelector() {
 
               {option.value === 'top' && (
                 <div className="flex h-full flex-col">
-                  <div className="flex h-4 items-center gap-1.5 border-b border-slate-200 bg-slate-800 px-1.5 dark:border-slate-700 dark:bg-slate-900">
-                    <span
-                      className="h-1.5 w-4 rounded-xs"
-                      style={{ backgroundColor: colorPrimary }}
-                    />
-                    <span className="h-1.5 w-4 rounded-xs bg-slate-500" />
-                    <span className="h-1.5 w-4 rounded-xs bg-slate-600" />
+                  <div className="flex h-4 items-center gap-1.5 border-b border-default bg-chrome px-1.5">
+                    <span className="h-1.5 w-4 rounded-xs bg-primary" />
+                    <span className="h-1.5 w-4 rounded-xs bg-chrome-muted" />
+                    <span className="h-1.5 w-4 rounded-xs bg-chrome-subtle" />
                   </div>
                   <div className="flex-1 p-2">
-                    <div className="mx-auto h-full w-4/5 rounded-xs border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+                    <div className="mx-auto h-full w-4/5 rounded-xs border border-subtle bg-surface" />
                   </div>
                 </div>
               )}
 
               {layoutMode === option.value && (
-                <span
-                  className="absolute right-1.5 bottom-1.5 flex size-5 items-center justify-center rounded-full text-[10px] text-white shadow-xs"
-                  style={{ backgroundColor: colorPrimary }}
-                >
+                <span className="absolute right-1.5 bottom-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground shadow-xs">
                   <CheckOutlined />
                 </span>
               )}

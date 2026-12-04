@@ -2,24 +2,18 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss/utilities.css" layer(utilities) source(".");
+@import "./styles/tokens.css";
+
+@source "../index.html";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-}
-
 @layer base {
   body {
-    color: #111827;
-    background-color: #f8fafc;
+    color: var(--foreground);
+    background-color: var(--canvas);
     font-weight: 500;
-  }
-
-  html.dark body {
-    color: #f1f5f9;
-    background-color: #0b1120;
   }
 }
 

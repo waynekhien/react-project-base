@@ -22,7 +22,7 @@ function SidebarCollapseButton({ collapsed, onToggle }: SidebarCollapseButtonPro
         icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
         aria-label={actionLabel}
         title={actionLabel}
-        className="flex size-8 items-center justify-center text-base text-slate-800 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+        className="flex size-8 items-center justify-center text-base text-nav-foreground hover:bg-surface-hover hover:text-heading"
         onClick={handleClick}
       />
     </div>

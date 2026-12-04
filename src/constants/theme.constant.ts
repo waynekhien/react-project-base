@@ -5,11 +5,16 @@ import type { LayoutSettings, NavThemeMode } from '../types/layout-settings.type
 
 export const APP_FONT_FAMILY = '"Montserrat", ui-sans-serif, system-ui, sans-serif'
 
+export const THEME_CSS_VARIABLES = {
+  PRIMARY: '--primary',
+} as const
+
 export const SELECTED_MENU_BG_ALPHA = {
   LIGHT: 0.12,
   DARK: 0.22,
 } as const
 
+// Keep palette values in sync with global semantic tokens in src/styles/tokens.css
 export interface ThemeColorPalette {
   TEXT_BASE: string
   TEXT_HEADING: string

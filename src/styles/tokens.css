@@ -1,0 +1,100 @@
+/* Global semantic design tokens — keep in sync with LIGHT_THEME_COLORS / DARK_THEME_COLORS in src/constants/theme.constant.ts */
+
+@layer base {
+  :root {
+    --primary: #1677ff;
+  }
+
+  :root,
+  .light {
+    --primary-foreground: #ffffff;
+
+    --canvas: #f8fafc;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #f1f5f9;
+    --surface-hover: #f1f5f9;
+    --surface-active: #e2e8f0;
+    --header: rgba(255, 255, 255, 0.92);
+
+    --heading: #030712;
+    --foreground: #111827;
+    --foreground-secondary: #334155;
+    --foreground-muted: #475569;
+    --foreground-subtle: #64748b;
+    --nav-foreground: #1e293b;
+
+    --border-default: #e2e8f0;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --skeleton: #cbd5e1;
+    --chrome: #1e293b;
+    --chrome-muted: #64748b;
+    --chrome-subtle: #475569;
+  }
+
+  .dark {
+    --primary-foreground: #ffffff;
+
+    --canvas: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --surface-muted: #020617;
+    --surface-hover: #1e293b;
+    --surface-active: #334155;
+    --header: rgba(17, 24, 39, 0.92);
+
+    --heading: #ffffff;
+    --foreground: #f1f5f9;
+    --foreground-secondary: #cbd5e1;
+    --foreground-muted: #94a3b8;
+    --foreground-subtle: #64748b;
+    --nav-foreground: #e2e8f0;
+
+    --border-default: #334155;
+    --border-subtle: #1f2937;
+    --border-strong: #475569;
+
+    --skeleton: #334155;
+    --chrome: #0f172a;
+    --chrome-muted: #64748b;
+    --chrome-subtle: #475569;
+  }
+}
+
+@theme inline {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* Surfaces */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
+  --color-header: var(--header);
+
+  /* Text */
+  --color-heading: var(--heading);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-nav-foreground: var(--nav-foreground);
+
+  /* Borders */
+  --border-color-default: var(--border-default);
+  --border-color-subtle: var(--border-subtle);
+  --border-color-strong: var(--border-strong);
+
+  /* Preview & Skeleton */
+  --color-skeleton: var(--skeleton);
+  --color-chrome: var(--chrome);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-subtle: var(--chrome-subtle);
+}

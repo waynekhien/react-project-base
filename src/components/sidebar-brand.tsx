@@ -24,7 +24,7 @@ function SidebarBrand({
       aria-label={title}
       title={collapsed ? title : undefined}
       className={cn(
-        'flex w-full items-center overflow-hidden text-slate-950 no-underline dark:text-slate-100',
+        'flex w-full items-center overflow-hidden text-heading no-underline',
         collapsed ? 'justify-center' : 'justify-start gap-2',
         className,
       )}
@@ -34,7 +34,7 @@ function SidebarBrand({
         {logo}
       </span>
       {!collapsed && (
-        <span className="truncate text-sm font-semibold leading-6 text-slate-950 dark:text-slate-100">
+        <span className="truncate text-sm font-semibold leading-6 text-heading">
           {title}
         </span>
       )}
