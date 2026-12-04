@@ -40,7 +40,7 @@ function PrimaryColorSelector() {
         <div className="flex items-center gap-2 pl-1">
           <ColorPicker
             value={colorPrimary}
-            format="hex"
+            disabledFormat
             disabledAlpha
             showText
             onChange={(color) => dispatch(colorPrimaryChanged(color.toHexString()))}
