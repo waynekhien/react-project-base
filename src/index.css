@@ -10,6 +10,7 @@
 @source not "../.agents";
 @source not "../docs";
 @source not "../AGENTS.md";
+@source not "../DESIGN.md";
 @source not "../README.md";
 
 @custom-variant dark (&:where(.dark, .dark *));

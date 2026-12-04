@@ -258,6 +258,7 @@ export default AntdProvider
 ## 10. Bộ rule chuyên biệt trong `.agents/rules/` (BẮT BUỘC đọc trước khi code)
 Để giữ file rule chính gọn gàng, quy tắc chuyên sâu theo từng mảng được tách vào thư mục `.agents/rules/`. Khi làm việc với các mảng dưới đây, **bắt buộc đọc và tuân thủ đầy đủ file rule tương ứng**:
 
+- **Design System Specification (Modern Enterprise SaaS):** [DESIGN.md](./DESIGN.md) — *Tài liệu đặc tả tổng thể về màu sắc, typography, brand logo, iconography, layout, elevation, radius và component patterns của dự án.*
 - **Theming & Semantic Tokens (Tailwind v4 + Ant Design):** [.agents/rules/theming.md](./.agents/rules/theming.md) — *Bắt buộc dùng semantic tokens (`bg-surface`, `text-foreground`, `border-default`, `bg-primary`...), cấm viết `dark:bg-*` / `dark:border-*` hay màu palette thô trong JSX.*
 - **TanStack Query + Axios (Server State):** [.agents/rules/tanstack-query.md](./.agents/rules/tanstack-query.md)
 - **Redux Toolkit + React-Redux (Global Client/UI State):** [.agents/rules/redux.md](./.agents/rules/redux.md)

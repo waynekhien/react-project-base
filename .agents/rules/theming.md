@@ -1,6 +1,6 @@
 # Theming & Semantic Design Tokens Rules (`react-project-base`)
 
-Áp dụng cho toàn bộ mã nguồn CSS, Tailwind CSS v4, component UI và cấu hình theme Ant Design trong dự án.
+Áp dụng cho toàn bộ mã nguồn CSS, Tailwind CSS v4, component UI và cấu hình theme Ant Design trong dự án. Đối chiếu tổng thể phong cách, typography, elevation và component patterns tại [DESIGN.md](../../DESIGN.md).
 
 ---
 
