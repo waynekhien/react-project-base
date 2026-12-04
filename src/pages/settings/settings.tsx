@@ -2,6 +2,7 @@ import { UndoOutlined } from '@ant-design/icons'
 import { PageContainer, ProCard } from '@ant-design/pro-components'
 import { App, Button, Divider } from 'antd'
 import { LAYOUT_SETTINGS_RESET_MESSAGE } from '../../constants/layout-settings.constant.ts'
+import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { isDefaultLayoutSettings } from '../../lib/layout-settings-storage.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
 import { layoutSettingsReset } from '../../store/slices/layout-settings.slice.ts'
@@ -24,7 +25,7 @@ function SettingsPage() {
 
   return (
     <PageContainer
-      title="Cài đặt"
+      title={ROUTE_TITLES.SETTINGS}
       extra={
         <Button
           type="primary"

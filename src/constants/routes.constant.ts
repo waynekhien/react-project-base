@@ -7,6 +7,15 @@ export const ROUTES = {
   SETTINGS: '/settings',
 } as const
 
+export const ROUTE_TITLES = {
+  HOME: 'Trang chủ',
+  SETTINGS: 'Cài đặt',
+  LOGIN: 'Đăng nhập',
+  REGISTER: 'Đăng ký',
+  FORGOT_PASSWORD: 'Quên mật khẩu',
+  NOT_FOUND: 'Không tìm thấy trang',
+} as const
+
 export interface RouteRedirect {
   from: string
   to: string

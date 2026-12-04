@@ -3,7 +3,7 @@ import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 import { ENV } from './env.constant.ts'
-import { ROUTES } from './routes.constant.ts'
+import { ROUTES, ROUTE_TITLES } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
 
 export const LAYOUT_CONFIG = {
@@ -18,12 +18,12 @@ export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
   routes: [
     {
       path: ROUTES.HOME,
-      name: 'Trang chủ',
+      name: ROUTE_TITLES.HOME,
       icon: createElement(HomeFilled),
     },
     {
       path: ROUTES.SETTINGS,
-      name: 'Cài đặt',
+      name: ROUTE_TITLES.SETTINGS,
       icon: createElement(SettingFilled),
     },
   ],
