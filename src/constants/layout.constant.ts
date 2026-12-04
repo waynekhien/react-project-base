@@ -2,11 +2,12 @@ import { HomeOutlined, SettingOutlined } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
+import { ENV } from './env.constant.ts'
 import { ROUTES } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
 
 export const LAYOUT_CONFIG = {
-  TITLE: 'React Project Base',
+  TITLE: ENV.APP_NAME,
   LOGO: '/favicon.svg',
   SIDER_WIDTH: 240,
   FIXED_HEADER: true,
