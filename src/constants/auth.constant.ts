@@ -1,0 +1,50 @@
+import { ROUTES } from './routes.constant.ts'
+
+export type AuthRoutePath =
+  | typeof ROUTES.LOGIN
+  | typeof ROUTES.REGISTER
+  | typeof ROUTES.FORGOT_PASSWORD
+
+export interface AuthIllustrationConfig {
+  src: string
+  alt: string
+}
+
+export const AUTH_PAGE_ILLUSTRATIONS: Record<AuthRoutePath, AuthIllustrationConfig> = {
+  [ROUTES.LOGIN]: {
+    src: '/auth/login.svg',
+    alt: 'Minh họa trang đăng nhập',
+  },
+  [ROUTES.REGISTER]: {
+    src: '/auth/register.svg',
+    alt: 'Minh họa trang đăng ký',
+  },
+  [ROUTES.FORGOT_PASSWORD]: {
+    src: '/auth/forgot-password.svg',
+    alt: 'Minh họa trang quên mật khẩu',
+  },
+}
+
+export const AUTH_ILLUSTRATION_SOURCE_ACCENT = '#407bff'
+
+export const AUTH_ILLUSTRATION_DARK_COLOR_MAP: Readonly<Record<string, string>> = {
+  '#fafafa': '#243247',
+  '#f5f5f5': '#162032',
+  '#f0f0f0': '#26354a',
+  '#ebebeb': '#314259',
+  '#e6e6e6': '#2b3b52',
+  '#e0e0e0': '#384a63',
+}
+
+export function getAuthPageIllustration(pathname: string): AuthIllustrationConfig | undefined {
+  switch (pathname) {
+    case ROUTES.LOGIN:
+      return AUTH_PAGE_ILLUSTRATIONS[ROUTES.LOGIN]
+    case ROUTES.REGISTER:
+      return AUTH_PAGE_ILLUSTRATIONS[ROUTES.REGISTER]
+    case ROUTES.FORGOT_PASSWORD:
+      return AUTH_PAGE_ILLUSTRATIONS[ROUTES.FORGOT_PASSWORD]
+    default:
+      return undefined
+  }
+}
