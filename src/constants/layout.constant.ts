@@ -8,7 +8,6 @@ import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.t
 
 export const LAYOUT_CONFIG = {
   TITLE: ENV.APP_NAME,
-  LOGO: '/favicon.svg',
   SIDER_WIDTH: 240,
   FIXED_HEADER: true,
   FIX_SIDERBAR: true,

@@ -8,6 +8,7 @@ export const APP_FONT_FAMILY = '"Montserrat", ui-sans-serif, system-ui, sans-ser
 
 export const THEME_CSS_VARIABLES = {
   PRIMARY: '--primary',
+  PRIMARY_FOREGROUND: '--primary-foreground',
 } as const
 
 export const SCROLLBAR_CLASS = {

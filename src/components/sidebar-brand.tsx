@@ -30,7 +30,7 @@ function SidebarBrand({
       )}
       onClick={onNavigate}
     >
-      <span className="flex shrink-0 items-center [&_img]:h-6 [&_img]:w-6 [&_img]:object-contain [&_svg]:h-6 [&_svg]:w-6">
+      <span className="flex shrink-0 items-center [&_img]:h-8 [&_img]:w-8 [&_img]:object-contain [&_svg]:h-8 [&_svg]:w-8">
         {logo}
       </span>
       {!collapsed && (

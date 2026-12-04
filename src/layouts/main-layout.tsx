@@ -2,6 +2,7 @@ import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense, useMemo } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import BrandLogo from '../components/brand-logo.tsx'
 import PageLoading from '../components/page-loading.tsx'
 import SideSiderHeader from '../components/side-sider-header.tsx'
 import SidebarBrand from '../components/sidebar-brand.tsx'
@@ -36,7 +37,7 @@ function MainLayout() {
   return (
     <ProLayout
       className="min-h-screen"
-      logo={LAYOUT_CONFIG.LOGO}
+      logo={<BrandLogo />}
       title={LAYOUT_CONFIG.TITLE}
       layout={layoutSettings.layoutMode}
       navTheme={layoutSettings.navTheme}
@@ -72,7 +73,7 @@ function MainLayout() {
         if (!siderProps) {
           return (
             <SidebarBrand
-              logo={<img src={LAYOUT_CONFIG.LOGO} alt={LAYOUT_CONFIG.TITLE} />}
+              logo={<BrandLogo />}
               title={LAYOUT_CONFIG.TITLE}
               className="w-auto min-w-0"
             />
