@@ -84,6 +84,11 @@ export const NAV_THEME_OPTIONS: NavThemeOption[] = [
     label: 'Giao diện Tối',
     description: 'Nền tối dịu mắt, giảm chói khi làm việc lâu',
   },
+  {
+    value: NavThemeMode.SYSTEM,
+    label: 'Theo hệ thống',
+    description: 'Tự động đồng bộ Sáng / Tối theo cài đặt thiết bị',
+  },
 ]
 
 export interface ToastPlacementOption {

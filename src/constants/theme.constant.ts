@@ -2,7 +2,7 @@ import { theme } from 'antd'
 import type { ThemeConfig } from 'antd'
 import { hexToRgba } from '../lib/color.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'
-import type { LayoutSettings } from '../types/layout-settings.type.ts'
+import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 
 export const APP_FONT_FAMILY = '"Montserrat", ui-sans-serif, system-ui, sans-serif'
 
@@ -70,26 +70,34 @@ export const DARK_THEME_COLORS: ThemeColorPalette = {
   BORDER_SPLIT: '#1f2937',
 }
 
-export function getThemeColorPalette(navTheme: NavThemeMode): ThemeColorPalette {
-  return navTheme === NavThemeMode.REAL_DARK ? DARK_THEME_COLORS : LIGHT_THEME_COLORS
+export function getThemeColorPalette(resolvedTheme: ResolvedNavTheme): ThemeColorPalette {
+  return resolvedTheme === NavThemeMode.REAL_DARK ? DARK_THEME_COLORS : LIGHT_THEME_COLORS
 }
 
-export function getSelectedMenuBgColor(colorPrimary: string, navTheme: NavThemeMode): string {
+export function getSelectedMenuBgColor(
+  colorPrimary: string,
+  resolvedTheme: ResolvedNavTheme,
+): string {
   const alpha =
-    navTheme === NavThemeMode.REAL_DARK ? SELECTED_MENU_BG_ALPHA.DARK : SELECTED_MENU_BG_ALPHA.LIGHT
+    resolvedTheme === NavThemeMode.REAL_DARK
+      ? SELECTED_MENU_BG_ALPHA.DARK
+      : SELECTED_MENU_BG_ALPHA.LIGHT
   return hexToRgba(colorPrimary, alpha)
 }
 
-export function createAntdTheme(settings: LayoutSettings): ThemeConfig {
-  const isDark = settings.navTheme === NavThemeMode.REAL_DARK
-  const palette = getThemeColorPalette(settings.navTheme)
-  const selectedMenuBg = getSelectedMenuBgColor(settings.colorPrimary, settings.navTheme)
+export function createAntdTheme(
+  colorPrimary: string,
+  resolvedTheme: ResolvedNavTheme,
+): ThemeConfig {
+  const isDark = resolvedTheme === NavThemeMode.REAL_DARK
+  const palette = getThemeColorPalette(resolvedTheme)
+  const selectedMenuBg = getSelectedMenuBgColor(colorPrimary, resolvedTheme)
 
   return {
     algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
       fontFamily: APP_FONT_FAMILY,
-      colorPrimary: settings.colorPrimary,
+      colorPrimary,
       colorTextBase: palette.TEXT_BASE,
       colorText: palette.TEXT_PRIMARY,
       colorTextHeading: palette.TEXT_HEADING,
@@ -109,7 +117,7 @@ export function createAntdTheme(settings: LayoutSettings): ThemeConfig {
         itemColor: palette.MENU_TEXT,
         itemHoverColor: palette.MENU_HOVER_TEXT,
         itemHoverBg: palette.MENU_HOVER_BG,
-        itemSelectedColor: settings.colorPrimary,
+        itemSelectedColor: colorPrimary,
         itemSelectedBg: selectedMenuBg,
       },
     },

@@ -8,11 +8,12 @@ import {
 } from '../lib/themed-svg.ts'
 import { useAppSelector } from '../store/hooks.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'
+import { useResolvedNavTheme } from './use-resolved-nav-theme.ts'
 
 export function useThemedSvgSrc(src: string): string {
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
-  const navTheme = useAppSelector((state) => state.layoutSettings.navTheme)
-  const isDarkMode = navTheme === NavThemeMode.REAL_DARK
+  const resolvedNavTheme = useResolvedNavTheme()
+  const isDarkMode = resolvedNavTheme === NavThemeMode.REAL_DARK
 
   const rawSvgMarkup = useSyncExternalStore(
     subscribeSvgMarkup,

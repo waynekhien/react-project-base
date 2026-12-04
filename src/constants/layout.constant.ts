@@ -1,7 +1,7 @@
 import { HomeFilled, SettingFilled } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
-import type { LayoutSettings } from '../types/layout-settings.type.ts'
+import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 import { ENV } from './env.constant.ts'
 import { ROUTES } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
@@ -30,10 +30,11 @@ export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
 }
 
 export function createLayoutToken(
-  settings: LayoutSettings,
+  colorPrimary: string,
+  resolvedTheme: ResolvedNavTheme,
 ): NonNullable<ProLayoutProps['token']> {
-  const palette = getThemeColorPalette(settings.navTheme)
-  const selectedMenuBg = getSelectedMenuBgColor(settings.colorPrimary, settings.navTheme)
+  const palette = getThemeColorPalette(resolvedTheme)
+  const selectedMenuBg = getSelectedMenuBgColor(colorPrimary, resolvedTheme)
 
   return {
     bgLayout: palette.LAYOUT_BG,
@@ -43,7 +44,7 @@ export function createLayoutToken(
       colorHeaderTitle: palette.TEXT_HEADING,
       colorTextMenu: palette.MENU_TEXT,
       colorTextMenuActive: palette.MENU_HOVER_TEXT,
-      colorTextMenuSelected: settings.colorPrimary,
+      colorTextMenuSelected: colorPrimary,
       colorBgMenuItemHover: palette.MENU_HOVER_BG,
       colorBgMenuItemSelected: selectedMenuBg,
     },
@@ -56,9 +57,9 @@ export function createLayoutToken(
       colorTextMenuActive: palette.MENU_HOVER_TEXT,
       colorTextMenuItemHover: palette.MENU_HOVER_TEXT,
       colorBgMenuItemHover: palette.MENU_HOVER_BG,
-      colorTextMenuSelected: settings.colorPrimary,
+      colorTextMenuSelected: colorPrimary,
       colorBgMenuItemSelected: selectedMenuBg,
-      colorTextSubMenuSelected: settings.colorPrimary,
+      colorTextSubMenuSelected: colorPrimary,
       colorTextCollapsedButton: palette.TEXT_SECONDARY,
       colorTextCollapsedButtonHover: palette.MENU_HOVER_TEXT,
     },

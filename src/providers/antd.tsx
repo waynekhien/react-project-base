@@ -10,6 +10,7 @@ import {
   TOAST_MESSAGE_PLACEMENT_CLASSES,
 } from '../constants/layout-settings.constant.ts'
 import { THEME_CSS_VARIABLES, createAntdTheme } from '../constants/theme.constant.ts'
+import { useResolvedNavTheme } from '../hooks/use-resolved-nav-theme.ts'
 import { syncDocumentFavicon } from '../lib/favicon.ts'
 import { useAppSelector } from '../store/hooks.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'
@@ -17,35 +18,40 @@ import { NavThemeMode } from '../types/layout-settings.type.ts'
 const ICON_PROVIDER_VALUE = { layer: 'antd' }
 
 function AntdProvider({ children }: PropsWithChildren) {
-  const layoutSettings = useAppSelector((state) => state.layoutSettings)
-  const isDarkMode = layoutSettings.navTheme === NavThemeMode.REAL_DARK
+  const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
+  const toastPlacement = useAppSelector((state) => state.layoutSettings.toastPlacement)
+  const resolvedNavTheme = useResolvedNavTheme()
+  const isDarkMode = resolvedNavTheme === NavThemeMode.REAL_DARK
 
-  const antdTheme = useMemo(() => createAntdTheme(layoutSettings), [layoutSettings])
+  const antdTheme = useMemo(
+    () => createAntdTheme(colorPrimary, resolvedNavTheme),
+    [colorPrimary, resolvedNavTheme],
+  )
 
   const antdNotificationConfig = useMemo<NonNullable<AppProps['notification']>>(
     () => ({
-      placement: layoutSettings.toastPlacement,
+      placement: toastPlacement,
     }),
-    [layoutSettings.toastPlacement],
+    [toastPlacement],
   )
 
   const antdMessageConfig = useMemo<NonNullable<AppProps['message']>>(
     () => ({
       top: TOAST_MESSAGE_OFFSET_TOP,
       classNames: {
-        list: TOAST_MESSAGE_PLACEMENT_CLASSES[layoutSettings.toastPlacement],
+        list: TOAST_MESSAGE_PLACEMENT_CLASSES[toastPlacement],
       },
     }),
-    [layoutSettings.toastPlacement],
+    [toastPlacement],
   )
 
   useEffect(() => {
     const rootElement = document.documentElement
     rootElement.classList.toggle('dark', isDarkMode)
     rootElement.style.colorScheme = isDarkMode ? 'dark' : 'light'
-    rootElement.style.setProperty(THEME_CSS_VARIABLES.PRIMARY, layoutSettings.colorPrimary)
-    syncDocumentFavicon(layoutSettings.colorPrimary)
-  }, [isDarkMode, layoutSettings.colorPrimary])
+    rootElement.style.setProperty(THEME_CSS_VARIABLES.PRIMARY, colorPrimary)
+    syncDocumentFavicon(colorPrimary)
+  }, [isDarkMode, colorPrimary])
 
   return (
     <StyleProvider layer>

@@ -10,7 +10,7 @@
 - **Aesthetic Philosophy:** Calm, high-contrast functional minimalism designed for long-duration admin, CMS, and enterprise workflows. Visual hierarchy relies on **clean surface layering, crisp 1px borders, and disciplined typography** rather than heavy gradients or thick drop shadows.
 - **Surface Architecture:** Two-tier neutral separation — a cool Slate canvas (`--canvas`) supporting pure elevated surfaces (`--surface`) for cards, panels, sidebars, and modals, keeping content scannable without visual noise.
 - **Dynamic Brand Accent:** Rather than locking the product to a single static hue, the system drives all interactive highlights, active navigation states, focus indicators, brand logo gradients, dynamic favicon, and auth illustrations from a single runtime `--primary` token (default `#1677ff`) configurable by the user.
-- **Light & Dark Parity:** Every color role is defined semantically for both Light (`:root, .light`) and Dark (`.dark`) themes. Components never hardcode light/dark utility pairs (`dark:bg-*`), ensuring scoped previews and full-app theme switches work seamlessly.
+- **Light, Dark & System Parity:** Every color role is defined semantically for both Light (`:root, .light`) and Dark (`.dark`) themes, with a `System` mode (`NavThemeMode.SYSTEM`) that dynamically follows the OS `prefers-color-scheme` preference. Components never hardcode light/dark utility pairs (`dark:bg-*`), ensuring scoped previews and full-app theme switches work seamlessly.
 
 ---
 

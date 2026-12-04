@@ -13,6 +13,7 @@ import {
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
+import { useResolvedNavTheme } from '../hooks/use-resolved-nav-theme.ts'
 import {
   renderProLayoutBreadcrumbItem,
   renderProLayoutMenuItem,
@@ -30,18 +31,23 @@ function MainLayout() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const sidebarCollapsed = useAppSelector((state) => state.ui.sidebarCollapsed)
-  const layoutSettings = useAppSelector((state) => state.layoutSettings)
+  const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
+  const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
+  const resolvedNavTheme = useResolvedNavTheme()
 
-  const layoutToken = useMemo(() => createLayoutToken(layoutSettings), [layoutSettings])
+  const layoutToken = useMemo(
+    () => createLayoutToken(colorPrimary, resolvedNavTheme),
+    [colorPrimary, resolvedNavTheme],
+  )
 
   return (
     <ProLayout
       className="min-h-screen"
       logo={<BrandLogo />}
       title={LAYOUT_CONFIG.TITLE}
-      layout={layoutSettings.layoutMode}
-      navTheme={layoutSettings.navTheme}
-      colorPrimary={layoutSettings.colorPrimary}
+      layout={layoutMode}
+      navTheme={resolvedNavTheme}
+      colorPrimary={colorPrimary}
       siderWidth={LAYOUT_CONFIG.SIDER_WIDTH}
       fixedHeader={LAYOUT_CONFIG.FIXED_HEADER}
       fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
@@ -53,7 +59,7 @@ function MainLayout() {
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
       collapsedButtonRender={false}
       headerContentRender={(headerProps, defaultDom) => {
-        if (layoutSettings.layoutMode === LayoutMode.TOP) {
+        if (layoutMode === LayoutMode.TOP) {
           return defaultDom
         }
 
@@ -90,7 +96,7 @@ function MainLayout() {
           )
         }
 
-        if (layoutSettings.layoutMode === LayoutMode.SIDE) {
+        if (layoutMode === LayoutMode.SIDE) {
           return (
             <SideSiderHeader
               logo={logo}
@@ -101,7 +107,7 @@ function MainLayout() {
           )
         }
 
-        if (layoutSettings.layoutMode === LayoutMode.TOP) {
+        if (layoutMode === LayoutMode.TOP) {
           return <SidebarBrand logo={logo} title={LAYOUT_CONFIG.TITLE} className="pr-4" />
         }
 
