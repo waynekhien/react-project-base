@@ -13,8 +13,20 @@ export const NavThemeMode = {
 
 export type NavThemeMode = (typeof NavThemeMode)[keyof typeof NavThemeMode]
 
+export const ToastPlacement = {
+  TOP_LEFT: 'topLeft',
+  TOP: 'top',
+  TOP_RIGHT: 'topRight',
+  BOTTOM_LEFT: 'bottomLeft',
+  BOTTOM: 'bottom',
+  BOTTOM_RIGHT: 'bottomRight',
+} as const
+
+export type ToastPlacement = (typeof ToastPlacement)[keyof typeof ToastPlacement]
+
 export interface LayoutSettings {
   layoutMode: LayoutMode
   navTheme: NavThemeMode
   colorPrimary: string
+  toastPlacement: ToastPlacement
 }

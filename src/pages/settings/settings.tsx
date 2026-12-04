@@ -8,6 +8,7 @@ import { layoutSettingsReset } from '../../store/slices/layout-settings.slice.ts
 import LayoutModeSelector from './components/layout-mode-selector.tsx'
 import NavThemeSelector from './components/nav-theme-selector.tsx'
 import PrimaryColorSelector from './components/primary-color-selector.tsx'
+import ToastPlacementSelector from './components/toast-placement-selector.tsx'
 
 function SettingsPage() {
   const { message } = App.useApp()
@@ -44,6 +45,10 @@ function SettingsPage() {
           <NavThemeSelector />
           <Divider className="my-5" />
           <PrimaryColorSelector />
+        </ProCard>
+
+        <ProCard title="Thông báo" variant="outlined" className="shadow-sm">
+          <ToastPlacementSelector />
         </ProCard>
       </div>
     </PageContainer>

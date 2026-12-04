@@ -102,6 +102,9 @@ export function createAntdTheme(settings: LayoutSettings): ThemeConfig {
       fontWeightStrong: 700,
     },
     components: {
+      Button: {
+        fontWeight: 600,
+      },
       Menu: {
         itemColor: palette.MENU_TEXT,
         itemHoverColor: palette.MENU_HOVER_TEXT,

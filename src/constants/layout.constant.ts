@@ -1,4 +1,4 @@
-import { HomeOutlined, SettingOutlined } from '@ant-design/icons'
+import { HomeFilled, SettingFilled } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
@@ -19,12 +19,12 @@ export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
     {
       path: ROUTES.HOME,
       name: 'Trang chủ',
-      icon: createElement(HomeOutlined),
+      icon: createElement(HomeFilled),
     },
     {
       path: ROUTES.SETTINGS,
       name: 'Cài đặt',
-      icon: createElement(SettingOutlined),
+      icon: createElement(SettingFilled),
     },
   ],
 }

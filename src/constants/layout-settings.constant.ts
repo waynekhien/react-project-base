@@ -1,4 +1,4 @@
-import { LayoutMode, NavThemeMode } from '../types/layout-settings.type.ts'
+import { LayoutMode, NavThemeMode, ToastPlacement } from '../types/layout-settings.type.ts'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
 
 export const LAYOUT_SETTINGS_STORAGE_KEY = 'app:layout-settings'
@@ -18,10 +18,13 @@ export type PrimaryColorPreset = (typeof PRIMARY_COLORS)[keyof typeof PRIMARY_CO
 
 export const DEFAULT_PRIMARY_COLOR: PrimaryColorPreset = PRIMARY_COLORS.BLUE
 
+export const DEFAULT_TOAST_PLACEMENT: ToastPlacement = ToastPlacement.TOP_RIGHT
+
 export const DEFAULT_LAYOUT_SETTINGS: LayoutSettings = {
   layoutMode: LayoutMode.MIX,
   navTheme: NavThemeMode.LIGHT,
   colorPrimary: DEFAULT_PRIMARY_COLOR,
+  toastPlacement: DEFAULT_TOAST_PLACEMENT,
 }
 
 export interface ColorPresetOption {
@@ -82,5 +85,32 @@ export const NAV_THEME_OPTIONS: NavThemeOption[] = [
     description: 'Nền tối dịu mắt, giảm chói khi làm việc lâu',
   },
 ]
+
+export interface ToastPlacementOption {
+  value: ToastPlacement
+  label: string
+}
+
+export const TOAST_PLACEMENT_OPTIONS: ToastPlacementOption[] = [
+  { value: ToastPlacement.TOP_LEFT, label: 'Trên trái' },
+  { value: ToastPlacement.TOP, label: 'Trên giữa' },
+  { value: ToastPlacement.TOP_RIGHT, label: 'Trên phải' },
+  { value: ToastPlacement.BOTTOM_LEFT, label: 'Dưới trái' },
+  { value: ToastPlacement.BOTTOM, label: 'Dưới giữa' },
+  { value: ToastPlacement.BOTTOM_RIGHT, label: 'Dưới phải' },
+]
+
+export const TOAST_MESSAGE_OFFSET_TOP = 24
+
+export const TOAST_MESSAGE_PLACEMENT_CLASSES: Record<ToastPlacement, string> = {
+  [ToastPlacement.TOP_LEFT]: 'app-toast-placement-topLeft',
+  [ToastPlacement.TOP]: 'app-toast-placement-top',
+  [ToastPlacement.TOP_RIGHT]: 'app-toast-placement-topRight',
+  [ToastPlacement.BOTTOM_LEFT]: 'app-toast-placement-bottomLeft',
+  [ToastPlacement.BOTTOM]: 'app-toast-placement-bottom',
+  [ToastPlacement.BOTTOM_RIGHT]: 'app-toast-placement-bottomRight',
+}
+
+export const TOAST_PLACEMENT_PREVIEW_KEY = 'toast-placement-preview'
 
 export const LAYOUT_SETTINGS_RESET_MESSAGE = 'Đã khôi phục cấu hình giao diện mặc định.'

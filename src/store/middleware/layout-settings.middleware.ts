@@ -6,6 +6,7 @@ import {
   layoutModeChanged,
   layoutSettingsReset,
   navThemeChanged,
+  toastPlacementChanged,
 } from '../slices/layout-settings.slice.ts'
 
 interface LayoutSettingsStateSlice {
@@ -15,7 +16,7 @@ interface LayoutSettingsStateSlice {
 const layoutSettingsMiddleware = createListenerMiddleware<LayoutSettingsStateSlice>()
 
 layoutSettingsMiddleware.startListening({
-  matcher: isAnyOf(layoutModeChanged, navThemeChanged, colorPrimaryChanged),
+  matcher: isAnyOf(layoutModeChanged, navThemeChanged, colorPrimaryChanged, toastPlacementChanged),
   effect: (_action, listenerApi) => {
     saveLayoutSettings(listenerApi.getState().layoutSettings)
   },

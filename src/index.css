@@ -5,6 +5,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./styles/tokens.css";
 @import "./styles/scrollbar.css";
+@import "./styles/toast-placement.css";
 
 @source not "../.agents";
 @source not "../docs";
@@ -30,6 +31,10 @@
   .ant-menu .ant-menu-item-selected,
   .ant-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
     font-weight: 600;
+  }
+
+  .ant-btn-color-primary.ant-btn-variant-solid {
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
   }
 
   .ant-pro-sider-logo {

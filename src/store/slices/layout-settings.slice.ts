@@ -6,6 +6,7 @@ import type {
   LayoutMode,
   LayoutSettings,
   NavThemeMode,
+  ToastPlacement,
 } from '../../types/layout-settings.type.ts'
 
 const initialState: LayoutSettings = { ...DEFAULT_LAYOUT_SETTINGS }
@@ -27,6 +28,9 @@ const layoutSettingsSlice = createSlice({
       }
       state.colorPrimary = normalizedColor
     },
+    toastPlacementChanged: (state, action: PayloadAction<ToastPlacement>) => {
+      state.toastPlacement = action.payload
+    },
     layoutSettingsReset: () => ({ ...DEFAULT_LAYOUT_SETTINGS }),
   },
 })
@@ -35,6 +39,7 @@ export const {
   layoutModeChanged,
   navThemeChanged,
   colorPrimaryChanged,
+  toastPlacementChanged,
   layoutSettingsReset,
 } = layoutSettingsSlice.actions
 

@@ -1,0 +1,174 @@
+/* Align Ant Design Message toast placements with Notification placements */
+
+@layer components {
+  /* Top Left */
+  .ant-message.app-toast-placement-topLeft {
+    top: calc(
+      var(--notification-top, var(--notification-margin-edge, 24px)) -
+        var(--notification-margin-edge, 24px)
+    );
+    bottom: auto;
+    left: 0;
+    right: auto;
+    transform: none;
+    flex-direction: column;
+  }
+
+  .ant-message.app-toast-placement-topLeft .ant-message-notice {
+    top: var(--notification-y, 0);
+    bottom: auto;
+    left: var(--notification-x, 0);
+    right: auto;
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+    transform-origin: center bottom;
+  }
+
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-appear-prepare,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-enter-prepare,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-appear-start,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-enter-start,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-leave-active {
+    transform: translate3d(-64px, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-appear-active,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-enter-active,
+  .ant-message.app-toast-placement-topLeft .ant-message-notice.ant-message-fade-leave-start {
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  /* Top Right */
+  .ant-message.app-toast-placement-topRight {
+    top: calc(
+      var(--notification-top, var(--notification-margin-edge, 24px)) -
+        var(--notification-margin-edge, 24px)
+    );
+    bottom: auto;
+    right: 0;
+    left: auto;
+    transform: none;
+    flex-direction: column;
+  }
+
+  .ant-message.app-toast-placement-topRight .ant-message-notice {
+    top: var(--notification-y, 0);
+    bottom: auto;
+    right: var(--notification-x, 0);
+    left: auto;
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+    transform-origin: center bottom;
+  }
+
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-appear-prepare,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-enter-prepare,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-appear-start,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-enter-start,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-leave-active {
+    transform: translate3d(64px, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-appear-active,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-enter-active,
+  .ant-message.app-toast-placement-topRight .ant-message-notice.ant-message-fade-leave-start {
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  /* Bottom Left */
+  .ant-message.app-toast-placement-bottomLeft {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    transform: none;
+    flex-direction: column-reverse;
+  }
+
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice {
+    top: auto;
+    bottom: var(--notification-y, 0);
+    left: var(--notification-x, 0);
+    right: auto;
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+    transform-origin: center top;
+  }
+
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-appear-prepare,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-enter-prepare,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-appear-start,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-enter-start,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-leave-active {
+    transform: translate3d(-64px, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-appear-active,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-enter-active,
+  .ant-message.app-toast-placement-bottomLeft .ant-message-notice.ant-message-fade-leave-start {
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  /* Bottom Center */
+  .ant-message.app-toast-placement-bottom {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    flex-direction: column-reverse;
+  }
+
+  .ant-message.app-toast-placement-bottom .ant-message-notice {
+    top: auto;
+    bottom: var(--notification-y, 0);
+    left: 50%;
+    right: auto;
+    transform: translate3d(-50%, 0, 0) scale(var(--notification-scale, 1));
+    transform-origin: center top;
+  }
+
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-appear-prepare,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-enter-prepare,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-appear-start,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-enter-start,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-leave-active {
+    transform: translate3d(-50%, 64px, 0) scale(var(--notification-scale, 1));
+  }
+
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-appear-active,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-enter-active,
+  .ant-message.app-toast-placement-bottom .ant-message-notice.ant-message-fade-leave-start {
+    transform: translate3d(-50%, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  /* Bottom Right */
+  .ant-message.app-toast-placement-bottomRight {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    left: auto;
+    transform: none;
+    flex-direction: column-reverse;
+  }
+
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice {
+    top: auto;
+    bottom: var(--notification-y, 0);
+    right: var(--notification-x, 0);
+    left: auto;
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+    transform-origin: center top;
+  }
+
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-appear-prepare,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-enter-prepare,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-appear-start,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-enter-start,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-leave-active {
+    transform: translate3d(64px, 0, 0) scale(var(--notification-scale, 1));
+  }
+
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-appear-active,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-enter-active,
+  .ant-message.app-toast-placement-bottomRight .ant-message-notice.ant-message-fade-leave-start {
+    transform: translate3d(0, 0, 0) scale(var(--notification-scale, 1));
+  }
+}
