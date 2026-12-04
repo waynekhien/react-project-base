@@ -4,6 +4,7 @@ import { NAV_THEME_OPTIONS } from '../../../constants/layout-settings.constant.t
 import { cn } from '../../../lib/cn.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { navThemeChanged } from '../../../store/slices/layout-settings.slice.ts'
+import { NavThemeMode } from '../../../types/layout-settings.type.ts'
 
 function NavThemeSelector() {
   const dispatch = useAppDispatch()
@@ -37,7 +38,7 @@ function NavThemeSelector() {
             <div
               className={cn(
                 'relative h-16 w-full overflow-hidden rounded-md border border-default bg-surface-muted',
-                option.value === 'realDark' ? 'dark' : 'light',
+                option.value === NavThemeMode.REAL_DARK ? 'dark' : 'light',
               )}
             >
               <div className="h-3.5 w-full border-b border-subtle bg-surface" />

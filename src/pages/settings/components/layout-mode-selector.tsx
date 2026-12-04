@@ -4,6 +4,7 @@ import { LAYOUT_MODE_OPTIONS } from '../../../constants/layout-settings.constant
 import { cn } from '../../../lib/cn.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { layoutModeChanged } from '../../../store/slices/layout-settings.slice.ts'
+import { LayoutMode } from '../../../types/layout-settings.type.ts'
 
 function LayoutModeSelector() {
   const dispatch = useAppDispatch()
@@ -41,7 +42,7 @@ function LayoutModeSelector() {
             )}
           >
             <div className="relative h-20 w-full overflow-hidden rounded-md border border-default bg-surface-muted">
-              {option.value === 'mix' && (
+              {option.value === LayoutMode.MIX && (
                 <div className="flex h-full flex-col">
                   <div className="flex h-4 items-center gap-1 border-b border-default bg-chrome px-1.5">
                     <span className="size-1.5 rounded-full bg-primary" />
@@ -59,7 +60,7 @@ function LayoutModeSelector() {
                 </div>
               )}
 
-              {option.value === 'side' && (
+              {option.value === LayoutMode.SIDE && (
                 <div className="flex h-full">
                   <div className="w-7 space-y-1.5 border-r border-subtle bg-chrome p-1.5">
                     <div className="h-2 w-full rounded-xs bg-primary" />
@@ -75,7 +76,7 @@ function LayoutModeSelector() {
                 </div>
               )}
 
-              {option.value === 'top' && (
+              {option.value === LayoutMode.TOP && (
                 <div className="flex h-full flex-col">
                   <div className="flex h-4 items-center gap-1.5 border-b border-default bg-chrome px-1.5">
                     <span className="h-1.5 w-4 rounded-xs bg-primary" />

@@ -18,6 +18,7 @@ import {
 } from '../lib/pro-layout.ts'
 import { useAppDispatch, useAppSelector } from '../store/hooks.ts'
 import { setSidebarCollapsed, toggleSidebar } from '../store/slices/ui.slice.ts'
+import { LayoutMode } from '../types/layout-settings.type.ts'
 
 const MENU_SETTINGS: ProLayoutProps['menu'] = {
   locale: false,
@@ -51,7 +52,7 @@ function MainLayout() {
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
       collapsedButtonRender={false}
       headerContentRender={(headerProps, defaultDom) => {
-        if (layoutSettings.layoutMode === 'top') {
+        if (layoutSettings.layoutMode === LayoutMode.TOP) {
           return defaultDom
         }
 
@@ -88,7 +89,7 @@ function MainLayout() {
           )
         }
 
-        if (layoutSettings.layoutMode === 'side') {
+        if (layoutSettings.layoutMode === LayoutMode.SIDE) {
           return (
             <SideSiderHeader
               logo={logo}
@@ -99,7 +100,7 @@ function MainLayout() {
           )
         }
 
-        if (layoutSettings.layoutMode === 'top') {
+        if (layoutSettings.layoutMode === LayoutMode.TOP) {
           return <SidebarBrand logo={logo} title={LAYOUT_CONFIG.TITLE} className="pr-4" />
         }
 

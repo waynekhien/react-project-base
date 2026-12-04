@@ -6,12 +6,13 @@ import { useEffect, useMemo } from 'react'
 import type { PropsWithChildren } from 'react'
 import { THEME_CSS_VARIABLES, createAntdTheme } from '../constants/theme.constant.ts'
 import { useAppSelector } from '../store/hooks.ts'
+import { NavThemeMode } from '../types/layout-settings.type.ts'
 
 const ICON_PROVIDER_VALUE = { layer: 'antd' }
 
 function AntdProvider({ children }: PropsWithChildren) {
   const layoutSettings = useAppSelector((state) => state.layoutSettings)
-  const isDarkMode = layoutSettings.navTheme === 'realDark'
+  const isDarkMode = layoutSettings.navTheme === NavThemeMode.REAL_DARK
 
   const antdTheme = useMemo(() => createAntdTheme(layoutSettings), [layoutSettings])
 

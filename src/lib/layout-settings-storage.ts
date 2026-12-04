@@ -2,23 +2,23 @@ import {
   DEFAULT_LAYOUT_SETTINGS,
   LAYOUT_SETTINGS_STORAGE_KEY,
 } from '../constants/layout-settings.constant.ts'
-import type {
-  LayoutMode,
-  LayoutSettings,
-  NavThemeMode,
-} from '../types/layout-settings.type.ts'
+import { LayoutMode, NavThemeMode } from '../types/layout-settings.type.ts'
+import type { LayoutSettings } from '../types/layout-settings.type.ts'
 import { isValidHexColor, normalizeHexColor } from './color.ts'
+
+const LAYOUT_MODE_VALUES: readonly string[] = Object.values(LayoutMode)
+const NAV_THEME_MODE_VALUES: readonly string[] = Object.values(NavThemeMode)
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function isLayoutMode(value: unknown): value is LayoutMode {
-  return value === 'mix' || value === 'side' || value === 'top'
+  return typeof value === 'string' && LAYOUT_MODE_VALUES.includes(value)
 }
 
 function isNavThemeMode(value: unknown): value is NavThemeMode {
-  return value === 'light' || value === 'realDark'
+  return typeof value === 'string' && NAV_THEME_MODE_VALUES.includes(value)
 }
 
 function parseColorPrimary(value: unknown, fallback: string): string {

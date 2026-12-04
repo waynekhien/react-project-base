@@ -1,7 +1,8 @@
 import { theme } from 'antd'
 import type { ThemeConfig } from 'antd'
 import { hexToRgba } from '../lib/color.ts'
-import type { LayoutSettings, NavThemeMode } from '../types/layout-settings.type.ts'
+import { NavThemeMode } from '../types/layout-settings.type.ts'
+import type { LayoutSettings } from '../types/layout-settings.type.ts'
 
 export const APP_FONT_FAMILY = '"Montserrat", ui-sans-serif, system-ui, sans-serif'
 
@@ -64,16 +65,17 @@ export const DARK_THEME_COLORS: ThemeColorPalette = {
 }
 
 export function getThemeColorPalette(navTheme: NavThemeMode): ThemeColorPalette {
-  return navTheme === 'realDark' ? DARK_THEME_COLORS : LIGHT_THEME_COLORS
+  return navTheme === NavThemeMode.REAL_DARK ? DARK_THEME_COLORS : LIGHT_THEME_COLORS
 }
 
 export function getSelectedMenuBgColor(colorPrimary: string, navTheme: NavThemeMode): string {
-  const alpha = navTheme === 'realDark' ? SELECTED_MENU_BG_ALPHA.DARK : SELECTED_MENU_BG_ALPHA.LIGHT
+  const alpha =
+    navTheme === NavThemeMode.REAL_DARK ? SELECTED_MENU_BG_ALPHA.DARK : SELECTED_MENU_BG_ALPHA.LIGHT
   return hexToRgba(colorPrimary, alpha)
 }
 
 export function createAntdTheme(settings: LayoutSettings): ThemeConfig {
-  const isDark = settings.navTheme === 'realDark'
+  const isDark = settings.navTheme === NavThemeMode.REAL_DARK
   const palette = getThemeColorPalette(settings.navTheme)
   const selectedMenuBg = getSelectedMenuBgColor(settings.colorPrimary, settings.navTheme)
 
