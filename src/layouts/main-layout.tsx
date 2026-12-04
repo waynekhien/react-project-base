@@ -1,14 +1,15 @@
 import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
-import { Suspense } from 'react'
+import { Suspense, useMemo } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import MobileDrawerBrand from '../components/mobile-drawer-brand.tsx'
 import PageLoading from '../components/page-loading.tsx'
+import SideSiderHeader from '../components/side-sider-header.tsx'
+import SidebarBrand from '../components/sidebar-brand.tsx'
 import SidebarCollapseButton from '../components/sidebar-collapse-button.tsx'
 import {
   LAYOUT_CONFIG,
   LAYOUT_ROUTE_CONFIG,
-  LAYOUT_TOKEN,
+  createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
 import {
@@ -27,48 +28,82 @@ function MainLayout() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const sidebarCollapsed = useAppSelector((state) => state.ui.sidebarCollapsed)
+  const layoutSettings = useAppSelector((state) => state.layoutSettings)
+
+  const layoutToken = useMemo(() => createLayoutToken(layoutSettings), [layoutSettings])
 
   return (
     <ProLayout
       className="min-h-screen"
+      logo={LAYOUT_CONFIG.LOGO}
       title={LAYOUT_CONFIG.TITLE}
-      layout={LAYOUT_CONFIG.LAYOUT_MODE}
-      navTheme={LAYOUT_CONFIG.NAV_THEME}
+      layout={layoutSettings.layoutMode}
+      navTheme={layoutSettings.navTheme}
+      colorPrimary={layoutSettings.colorPrimary}
       siderWidth={LAYOUT_CONFIG.SIDER_WIDTH}
       fixedHeader={LAYOUT_CONFIG.FIXED_HEADER}
       fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
-      token={LAYOUT_TOKEN}
+      token={layoutToken}
       menu={MENU_SETTINGS}
       route={LAYOUT_ROUTE_CONFIG}
       location={{ pathname: location.pathname }}
       collapsed={sidebarCollapsed}
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
       collapsedButtonRender={false}
-      headerContentRender={(headerProps) =>
-        headerProps.isMobile ? null : (
+      headerContentRender={(headerProps, defaultDom) => {
+        if (layoutSettings.layoutMode === 'top') {
+          return defaultDom
+        }
+
+        if (headerProps.isMobile) {
+          return null
+        }
+
+        return (
           <SidebarCollapseButton
             collapsed={sidebarCollapsed}
             onToggle={() => dispatch(toggleSidebar())}
           />
         )
-      }
+      }}
       onMenuHeaderClick={() => navigate(ROUTES.HOME)}
       menuHeaderRender={(logo, _title, siderProps) => {
         if (!siderProps) {
-          return logo
+          return (
+            <SidebarBrand
+              logo={<img src={LAYOUT_CONFIG.LOGO} alt={LAYOUT_CONFIG.TITLE} />}
+              title={LAYOUT_CONFIG.TITLE}
+              className="w-auto min-w-0"
+            />
+          )
         }
 
-        if (!siderProps.isMobile) {
-          return null
+        if (siderProps.isMobile) {
+          return (
+            <SidebarBrand
+              logo={logo}
+              title={LAYOUT_CONFIG.TITLE}
+              onNavigate={() => dispatch(setSidebarCollapsed(true))}
+            />
+          )
         }
 
-        return (
-          <MobileDrawerBrand
-            logo={logo}
-            title={LAYOUT_CONFIG.TITLE}
-            onNavigate={() => dispatch(setSidebarCollapsed(true))}
-          />
-        )
+        if (layoutSettings.layoutMode === 'side') {
+          return (
+            <SideSiderHeader
+              logo={logo}
+              title={LAYOUT_CONFIG.TITLE}
+              collapsed={Boolean(siderProps.collapsed)}
+              onToggle={() => dispatch(toggleSidebar())}
+            />
+          )
+        }
+
+        if (layoutSettings.layoutMode === 'top') {
+          return <SidebarBrand logo={logo} title={LAYOUT_CONFIG.TITLE} className="pr-4" />
+        }
+
+        return null
       }}
       menuItemRender={renderProLayoutMenuItem}
       itemRender={renderProLayoutBreadcrumbItem}

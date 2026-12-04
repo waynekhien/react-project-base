@@ -7,6 +7,7 @@ import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.t
 
 export const LAYOUT_CONFIG = {
   TITLE: 'React Project Base',
+  LOGO: '/favicon.svg',
   SIDER_WIDTH: 240,
   FIXED_HEADER: true,
   FIX_SIDERBAR: true,
