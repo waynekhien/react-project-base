@@ -5,7 +5,7 @@ Dự án đã cấu hình sẵn thanh cuộn tùy biến toàn cục (mỏng, bo
 ## 1. Kiến trúc & File liên quan
 
 - `src/styles/tokens.css`: Khai báo các biến CSS semantic cho thanh cuộn theo chế độ Sáng (`:root, .light`) và Tối (`.dark`).
-- `src/styles/scrollbar.css`: Cấu hình thanh cuộn mặc định toàn cục, reset conflict với Ant Design Table trên Chromium 121+, và định nghĩa 2 utility class `.scrollbar-hidden`, `.scrollbar-hover`.
+- `src/styles/scrollbar.css`: Cấu hình thanh cuộn mặc định toàn cục, thanh cuộn hiện khi hover cho thanh menu sidebar (`.ant-pro-sider-scroll`), reset conflict với Ant Design Table trên Chromium 121+, và định nghĩa 2 utility class `.scrollbar-hidden`, `.scrollbar-hover`.
 - `src/constants/theme.constant.ts`: Export hằng số `SCROLLBAR_CLASS` để dùng trong TSX mà không cần viết chuỗi cứng.
 
 ---
