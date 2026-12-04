@@ -2,10 +2,14 @@
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
-@import "tailwindcss/utilities.css" layer(utilities) source(".");
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "./styles/tokens.css";
+@import "./styles/scrollbar.css";
 
-@source "../index.html";
+@source not "../.agents";
+@source not "../docs";
+@source not "../AGENTS.md";
+@source not "../README.md";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

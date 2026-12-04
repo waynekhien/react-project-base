@@ -3,6 +3,8 @@
 @layer base {
   :root {
     --primary: #1677ff;
+    --scrollbar-size: 6px;
+    --scrollbar-radius: 9999px;
   }
 
   :root,
@@ -32,6 +34,11 @@
     --chrome: #1e293b;
     --chrome-muted: #64748b;
     --chrome-subtle: #475569;
+
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(100, 116, 139, 0.35);
+    --scrollbar-thumb-hover: rgba(71, 85, 105, 0.6);
+    --scrollbar-thumb-active: rgba(51, 65, 85, 0.78);
   }
 
   .dark {
@@ -60,6 +67,11 @@
     --chrome: #0f172a;
     --chrome-muted: #64748b;
     --chrome-subtle: #475569;
+
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+    --scrollbar-thumb-hover: rgba(148, 163, 184, 0.52);
+    --scrollbar-thumb-active: rgba(203, 213, 225, 0.7);
   }
 }
 

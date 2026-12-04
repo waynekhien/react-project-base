@@ -10,6 +10,11 @@ export const THEME_CSS_VARIABLES = {
   PRIMARY: '--primary',
 } as const
 
+export const SCROLLBAR_CLASS = {
+  HIDDEN: 'scrollbar-hidden',
+  HOVER: 'scrollbar-hover',
+} as const
+
 export const SELECTED_MENU_BG_ALPHA = {
   LIGHT: 0.12,
   DARK: 0.22,
