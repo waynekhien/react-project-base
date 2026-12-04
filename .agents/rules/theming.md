@@ -54,6 +54,7 @@ Trước khi viết class màu hoặc tạo token mới, **luôn đối chiếu 
 | **Preview** | `--chrome` | `bg-chrome` | Thanh chrome tối dùng trong thumbnail minh họa bố cục |
 | **Preview** | `--chrome-muted` | `bg-chrome-muted` | Thanh chỉ báo chính bên trong `bg-chrome` |
 | **Preview** | `--chrome-subtle` | `bg-chrome-subtle` | Thanh chỉ báo phụ bên trong `bg-chrome` |
+| **Scrollbar** | `--scrollbar-size`, `--scrollbar-radius`, `--scrollbar-track`, `--scrollbar-thumb`, `--scrollbar-thumb-hover`, `--scrollbar-thumb-active` | Mặc định global mỏng gọn (`src/styles/scrollbar.css`); dùng `SCROLLBAR_CLASS.HIDDEN` (`.scrollbar-hidden`) hoặc `SCROLLBAR_CLASS.HOVER` (`.scrollbar-hover`) | Thanh cuộn mỏng toàn cục đồng bộ Sáng/Tối |
 
 ---
 
