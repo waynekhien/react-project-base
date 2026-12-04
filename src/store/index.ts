@@ -1,11 +1,22 @@
-import { configureStore } from '@reduxjs/toolkit'
+import { combineReducers, configureStore } from '@reduxjs/toolkit'
+import { loadLayoutSettings } from '../lib/layout-settings-storage.ts'
+import layoutSettingsMiddleware from './middleware/layout-settings.middleware.ts'
+import layoutSettingsReducer from './slices/layout-settings.slice.ts'
 import uiReducer from './slices/ui.slice.ts'
 
-export const store = configureStore({
-  reducer: {
-    ui: uiReducer,
-  },
+const rootReducer = combineReducers({
+  ui: uiReducer,
+  layoutSettings: layoutSettingsReducer,
 })
 
-export type RootState = ReturnType<typeof store.getState>
+export const store = configureStore({
+  reducer: rootReducer,
+  preloadedState: {
+    layoutSettings: loadLayoutSettings(),
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().prepend(layoutSettingsMiddleware.middleware),
+})
+
+export type RootState = ReturnType<typeof rootReducer>
 export type AppDispatch = typeof store.dispatch
