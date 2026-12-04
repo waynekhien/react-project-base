@@ -1,8 +1,10 @@
-@layer theme, base, antd, components, utilities;
+@layer theme, base, antd, antd-pro, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -11,7 +13,13 @@
 @layer base {
   body {
     color: #111827;
+    background-color: #f8fafc;
     font-weight: 500;
+  }
+
+  html.dark body {
+    color: #f1f5f9;
+    background-color: #0b1120;
   }
 }
 
@@ -24,5 +32,44 @@
   .ant-menu .ant-menu-item-selected,
   .ant-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
     font-weight: 600;
+  }
+
+  .ant-pro-sider-logo {
+    padding-inline: 8px;
+  }
+
+  .ant-pro-top-nav-header-base-menu {
+    justify-content: center;
+  }
+
+  .ant-pro-top-nav-header-main:not(:has(> :nth-child(3)))::after {
+    content: "";
+    flex: 0 1 200px;
+  }
+
+  @media (max-width: 767px) {
+    .ant-pro-global-header {
+      margin-inline: 12px;
+    }
+
+    .ant-pro-layout-content:not(.ant-pro-layout-content-has-page-container) {
+      padding-inline: 12px;
+      padding-block: 16px;
+    }
+
+    .ant-pro-page-container-warp-page-header {
+      padding-inline: 12px;
+      padding-block-end: 12px;
+    }
+
+    .ant-pro-page-container-children-container {
+      padding-inline: 12px;
+      padding-block-end: 16px;
+    }
+
+    .ant-pro-card .ant-pro-card-header,
+    .ant-pro-card .ant-pro-card-body {
+      padding-inline: 16px;
+    }
   }
 }
