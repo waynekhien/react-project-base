@@ -25,7 +25,12 @@ function SettingsPage() {
     <PageContainer
       title="Cài đặt"
       extra={
-        <Button icon={<UndoOutlined />} disabled={isDefault} onClick={handleResetSettings}>
+        <Button
+          type="primary"
+          icon={<UndoOutlined />}
+          disabled={isDefault}
+          onClick={handleResetSettings}
+        >
           Khôi phục mặc định
         </Button>
       }
