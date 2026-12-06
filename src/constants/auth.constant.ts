@@ -5,10 +5,15 @@ export const AUTH_TOKEN_STORAGE_KEYS = {
   REFRESH_TOKEN: 'react-project-base:refresh-token',
 } as const
 
-export const AUTH_LOGIN_COPY = {
-  SUBTITLE: 'Nhập email và mật khẩu để truy cập hệ thống.',
+const SHARED_AUTH_FIELD_COPY = {
   EMAIL_LABEL: 'Email',
   EMAIL_PLACEHOLDER: 'name@example.com',
+} as const
+
+export const AUTH_LOGIN_COPY = {
+  SUBTITLE: 'Nhập email và mật khẩu để truy cập hệ thống.',
+  EMAIL_LABEL: SHARED_AUTH_FIELD_COPY.EMAIL_LABEL,
+  EMAIL_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.EMAIL_PLACEHOLDER,
   PASSWORD_LABEL: 'Mật khẩu',
   PASSWORD_PLACEHOLDER: 'Nhập mật khẩu',
   FORGOT_PASSWORD_LINK: 'Quên mật khẩu?',
@@ -20,6 +25,18 @@ export const AUTH_LOGIN_COPY = {
 export const AUTH_LOGIN_FIELD_IDS = {
   EMAIL: 'login-email',
   PASSWORD: 'login-password',
+} as const
+
+export const AUTH_FORGOT_PASSWORD_COPY = {
+  SUBTITLE: 'Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu.',
+  EMAIL_LABEL: SHARED_AUTH_FIELD_COPY.EMAIL_LABEL,
+  EMAIL_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.EMAIL_PLACEHOLDER,
+  SUBMIT_BUTTON: 'Gửi yêu cầu đặt lại mật khẩu',
+  BACK_TO_LOGIN_LINK: 'Quay lại đăng nhập',
+} as const
+
+export const AUTH_FORGOT_PASSWORD_FIELD_IDS = {
+  EMAIL: 'forgot-password-email',
 } as const
 
 export type AuthRoutePath =
