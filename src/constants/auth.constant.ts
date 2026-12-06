@@ -8,14 +8,16 @@ export const AUTH_TOKEN_STORAGE_KEYS = {
 const SHARED_AUTH_FIELD_COPY = {
   EMAIL_LABEL: 'Email',
   EMAIL_PLACEHOLDER: 'name@example.com',
+  PASSWORD_LABEL: 'Mật khẩu',
+  PASSWORD_PLACEHOLDER: 'Nhập mật khẩu',
 } as const
 
 export const AUTH_LOGIN_COPY = {
   SUBTITLE: 'Nhập email và mật khẩu để truy cập hệ thống.',
   EMAIL_LABEL: SHARED_AUTH_FIELD_COPY.EMAIL_LABEL,
   EMAIL_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.EMAIL_PLACEHOLDER,
-  PASSWORD_LABEL: 'Mật khẩu',
-  PASSWORD_PLACEHOLDER: 'Nhập mật khẩu',
+  PASSWORD_LABEL: SHARED_AUTH_FIELD_COPY.PASSWORD_LABEL,
+  PASSWORD_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.PASSWORD_PLACEHOLDER,
   FORGOT_PASSWORD_LINK: 'Quên mật khẩu?',
   SUBMIT_BUTTON: 'Đăng nhập',
   REGISTER_PROMPT: 'Chưa có tài khoản?',
@@ -37,6 +39,36 @@ export const AUTH_FORGOT_PASSWORD_COPY = {
 
 export const AUTH_FORGOT_PASSWORD_FIELD_IDS = {
   EMAIL: 'forgot-password-email',
+} as const
+
+export const AUTH_REGISTER_COPY = {
+  SUBTITLE: 'Tạo tài khoản mới để bắt đầu sử dụng hệ thống.',
+  NAME_LABEL: 'Họ và tên',
+  NAME_PLACEHOLDER: 'Nguyễn Văn A',
+  EMAIL_LABEL: SHARED_AUTH_FIELD_COPY.EMAIL_LABEL,
+  EMAIL_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.EMAIL_PLACEHOLDER,
+  PASSWORD_LABEL: SHARED_AUTH_FIELD_COPY.PASSWORD_LABEL,
+  PASSWORD_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.PASSWORD_PLACEHOLDER,
+  PASSWORD_HINT: 'Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường và chữ số.',
+  CONFIRM_PASSWORD_LABEL: 'Xác nhận mật khẩu',
+  CONFIRM_PASSWORD_PLACEHOLDER: 'Nhập lại mật khẩu',
+  OPTIONAL_SECTION_TITLE: 'Thông tin bổ sung (tùy chọn)',
+  GENDER_LABEL: 'Giới tính',
+  GENDER_PLACEHOLDER: 'Chọn giới tính',
+  PHONE_LABEL: 'Số điện thoại',
+  PHONE_PLACEHOLDER: '0912345678',
+  SUBMIT_BUTTON: 'Đăng ký',
+  LOGIN_PROMPT: 'Đã có tài khoản?',
+  LOGIN_LINK: 'Đăng nhập',
+} as const
+
+export const AUTH_REGISTER_FIELD_IDS = {
+  NAME: 'register-name',
+  EMAIL: 'register-email',
+  PASSWORD: 'register-password',
+  CONFIRM_PASSWORD: 'register-confirm-password',
+  GENDER: 'register-gender',
+  PHONE: 'register-phone',
 } as const
 
 export type AuthRoutePath =
