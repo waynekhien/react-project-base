@@ -5,6 +5,23 @@ export const AUTH_TOKEN_STORAGE_KEYS = {
   REFRESH_TOKEN: 'react-project-base:refresh-token',
 } as const
 
+export const AUTH_LOGIN_COPY = {
+  SUBTITLE: 'Nhập email và mật khẩu để truy cập hệ thống.',
+  EMAIL_LABEL: 'Email',
+  EMAIL_PLACEHOLDER: 'name@example.com',
+  PASSWORD_LABEL: 'Mật khẩu',
+  PASSWORD_PLACEHOLDER: 'Nhập mật khẩu',
+  FORGOT_PASSWORD_LINK: 'Quên mật khẩu?',
+  SUBMIT_BUTTON: 'Đăng nhập',
+  REGISTER_PROMPT: 'Chưa có tài khoản?',
+  REGISTER_LINK: 'Đăng ký ngay',
+} as const
+
+export const AUTH_LOGIN_FIELD_IDS = {
+  EMAIL: 'login-email',
+  PASSWORD: 'login-password',
+} as const
+
 export type AuthRoutePath =
   | typeof ROUTES.LOGIN
   | typeof ROUTES.REGISTER
