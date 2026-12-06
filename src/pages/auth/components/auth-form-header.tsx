@@ -8,10 +8,12 @@ interface AuthFormHeaderProps {
 
 function AuthFormHeader({ title, subtitle }: AuthFormHeaderProps) {
   return (
-    <header className="mb-8 space-y-5">
-      <div className="flex items-center gap-2.5">
-        <BrandLogo />
-        <span className="text-sm leading-6 font-semibold text-heading">{ENV.APP_NAME}</span>
+    <header className="mb-8 flex flex-col items-center space-y-5 text-center">
+      <div className="flex items-center justify-center gap-3">
+        <BrandLogo className="size-11" />
+        <span className="text-lg leading-7 font-semibold tracking-tight text-heading">
+          {ENV.APP_NAME}
+        </span>
       </div>
 
       <div className="space-y-1.5">

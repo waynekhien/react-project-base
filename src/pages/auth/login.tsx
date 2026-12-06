@@ -29,7 +29,7 @@ function LoginPage() {
   }
 
   return (
-    <section className="w-full max-w-md">
+    <section className="w-full">
       <AuthFormHeader title={ROUTE_TITLES.LOGIN} subtitle={AUTH_LOGIN_COPY.SUBTITLE} />
 
       <form noValidate onSubmit={handleSubmit(handleLoginSubmit)}>

@@ -14,7 +14,10 @@ function AuthIllustration({ src, alt, className }: AuthIllustrationProps) {
     <img
       src={themedSrc}
       alt={alt}
-      className={cn('h-auto w-full max-w-lg select-none object-contain', className)}
+      className={cn(
+        'h-auto max-h-[78vh] w-[min(78%,78vh)] select-none object-contain',
+        className,
+      )}
     />
   )
 }

@@ -37,7 +37,7 @@ function RegisterPage() {
   }
 
   return (
-    <section className="w-full max-w-md">
+    <section className="w-full">
       <AuthFormHeader title={ROUTE_TITLES.REGISTER} subtitle={AUTH_REGISTER_COPY.SUBTITLE} />
 
       <form noValidate onSubmit={handleSubmit(handleRegisterSubmit)}>

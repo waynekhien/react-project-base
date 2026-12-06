@@ -31,7 +31,7 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <section className="w-full max-w-md">
+    <section className="w-full">
       <AuthFormHeader
         title={ROUTE_TITLES.FORGOT_PASSWORD}
         subtitle={AUTH_FORGOT_PASSWORD_COPY.SUBTITLE}
