@@ -14,6 +14,7 @@ docs
 *.log
 Dockerfile
 .dockerignore
+docker-compose.yml
 README.md
 AGENTS.md
 DESIGN.md

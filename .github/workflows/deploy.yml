@@ -71,7 +71,7 @@ jobs:
           key: ${{ secrets.AWS_EC2_SSH_KEY }}
           script_stop: true
           script: |
-            cd /opt/waynekhien
+            cd /opt/waynekhien/fe
             docker compose pull frontend
             docker compose up -d --no-deps frontend
             docker image prune -f
