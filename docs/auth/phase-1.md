@@ -41,9 +41,9 @@ Xây dựng toàn bộ lớp hạ tầng giao tiếp Backend (`nest-base`) cho m
   - *Đã làm:* Đưa các hằng số khớp 100% với `nest-base` ra constant:
     - `AUTH_FIELD_LIMITS`: `EMAIL_MAX_LENGTH = 255`, `NAME_MAX_LENGTH = 100`, `PASSWORD_MIN_LENGTH = 8`, `PASSWORD_MAX_LENGTH = 72`, `PASSWORD_MAX_BYTES = 72`, `PHONE_MAX_LENGTH = 20`.
     - `AUTH_PATTERNS`: `PASSWORD_STRENGTH = /^(?!\s)(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*(?<!\s)$/`, `PHONE = /^\+?[0-9](?:[\s-]?[0-9]){6,19}$/`.
-    - `AUTH_ERROR_CODES`: hằng số khớp `ServerExceptionType` của BE (`invalid_credentials`, `user_already_exists`, `user_deactivated`, `unauthorized`, `invalid_refresh_token`, `invalid_current_password`, `password_unchanged`, `request_payload_validation_error`, `too_many_requests`).
+    - `AUTH_ERROR_CODES`: hằng số khớp `ServerExceptionType` của BE (`invalid_credentials`, `user_already_exists`, `user_deactivated`, `unauthorized`, `invalid_refresh_token`, `invalid_current_password`, `password_unchanged`, `request_payload_validation_error`, `too_many_requests`) dùng cho rẽ nhánh logic trên FE (như xử lý thu hồi phiên hoặc gắn lỗi đúng field).
     - `USER_GENDER_OPTIONS`: danh sách label/value tiếng Việt cho `<Select>` (`male` → Nam, `female` → Nữ, `other` → Khác).
-    - `AUTH_VALIDATION_MESSAGES` & `AUTH_SERVER_ERROR_MESSAGES`: thông điệp hiển thị thống nhất tiếng Việt.
+    - `AUTH_VALIDATION_MESSAGES`: thông điệp validate form phía client bằng tiếng Việt; còn thông điệp lỗi phản hồi từ server được đọc trực tiếp từ `message` tiếng Việt do BE (`nest-base`) trả về.
 
 ### 3.2. Định nghĩa TypeScript Types
 - [x] **Tạo `src/types/api.type.ts`**
@@ -56,7 +56,7 @@ Xây dựng toàn bộ lớp hạ tầng giao tiếp Backend (`nest-base`) cho m
   - *Đã làm:* Khai báo `AUTH_TOKEN_STORAGE_KEYS` trong `src/constants/auth.constant.ts`; cung cấp `getAccessToken()`, `getRefreshToken()`, `hasStoredTokens()`, `setAuthTokens(tokens: AuthTokenPair)`, `clearAuthTokens()`.
   - *Lưu ý error handling:* Không nuốt lỗi trong `try / catch`, luôn ghi log ngữ cảnh và `throw` kèm `{ cause: error }`.
 - [x] **Tạo `src/lib/api-error.ts`**
-  - *Đã làm:* Viết type guard `isAuthErrorCode`, `isApiErrorResponse`, hàm `parseApiError(error: unknown): ApiErrorResponse | null` và `getAuthErrorMessage(error: unknown, fallbackMessage: string): string`.
+  - *Đã làm:* Viết type guard `isApiErrorResponse`, hàm `parseApiError(error: unknown): ApiErrorResponse | null` và `getAuthErrorMessage(error: unknown, fallbackMessage: string): string` (ưu tiên hiển thị trực tiếp `message` tiếng Việt trả về từ BE, chỉ dùng `fallbackMessage` khi không parse được hoặc rỗng).
 - [x] **Tạo `src/lib/http-client.ts`**
   - *Đã làm:*
     - Khởi tạo `httpClient` và `refreshHttpClient` tách biệt để tránh vòng lặp vô hạn.

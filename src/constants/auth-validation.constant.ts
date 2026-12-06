@@ -60,18 +60,3 @@ export const AUTH_VALIDATION_MESSAGES = {
   PHONE_MAX_LENGTH: `Số điện thoại tối đa ${AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH} ký tự`,
   PHONE_INVALID: 'Số điện thoại không hợp lệ (7–20 chữ số, có thể bắt đầu bằng +)',
 } as const
-
-export const AUTH_SERVER_ERROR_MESSAGES: Readonly<Record<AuthErrorCode, string>> = {
-  [AUTH_ERROR_CODES.INVALID_CREDENTIALS]: 'Email hoặc mật khẩu không chính xác',
-  [AUTH_ERROR_CODES.INVALID_CURRENT_PASSWORD]: 'Mật khẩu hiện tại không chính xác',
-  [AUTH_ERROR_CODES.PASSWORD_UNCHANGED]: 'Mật khẩu mới phải khác mật khẩu hiện tại',
-  [AUTH_ERROR_CODES.INVALID_REFRESH_TOKEN]: 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại',
-  [AUTH_ERROR_CODES.UNAUTHORIZED]: 'Bạn cần đăng nhập để thực hiện thao tác này',
-  [AUTH_ERROR_CODES.USER_NOT_FOUND]: 'Không tìm thấy thông tin tài khoản',
-  [AUTH_ERROR_CODES.USER_ALREADY_EXISTS]: 'Email này đã được sử dụng',
-  [AUTH_ERROR_CODES.USER_DEACTIVATED]: 'Tài khoản của bạn đã bị vô hiệu hóa',
-  [AUTH_ERROR_CODES.REQUEST_PAYLOAD_VALIDATION_ERROR]:
-    'Dữ liệu gửi lên chưa hợp lệ, vui lòng kiểm tra lại',
-  [AUTH_ERROR_CODES.TOO_MANY_REQUESTS]:
-    'Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút',
-}
