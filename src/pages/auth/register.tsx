@@ -1,26 +1,25 @@
-import { LockFilled, MailFilled, PhoneFilled, UserOutlined } from '@ant-design/icons'
+import { LockFilled, MailFilled, UserOutlined } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Divider, Form, Input, Select } from 'antd'
+import { Button, Divider, Form, Input } from 'antd'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { USER_GENDER_OPTIONS } from '../../constants/auth-validation.constant.ts'
-import { AUTH_REGISTER_COPY, AUTH_REGISTER_FIELD_IDS } from '../../constants/auth.constant.ts'
+import GoogleAuthButton from '../../components/google-auth-button.tsx'
+import {
+  AUTH_REGISTER_COPY,
+  AUTH_REGISTER_FIELD_IDS,
+  AUTH_SOCIAL_COPY,
+} from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/use-document-title.ts'
 import { registerSchema } from '../../schemas/auth.schema.ts'
 import type { RegisterFormValues } from '../../schemas/auth.schema.ts'
-import type { UserGender } from '../../types/auth.type.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
-
-const GENDER_SELECT_OPTIONS = [...USER_GENDER_OPTIONS]
 
 const DEFAULT_REGISTER_VALUES: RegisterFormValues = {
   name: '',
   email: '',
   password: '',
   confirmPassword: '',
-  gender: null,
-  phone: '',
 }
 
 function RegisterPage() {
@@ -97,7 +96,6 @@ function RegisterPage() {
                 htmlFor={AUTH_REGISTER_FIELD_IDS.PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
-                extra={AUTH_REGISTER_COPY.PASSWORD_HINT}
               >
                 <Input.Password
                   {...field}
@@ -133,62 +131,6 @@ function RegisterPage() {
             )}
           />
 
-          <Divider plain className="my-4">
-            <span className="text-xs font-medium text-foreground-muted">
-              {AUTH_REGISTER_COPY.OPTIONAL_SECTION_TITLE}
-            </span>
-          </Divider>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-4">
-            <Controller
-              name="gender"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Form.Item
-                  label={AUTH_REGISTER_COPY.GENDER_LABEL}
-                  htmlFor={AUTH_REGISTER_FIELD_IDS.GENDER}
-                  validateStatus={fieldState.error ? 'error' : undefined}
-                  help={fieldState.error?.message}
-                >
-                  <Select<UserGender | undefined>
-                    id={AUTH_REGISTER_FIELD_IDS.GENDER}
-                    allowClear
-                    options={GENDER_SELECT_OPTIONS}
-                    placeholder={AUTH_REGISTER_COPY.GENDER_PLACEHOLDER}
-                    value={field.value ?? undefined}
-                    onBlur={field.onBlur}
-                    onChange={(value) => field.onChange(value ?? null)}
-                    disabled={isSubmitting}
-                  />
-                </Form.Item>
-              )}
-            />
-
-            <Controller
-              name="phone"
-              control={control}
-              render={({ field, fieldState }) => (
-                <Form.Item
-                  label={AUTH_REGISTER_COPY.PHONE_LABEL}
-                  htmlFor={AUTH_REGISTER_FIELD_IDS.PHONE}
-                  validateStatus={fieldState.error ? 'error' : undefined}
-                  help={fieldState.error?.message}
-                >
-                  <Input
-                    {...field}
-                    id={AUTH_REGISTER_FIELD_IDS.PHONE}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    prefix={<PhoneFilled className="text-foreground-subtle" />}
-                    placeholder={AUTH_REGISTER_COPY.PHONE_PLACEHOLDER}
-                    disabled={isSubmitting}
-                  />
-                </Form.Item>
-              )}
-            />
-          </div>
-
           <Button
             type="primary"
             htmlType="submit"
@@ -200,6 +142,14 @@ function RegisterPage() {
           </Button>
         </Form>
       </form>
+
+      <Divider plain className="my-5">
+        <span className="text-xs font-medium text-foreground-muted">
+          {AUTH_SOCIAL_COPY.DIVIDER_TEXT}
+        </span>
+      </Divider>
+
+      <GoogleAuthButton label={AUTH_SOCIAL_COPY.GOOGLE_REGISTER_BUTTON} disabled={isSubmitting} />
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
         {AUTH_REGISTER_COPY.LOGIN_PROMPT}{' '}

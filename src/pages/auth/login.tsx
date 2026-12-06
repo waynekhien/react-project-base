@@ -1,9 +1,14 @@
 import { LockFilled, MailFilled } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Form, Input } from 'antd'
+import { Button, Divider, Form, Input } from 'antd'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { AUTH_LOGIN_COPY, AUTH_LOGIN_FIELD_IDS } from '../../constants/auth.constant.ts'
+import GoogleAuthButton from '../../components/google-auth-button.tsx'
+import {
+  AUTH_LOGIN_COPY,
+  AUTH_LOGIN_FIELD_IDS,
+  AUTH_SOCIAL_COPY,
+} from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/use-document-title.ts'
 import { loginSchema } from '../../schemas/auth.schema.ts'
@@ -101,6 +106,14 @@ function LoginPage() {
           </Button>
         </Form>
       </form>
+
+      <Divider plain className="my-5">
+        <span className="text-xs font-medium text-foreground-muted">
+          {AUTH_SOCIAL_COPY.DIVIDER_TEXT}
+        </span>
+      </Divider>
+
+      <GoogleAuthButton label={AUTH_SOCIAL_COPY.GOOGLE_LOGIN_BUTTON} disabled={isSubmitting} />
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
         {AUTH_LOGIN_COPY.REGISTER_PROMPT}{' '}

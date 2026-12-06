@@ -49,14 +49,8 @@ export const AUTH_REGISTER_COPY = {
   EMAIL_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.EMAIL_PLACEHOLDER,
   PASSWORD_LABEL: SHARED_AUTH_FIELD_COPY.PASSWORD_LABEL,
   PASSWORD_PLACEHOLDER: SHARED_AUTH_FIELD_COPY.PASSWORD_PLACEHOLDER,
-  PASSWORD_HINT: 'Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường và chữ số.',
   CONFIRM_PASSWORD_LABEL: 'Xác nhận mật khẩu',
   CONFIRM_PASSWORD_PLACEHOLDER: 'Nhập lại mật khẩu',
-  OPTIONAL_SECTION_TITLE: 'Thông tin bổ sung (tùy chọn)',
-  GENDER_LABEL: 'Giới tính',
-  GENDER_PLACEHOLDER: 'Chọn giới tính',
-  PHONE_LABEL: 'Số điện thoại',
-  PHONE_PLACEHOLDER: '0912345678',
   SUBMIT_BUTTON: 'Đăng ký',
   LOGIN_PROMPT: 'Đã có tài khoản?',
   LOGIN_LINK: 'Đăng nhập',
@@ -67,8 +61,17 @@ export const AUTH_REGISTER_FIELD_IDS = {
   EMAIL: 'register-email',
   PASSWORD: 'register-password',
   CONFIRM_PASSWORD: 'register-confirm-password',
-  GENDER: 'register-gender',
-  PHONE: 'register-phone',
+} as const
+
+export const AUTH_SOCIAL_ICONS = {
+  GOOGLE: '/icon/google.svg',
+} as const
+
+export const AUTH_SOCIAL_COPY = {
+  DIVIDER_TEXT: 'Hoặc',
+  GOOGLE_LOGIN_BUTTON: 'Đăng nhập bằng Google',
+  GOOGLE_REGISTER_BUTTON: 'Đăng ký bằng Google',
+  GOOGLE_IN_DEVELOPMENT_MESSAGE: 'Chức năng đang trong quá trình phát triển',
 } as const
 
 export type AuthRoutePath =
