@@ -1,6 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient } from '@tanstack/react-query'
 import { clearAuthTokens, setAuthTokens } from '../../lib/auth-token.ts'
+import { bumpAuthSessionEpoch } from '../../lib/http-client.ts'
+import { useAppDispatch } from '../../store/hooks.ts'
+import type { AppDispatch } from '../../store/index.ts'
+import { sessionCleared, sessionEstablished } from '../../store/slices/auth.slice.ts'
 import type { LoginResponseData } from '../../types/auth.type.ts'
 import { authKeys } from './auth.keys.ts'
 import {
@@ -12,29 +16,39 @@ import {
   updateOwnProfile,
 } from './auth.service.ts'
 
-// Lưu cặp token và cập nhật cache thông tin người dùng sau khi xác thực
-function persistAuthenticatedSession(queryClient: QueryClient, data: LoginResponseData): void {
+// Lưu cặp token, làm sạch cache cũ và đồng bộ trạng thái phiên sau khi đăng nhập
+function persistAuthenticatedSession(
+  queryClient: QueryClient,
+  dispatch: AppDispatch,
+  data: LoginResponseData,
+): void {
+  bumpAuthSessionEpoch()
   setAuthTokens({
     accessToken: data.accessToken,
     refreshToken: data.refreshToken,
   })
+  queryClient.clear()
   queryClient.setQueryData(authKeys.me(), data.user)
+  dispatch(sessionEstablished())
 }
 
-// Xóa token và dọn sạch toàn bộ cache phiên đăng nhập
-function clearAuthenticatedSession(queryClient: QueryClient): void {
+// Xóa token, dọn sạch toàn bộ cache và đặt lại trạng thái phiên đăng nhập
+function clearAuthenticatedSession(queryClient: QueryClient, dispatch: AppDispatch): void {
+  bumpAuthSessionEpoch()
   clearAuthTokens()
   queryClient.clear()
+  dispatch(sessionCleared())
 }
 
 // Mutation đăng nhập tài khoản
 export function useLoginMutation() {
   const queryClient = useQueryClient()
+  const dispatch = useAppDispatch()
 
   return useMutation({
     mutationFn: loginAccount,
     onSuccess: (response) => {
-      persistAuthenticatedSession(queryClient, response.data)
+      persistAuthenticatedSession(queryClient, dispatch, response.data)
     },
   })
 }
@@ -61,11 +75,12 @@ export function useUpdateProfileMutation() {
 // Mutation đổi mật khẩu và đăng xuất phiên hiện tại
 export function useChangePasswordMutation() {
   const queryClient = useQueryClient()
+  const dispatch = useAppDispatch()
 
   return useMutation({
     mutationFn: changeOwnPassword,
     onSuccess: () => {
-      clearAuthenticatedSession(queryClient)
+      clearAuthenticatedSession(queryClient, dispatch)
     },
   })
 }
@@ -73,11 +88,12 @@ export function useChangePasswordMutation() {
 // Mutation đăng xuất phiên hiện tại
 export function useLogoutMutation() {
   const queryClient = useQueryClient()
+  const dispatch = useAppDispatch()
 
   return useMutation({
     mutationFn: logoutSession,
     onSettled: () => {
-      clearAuthenticatedSession(queryClient)
+      clearAuthenticatedSession(queryClient, dispatch)
     },
   })
 }
@@ -85,11 +101,12 @@ export function useLogoutMutation() {
 // Mutation đăng xuất khỏi tất cả thiết bị
 export function useLogoutAllMutation() {
   const queryClient = useQueryClient()
+  const dispatch = useAppDispatch()
 
   return useMutation({
     mutationFn: logoutAllSessions,
     onSettled: () => {
-      clearAuthenticatedSession(queryClient)
+      clearAuthenticatedSession(queryClient, dispatch)
     },
   })
 }

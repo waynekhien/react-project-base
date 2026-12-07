@@ -12,9 +12,11 @@ export const HTTP_STATUS = {
   UNAUTHORIZED: 401,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
+  REQUEST_TIMEOUT: 408,
   CONFLICT: 409,
   UNPROCESSABLE_ENTITY: 422,
   TOO_MANY_REQUESTS: 429,
+  INTERNAL_SERVER_ERROR: 500,
 } as const
 
 export const HTTP_CLIENT_CONFIG = {
@@ -34,8 +36,15 @@ export const API_ENDPOINTS = {
   },
 } as const
 
-export const AUTH_REFRESH_EXCLUDED_ENDPOINTS: readonly string[] = [
+// Các endpoint công khai không cần gắn Authorization header
+export const AUTH_PUBLIC_ENDPOINTS: readonly string[] = [
   API_ENDPOINTS.AUTH.LOGIN,
   API_ENDPOINTS.AUTH.REGISTER,
   API_ENDPOINTS.AUTH.REFRESH,
+]
+
+// Các endpoint không tự kích hoạt luồng refresh token khi nhận 401
+export const AUTH_REFRESH_EXCLUDED_ENDPOINTS: readonly string[] = [
+  ...AUTH_PUBLIC_ENDPOINTS,
+  API_ENDPOINTS.AUTH.LOGOUT,
 ]

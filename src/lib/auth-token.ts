@@ -55,3 +55,25 @@ export function clearAuthTokens(): void {
     throw new Error('Failed to clear authentication tokens from localStorage', { cause: error })
   }
 }
+
+// Lắng nghe thay đổi token từ các tab khác cùng origin qua storage event
+export function subscribeAuthTokenStorageChanges(listener: () => void): () => void {
+  if (typeof window === 'undefined') {
+    return () => undefined
+  }
+
+  const handleStorageChange = (event: StorageEvent): void => {
+    if (
+      event.key === null ||
+      event.key === AUTH_TOKEN_STORAGE_KEYS.ACCESS_TOKEN ||
+      event.key === AUTH_TOKEN_STORAGE_KEYS.REFRESH_TOKEN
+    ) {
+      listener()
+    }
+  }
+
+  window.addEventListener('storage', handleStorageChange)
+  return () => {
+    window.removeEventListener('storage', handleStorageChange)
+  }
+}

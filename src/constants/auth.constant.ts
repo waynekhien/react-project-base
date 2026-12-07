@@ -5,6 +5,12 @@ export const AUTH_TOKEN_STORAGE_KEYS = {
   REFRESH_TOKEN: 'react-project-base:refresh-token',
 } as const
 
+export const AUTH_SESSION_COPY = {
+  VERIFY_FAILED_TITLE: 'Không thể xác thực phiên đăng nhập',
+  VERIFY_FAILED_SUBTITLE: 'Vui lòng kiểm tra kết nối mạng và thử lại.',
+  RETRY_BUTTON: 'Thử lại',
+} as const
+
 const SHARED_AUTH_FIELD_COPY = {
   EMAIL_LABEL: 'Email',
   EMAIL_PLACEHOLDER: 'name@example.com',

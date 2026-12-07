@@ -1,6 +1,8 @@
 import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import GuestRoute from './components/guest-route.tsx'
 import PageLoading from './components/page-loading.tsx'
+import ProtectedRoute from './components/protected-route.tsx'
 import { AUTH_ROUTE_REDIRECTS, ROUTES } from './constants/routes.constant.ts'
 import AuthLayout from './layouts/auth-layout.tsx'
 import MainLayout from './layouts/main-layout.tsx'
@@ -23,14 +25,18 @@ function App() {
             element={<Navigate to={redirect.to} replace />}
           />
         ))}
-        <Route element={<AuthLayout />}>
-          <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-          <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+        <Route element={<GuestRoute />}>
+          <Route element={<AuthLayout />}>
+            <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+            <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+            <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+          </Route>
         </Route>
-        <Route element={<MainLayout />}>
-          <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<MainLayout />}>
+            <Route path={ROUTES.HOME} element={<HomePage />} />
+            <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
+          </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

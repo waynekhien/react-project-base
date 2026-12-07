@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './app.tsx'
 import AntdProvider from './providers/antd.tsx'
+import AuthProvider from './providers/auth.tsx'
 import ReactQueryProvider from './providers/react-query.tsx'
 import ReduxProvider from './providers/redux.tsx'
 import RouterProvider from './providers/router.tsx'
@@ -19,7 +20,9 @@ createRoot(rootElement).render(
       <ReactQueryProvider>
         <RouterProvider>
           <AntdProvider>
-            <App />
+            <AuthProvider>
+              <App />
+            </AuthProvider>
           </AntdProvider>
         </RouterProvider>
       </ReactQueryProvider>
