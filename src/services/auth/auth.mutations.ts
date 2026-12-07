@@ -33,8 +33,8 @@ export function useLoginMutation() {
 
   return useMutation({
     mutationFn: loginAccount,
-    onSuccess: (data) => {
-      persistAuthenticatedSession(queryClient, data)
+    onSuccess: (response) => {
+      persistAuthenticatedSession(queryClient, response.data)
     },
   })
 }

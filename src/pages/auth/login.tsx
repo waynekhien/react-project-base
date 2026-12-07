@@ -1,7 +1,6 @@
 import { LockFilled, MailFilled } from '@ant-design/icons'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Divider, Form, Input } from 'antd'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import GoogleAuthButton from '../../components/google-auth-button.tsx'
 import {
@@ -11,33 +10,19 @@ import {
 } from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/use-document-title.ts'
-import { loginSchema } from '../../schemas/auth.schema.ts'
-import type { LoginFormValues } from '../../schemas/auth.schema.ts'
+import { useLoginForm } from '../../hooks/use-login-form.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
-
-const DEFAULT_LOGIN_VALUES: LoginFormValues = {
-  email: '',
-  password: '',
-}
 
 function LoginPage() {
   useDocumentTitle(ROUTE_TITLES.LOGIN)
 
-  const { control, handleSubmit, formState } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: DEFAULT_LOGIN_VALUES,
-  })
-  const { isSubmitting } = formState
-
-  function handleLoginSubmit(): void {
-    // Tích hợp gọi API đăng nhập ở bước tiếp theo
-  }
+  const { control, isSubmitting, onSubmit } = useLoginForm()
 
   return (
     <section className="w-full">
       <AuthFormHeader title={ROUTE_TITLES.LOGIN} subtitle={AUTH_LOGIN_COPY.SUBTITLE} />
 
-      <form noValidate onSubmit={handleSubmit(handleLoginSubmit)}>
+      <form noValidate onSubmit={onSubmit}>
         <Form component={false} layout="vertical" size="large">
           <Controller
             name="email"

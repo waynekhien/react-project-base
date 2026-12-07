@@ -2,11 +2,21 @@ import type { FieldValues, Path, UseFormSetError } from 'react-hook-form'
 import { AUTH_ERROR_CODES } from '../constants/auth-validation.constant.ts'
 import { getApiErrorMessage, getValidationErrorDetails, parseApiError } from './api-error.ts'
 
-const SERVER_FORM_ERROR_TYPE = 'server'
+export const SERVER_FORM_ERROR_TYPE = 'server'
+
+export type ErrorCodeFieldTarget<TFieldValues extends FieldValues> =
+  | Path<TFieldValues>
+  | readonly Path<TFieldValues>[]
 
 export interface ApplyServerFormErrorsOptions<TFieldValues extends FieldValues> {
   validFields: readonly Path<TFieldValues>[]
-  errorCodeFieldMap?: Partial<Record<string, Path<TFieldValues>>>
+  errorCodeFieldMap?: Partial<Record<string, ErrorCodeFieldTarget<TFieldValues>>>
+}
+
+function isFieldList<TFieldValues extends FieldValues>(
+  target: ErrorCodeFieldTarget<TFieldValues>,
+): target is readonly Path<TFieldValues>[] {
+  return Array.isArray(target)
 }
 
 function findMatchingField<TFieldValues extends FieldValues>(
@@ -30,10 +40,25 @@ export function applyServerFormErrors<TFieldValues extends FieldValues>(
     return errorMessage
   }
 
-  const mappedField = errorCodeFieldMap?.[apiError.errorCode]
-  if (mappedField !== undefined && errorMessage !== null) {
+  const mappedTarget = errorCodeFieldMap?.[apiError.errorCode]
+  if (mappedTarget !== undefined && errorMessage !== null) {
+    if (isFieldList(mappedTarget)) {
+      const lastIndex = mappedTarget.length - 1
+      mappedTarget.forEach((field, index) => {
+        const isLastField = index === lastIndex
+        setError(
+          field,
+          isLastField
+            ? { type: SERVER_FORM_ERROR_TYPE, message: errorMessage }
+            : { type: SERVER_FORM_ERROR_TYPE },
+          { shouldFocus: isLastField },
+        )
+      })
+      return errorMessage
+    }
+
     setError(
-      mappedField,
+      mappedTarget,
       { type: SERVER_FORM_ERROR_TYPE, message: errorMessage },
       { shouldFocus: true },
     )

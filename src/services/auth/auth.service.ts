@@ -25,12 +25,14 @@ export async function registerAccount(
 }
 
 // Đăng nhập tài khoản bằng email và mật khẩu
-export async function loginAccount(payload: LoginPayload): Promise<LoginResponseData> {
+export async function loginAccount(
+  payload: LoginPayload,
+): Promise<ApiSuccessResponse<LoginResponseData>> {
   const response = await httpClient.post<ApiSuccessResponse<LoginResponseData>>(
     API_ENDPOINTS.AUTH.LOGIN,
     payload,
   )
-  return response.data.data
+  return response.data
 }
 
 // Lấy thông tin tài khoản đang đăng nhập
