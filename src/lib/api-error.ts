@@ -1,5 +1,6 @@
 import axios from 'axios'
 import type { ApiErrorResponse } from '../types/api.type.ts'
+import { toNonEmptyText } from './string.ts'
 
 // Kiểm tra giá trị là object thuần (không null, không phải mảng)
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -72,16 +73,16 @@ export function getApiErrorMessage(error: unknown): string | null {
   const apiError = parseApiError(error)
   if (apiError !== null) {
     if (typeof apiError.message === 'string') {
-      const trimmedMessage = apiError.message.trim()
-      if (trimmedMessage.length > 0) {
-        return trimmedMessage
+      const normalizedMessage = toNonEmptyText(apiError.message)
+      if (normalizedMessage !== null) {
+        return normalizedMessage
       }
     }
 
     if (Array.isArray(apiError.message)) {
       const nonEmptyMessages = apiError.message
-        .map((item) => item.trim())
-        .filter((item) => item.length > 0)
+        .map((item) => toNonEmptyText(item))
+        .filter((item): item is string => item !== null)
 
       if (nonEmptyMessages.length > 0) {
         return nonEmptyMessages.join(', ')
@@ -90,10 +91,7 @@ export function getApiErrorMessage(error: unknown): string | null {
   }
 
   if (error instanceof Error) {
-    const trimmedMessage = error.message.trim()
-    if (trimmedMessage.length > 0) {
-      return trimmedMessage
-    }
+    return toNonEmptyText(error.message)
   }
 
   return null

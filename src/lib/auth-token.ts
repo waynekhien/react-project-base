@@ -1,5 +1,6 @@
 import { AUTH_TOKEN_STORAGE_KEYS } from '../constants/auth.constant.ts'
 import type { AuthTokenPair } from '../types/auth.type.ts'
+import { toNonEmptyText } from './string.ts'
 
 // Đọc và chuẩn hóa giá trị token từ localStorage
 function readStoredToken(key: string): string | null {
@@ -7,13 +8,7 @@ function readStoredToken(key: string): string | null {
     return null
   }
 
-  const rawValue = window.localStorage.getItem(key)
-  if (rawValue === null) {
-    return null
-  }
-
-  const trimmedValue = rawValue.trim()
-  return trimmedValue.length > 0 ? trimmedValue : null
+  return toNonEmptyText(window.localStorage.getItem(key))
 }
 
 // Lấy access token hiện tại
