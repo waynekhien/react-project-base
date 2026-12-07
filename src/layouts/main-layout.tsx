@@ -3,6 +3,7 @@ import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense, useMemo } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/brand-logo.tsx'
+import MenuUserInfo from '../components/menu-user-info.tsx'
 import PageLoading from '../components/page-loading.tsx'
 import SideSiderHeader from '../components/side-sider-header.tsx'
 import SidebarBrand from '../components/sidebar-brand.tsx'
@@ -10,6 +11,7 @@ import SidebarCollapseButton from '../components/sidebar-collapse-button.tsx'
 import {
   LAYOUT_CONFIG,
   LAYOUT_ROUTE_CONFIG,
+  MenuUserInfoPlacement,
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
@@ -58,6 +60,20 @@ function MainLayout() {
       collapsed={sidebarCollapsed}
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
       collapsedButtonRender={false}
+      avatarProps={{
+        render: (_avatarProps, _defaultDom, containerProps) => {
+          const isDesktopSide = layoutMode === LayoutMode.SIDE && !containerProps.isMobile
+
+          return (
+            <MenuUserInfo
+              placement={
+                isDesktopSide ? MenuUserInfoPlacement.SIDER : MenuUserInfoPlacement.HEADER
+              }
+              collapsed={isDesktopSide && Boolean(containerProps.collapsed)}
+            />
+          )
+        },
+      }}
       headerContentRender={(headerProps, defaultDom) => {
         if (layoutMode === LayoutMode.TOP) {
           return defaultDom

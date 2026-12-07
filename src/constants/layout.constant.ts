@@ -13,6 +13,18 @@ export const LAYOUT_CONFIG = {
   FIX_SIDERBAR: true,
 } as const
 
+export const MenuUserInfoPlacement = {
+  HEADER: 'header',
+  SIDER: 'sider',
+} as const
+
+export type MenuUserInfoPlacement =
+  (typeof MenuUserInfoPlacement)[keyof typeof MenuUserInfoPlacement]
+
+export const MENU_USER_INFO_COPY = {
+  TOOLTIP_TITLE: 'Tài khoản',
+} as const
+
 export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
   path: ROUTES.HOME,
   routes: [
