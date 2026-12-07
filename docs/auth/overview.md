@@ -130,3 +130,4 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 - [Phase 3 — Giao diện Đăng nhập & Đăng ký](./phase-3.md)
 - [Phase 4 — Trang Thông tin tài khoản, Cập nhật hồ sơ & Đổi mật khẩu](./phase-4.md)
 - [Phase 5 — Kiểm chứng End-to-End, Theme/Responsive & Hardening FE](./phase-5.md)
+- [Danh sách sửa lỗi luồng Access/Refresh Token & Lộ trình HttpOnly Cookie (FE & BE)](./token-flow-fixes.md)
