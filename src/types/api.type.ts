@@ -23,6 +23,6 @@ export interface ApiErrorResponse {
   statusCode: number
   errorCode: string
   message: string | string[]
-  details?: Record<string, string[]>
+  details?: unknown
   timestamp?: string
 }

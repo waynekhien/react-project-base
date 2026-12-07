@@ -39,15 +39,10 @@ export function useLoginMutation() {
   })
 }
 
-// Mutation đăng ký tài khoản mới
+// Mutation đăng ký tài khoản mới (chưa tự đăng nhập, điều hướng sang trang đăng nhập)
 export function useRegisterMutation() {
-  const queryClient = useQueryClient()
-
   return useMutation({
     mutationFn: registerAccount,
-    onSuccess: (data) => {
-      persistAuthenticatedSession(queryClient, data)
-    },
   })
 }
 

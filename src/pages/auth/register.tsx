@@ -1,7 +1,6 @@
 import { LockFilled, MailFilled, UserOutlined } from '@ant-design/icons'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Divider, Form, Input } from 'antd'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import GoogleAuthButton from '../../components/google-auth-button.tsx'
 import {
@@ -11,35 +10,19 @@ import {
 } from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/use-document-title.ts'
-import { registerSchema } from '../../schemas/auth.schema.ts'
-import type { RegisterFormValues } from '../../schemas/auth.schema.ts'
+import { useRegisterForm } from '../../hooks/use-register-form.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
-
-const DEFAULT_REGISTER_VALUES: RegisterFormValues = {
-  name: '',
-  email: '',
-  password: '',
-  confirmPassword: '',
-}
 
 function RegisterPage() {
   useDocumentTitle(ROUTE_TITLES.REGISTER)
 
-  const { control, handleSubmit, formState } = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
-    defaultValues: DEFAULT_REGISTER_VALUES,
-  })
-  const { isSubmitting } = formState
-
-  function handleRegisterSubmit(): void {
-    // Tích hợp gọi API đăng ký ở bước tiếp theo
-  }
+  const { control, isSubmitting, onSubmit } = useRegisterForm()
 
   return (
     <section className="w-full">
       <AuthFormHeader title={ROUTE_TITLES.REGISTER} subtitle={AUTH_REGISTER_COPY.SUBTITLE} />
 
-      <form noValidate onSubmit={handleSubmit(handleRegisterSubmit)}>
+      <form noValidate onSubmit={onSubmit}>
         <Form component={false} layout="vertical" size="large">
           <Controller
             name="name"

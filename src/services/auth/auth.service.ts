@@ -14,12 +14,14 @@ import type {
 } from '../../types/auth.type.ts'
 
 // Đăng ký tài khoản mới
-export async function registerAccount(payload: RegisterPayload): Promise<LoginResponseData> {
+export async function registerAccount(
+  payload: RegisterPayload,
+): Promise<ApiSuccessResponse<LoginResponseData>> {
   const response = await httpClient.post<ApiSuccessResponse<LoginResponseData>>(
     API_ENDPOINTS.AUTH.REGISTER,
     payload,
   )
-  return response.data.data
+  return response.data
 }
 
 // Đăng nhập tài khoản bằng email và mật khẩu

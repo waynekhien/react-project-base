@@ -114,6 +114,10 @@ function requestSingleFlightRefresh(refreshToken: string): Promise<AuthTokenPair
 export const httpClient = axios.create(sharedAxiosConfig)
 
 httpClient.interceptors.request.use((config) => {
+  if (isRefreshExcludedUrl(config.url)) {
+    return config
+  }
+
   const accessToken = getAccessToken()
   if (accessToken && !config.headers.has(HTTP_HEADER.AUTHORIZATION)) {
     setAuthorizationHeader(config, accessToken)

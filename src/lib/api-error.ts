@@ -39,15 +39,18 @@ export function isApiErrorResponse(value: unknown): value is ApiErrorResponse {
     return false
   }
 
-  if (value.details !== undefined && !isValidationDetails(value.details)) {
-    return false
-  }
-
   if (value.timestamp !== undefined && typeof value.timestamp !== 'string') {
     return false
   }
 
   return true
+}
+
+// Trích xuất lỗi validate theo từng trường từ trường details của lỗi 422
+export function getValidationErrorDetails(
+  apiError: ApiErrorResponse,
+): Record<string, string[]> | null {
+  return isValidationDetails(apiError.details) ? apiError.details : null
 }
 
 // Trích xuất ApiErrorResponse từ lỗi Axios hoặc object lỗi
@@ -64,29 +67,39 @@ export function parseApiError(error: unknown): ApiErrorResponse | null {
   return isApiErrorResponse(responseData) ? responseData : null
 }
 
-// Lấy thông điệp lỗi hiển thị từ BE (dùng fallback nếu không có)
-export function getAuthErrorMessage(error: unknown, fallbackMessage: string): string {
+// Lấy thông điệp lỗi trực tiếp từ BE (hoặc message của Error nếu lỗi mạng/không có payload BE)
+export function getApiErrorMessage(error: unknown): string | null {
   const apiError = parseApiError(error)
-  if (apiError === null) {
-    return fallbackMessage
+  if (apiError !== null) {
+    if (typeof apiError.message === 'string') {
+      const trimmedMessage = apiError.message.trim()
+      if (trimmedMessage.length > 0) {
+        return trimmedMessage
+      }
+    }
+
+    if (Array.isArray(apiError.message)) {
+      const nonEmptyMessages = apiError.message
+        .map((item) => item.trim())
+        .filter((item) => item.length > 0)
+
+      if (nonEmptyMessages.length > 0) {
+        return nonEmptyMessages.join(', ')
+      }
+    }
   }
 
-  if (typeof apiError.message === 'string') {
-    const trimmedMessage = apiError.message.trim()
+  if (error instanceof Error) {
+    const trimmedMessage = error.message.trim()
     if (trimmedMessage.length > 0) {
       return trimmedMessage
     }
   }
 
-  if (Array.isArray(apiError.message)) {
-    const nonEmptyMessages = apiError.message
-      .map((item) => item.trim())
-      .filter((item) => item.length > 0)
+  return null
+}
 
-    if (nonEmptyMessages.length > 0) {
-      return nonEmptyMessages.join(', ')
-    }
-  }
-
-  return fallbackMessage
+// Lấy thông điệp lỗi hiển thị từ BE (dùng fallback nếu không có)
+export function getAuthErrorMessage(error: unknown, fallbackMessage: string): string {
+  return getApiErrorMessage(error) ?? fallbackMessage
 }
