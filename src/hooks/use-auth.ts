@@ -2,12 +2,15 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { QueryObserverResult } from '@tanstack/react-query'
 import { App } from 'antd'
+import axios from 'axios'
 import type { BaseSyntheticEvent } from 'react'
 import { useCallback, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Control, Path } from 'react-hook-form'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { HTTP_STATUS } from '../constants/api.constant.ts'
 import { AUTH_ERROR_CODES } from '../constants/auth-validation.constant.ts'
+import { AUTH_SESSION_COPY } from '../constants/auth.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
 import {
   SERVER_FORM_ERROR_TYPE,
@@ -15,12 +18,12 @@ import {
 } from '../lib/apply-server-form-errors.ts'
 import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
 import { resolvePostLoginRedirect } from '../lib/auth-redirect.ts'
-import { clearAuthTokens, getRefreshToken } from '../lib/auth-token.ts'
-import { bumpAuthSessionEpoch } from '../lib/http-client.ts'
+import { getRefreshToken } from '../lib/auth-token.ts'
 import { toNonEmptyText } from '../lib/string.ts'
 import { loginSchema, registerSchema } from '../schemas/auth.schema.ts'
 import type { LoginFormValues, RegisterFormValues } from '../schemas/auth.schema.ts'
 import {
+  clearAuthenticatedSession,
   useLoginMutation,
   useLogoutAllMutation,
   useLogoutMutation,
@@ -28,7 +31,6 @@ import {
 } from '../services/auth/auth.mutations.ts'
 import { authMeQueryOptions } from '../services/auth/auth.queries.ts'
 import { useAppDispatch, useAppSelector } from '../store/hooks.ts'
-import { sessionCleared } from '../store/slices/auth.slice.ts'
 import type { LoginPayload, RegisterPayload, UserProfile } from '../types/auth.type.ts'
 
 const CHANGE_EVENT_TYPE = 'change'
@@ -76,6 +78,10 @@ function buildRegisterPayload(values: RegisterFormValues): RegisterPayload {
   }
 }
 
+function isUnauthorizedLogoutError(error: unknown): boolean {
+  return axios.isAxiosError(error) && error.response?.status === HTTP_STATUS.UNAUTHORIZED
+}
+
 export interface UseAuthResult {
   user: UserProfile | undefined
   isAuthenticated: boolean
@@ -86,7 +92,7 @@ export interface UseAuthResult {
   refetch: () => Promise<QueryObserverResult<UserProfile, Error>>
   hasRole: (roleCode: string) => boolean
   hasPermission: (permissionCode: string) => boolean
-  logout: () => Promise<void>
+  logout: () => void
   logoutAll: () => Promise<void>
   isLoggingOut: boolean
 }
@@ -105,14 +111,32 @@ export interface UseRegisterFormResult {
 
 // Hook dùng chung quản lý phiên hiện tại, thông tin tài khoản, phân quyền và đăng xuất
 export function useAuth(): UseAuthResult {
+  const { message } = App.useApp()
+  const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const queryClient = useQueryClient()
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated)
   const meQuery = useQuery(authMeQueryOptions(isAuthenticated))
-  const { mutateAsync: submitLogout, isPending: isLogoutPending } = useLogoutMutation()
+  const { mutate: submitLogout, isPending: isLogoutPending } = useLogoutMutation({
+    onSuccess: () => {
+      message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
+    },
+    onError: (error) => {
+      if (isUnauthorizedLogoutError(error)) {
+        message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
+        return
+      }
+
+      message.warning(AUTH_SESSION_COPY.LOGOUT_LOCAL_FALLBACK_MESSAGE)
+    },
+    onSettled: () => {
+      void navigate(ROUTES.LOGIN, { replace: true, state: null })
+    },
+  })
   const { mutateAsync: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation()
 
   const user = meQuery.data
+  const isLoggingOut = isLogoutPending || isLogoutAllPending
 
   const hasRole = useCallback(
     (roleCode: string): boolean => Boolean(user?.roles.includes(roleCode)),
@@ -124,18 +148,21 @@ export function useAuth(): UseAuthResult {
     [user],
   )
 
-  const logout = useCallback(async (): Promise<void> => {
-    const refreshToken = getRefreshToken()
-    if (refreshToken === null) {
-      bumpAuthSessionEpoch()
-      clearAuthTokens()
-      queryClient.clear()
-      dispatch(sessionCleared())
+  const logout = useCallback((): void => {
+    if (isLoggingOut) {
       return
     }
 
-    await submitLogout({ refreshToken })
-  }, [dispatch, queryClient, submitLogout])
+    const refreshToken = getRefreshToken()
+    if (refreshToken === null) {
+      clearAuthenticatedSession(queryClient, dispatch)
+      message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
+      void navigate(ROUTES.LOGIN, { replace: true, state: null })
+      return
+    }
+
+    submitLogout({ refreshToken })
+  }, [dispatch, isLoggingOut, message, navigate, queryClient, submitLogout])
 
   const logoutAll = useCallback(async (): Promise<void> => {
     await submitLogoutAll()
@@ -153,7 +180,7 @@ export function useAuth(): UseAuthResult {
     hasPermission,
     logout,
     logoutAll,
-    isLoggingOut: isLogoutPending || isLogoutAllPending,
+    isLoggingOut,
   }
 }
 
@@ -162,13 +189,33 @@ export function useLoginForm(): UseLoginFormResult {
   const { message } = App.useApp()
   const location = useLocation()
   const navigate = useNavigate()
-  const { mutate: submitLogin, isPending } = useLoginMutation()
 
   const { control, handleSubmit, formState, setError, clearErrors, getFieldState, subscribe } =
     useForm<LoginFormValues>({
       resolver: zodResolver(loginSchema),
       defaultValues: DEFAULT_LOGIN_VALUES,
     })
+
+  const { mutate: submitLogin, isPending } = useLoginMutation({
+    onSuccess: (response) => {
+      const successMessage = toNonEmptyText(response.message)
+      if (successMessage !== null) {
+        message.success(successMessage)
+      }
+      void navigate(resolvePostLoginRedirect(location.state), { replace: true })
+    },
+    onError: (error) => {
+      const errorMessage = applyServerFormErrors(error, setError, {
+        validFields: LOGIN_FORM_FIELDS,
+        errorCodeFieldMap: LOGIN_ERROR_CODE_FIELD_MAP,
+      })
+
+      if (errorMessage !== null) {
+        message.error(errorMessage)
+      }
+    },
+  })
+
   const { isSubmitting: isFormSubmitting } = formState
   const isSubmitting = isFormSubmitting || isPending
 
@@ -192,27 +239,9 @@ export function useLoginForm(): UseLoginFormResult {
 
   const submitHandler = useCallback(
     (values: LoginFormValues) => {
-      submitLogin(buildLoginPayload(values), {
-        onSuccess: (response) => {
-          const successMessage = toNonEmptyText(response.message)
-          if (successMessage !== null) {
-            message.success(successMessage)
-          }
-          void navigate(resolvePostLoginRedirect(location.state), { replace: true })
-        },
-        onError: (error) => {
-          const errorMessage = applyServerFormErrors(error, setError, {
-            validFields: LOGIN_FORM_FIELDS,
-            errorCodeFieldMap: LOGIN_ERROR_CODE_FIELD_MAP,
-          })
-
-          if (errorMessage !== null) {
-            message.error(errorMessage)
-          }
-        },
-      })
+      submitLogin(buildLoginPayload(values))
     },
-    [location.state, message, navigate, setError, submitLogin],
+    [submitLogin],
   )
 
   const onSubmit = handleSubmit(submitHandler)

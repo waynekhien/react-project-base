@@ -2,6 +2,7 @@ import { HomeFilled, SettingFilled } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
 import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
+import { AUTH_SESSION_COPY } from './auth.constant.ts'
 import { ENV } from './env.constant.ts'
 import { ROUTES, ROUTE_TITLES } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
@@ -21,8 +22,15 @@ export const MenuUserInfoPlacement = {
 export type MenuUserInfoPlacement =
   (typeof MenuUserInfoPlacement)[keyof typeof MenuUserInfoPlacement]
 
+export const MENU_USER_INFO_ACTION_KEYS = {
+  PROFILE_SUMMARY: 'profile-summary',
+  LOGOUT: 'logout',
+} as const
+
 export const MENU_USER_INFO_COPY = {
   TOOLTIP_TITLE: 'Tài khoản',
+  TRIGGER_ARIA_LABEL: 'Mở menu tài khoản',
+  LOGOUT_LABEL: AUTH_SESSION_COPY.LOGOUT_BUTTON,
 } as const
 
 export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {

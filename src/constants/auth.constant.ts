@@ -9,6 +9,10 @@ export const AUTH_SESSION_COPY = {
   VERIFY_FAILED_TITLE: 'Không thể xác thực phiên đăng nhập',
   VERIFY_FAILED_SUBTITLE: 'Vui lòng kiểm tra kết nối mạng và thử lại.',
   RETRY_BUTTON: 'Thử lại',
+  LOGOUT_BUTTON: 'Đăng xuất',
+  LOGOUT_SUCCESS_MESSAGE: 'Đăng xuất thành công',
+  LOGOUT_LOCAL_FALLBACK_MESSAGE:
+    'Đã đăng xuất khỏi thiết bị này, nhưng chưa thể đồng bộ với máy chủ.',
 } as const
 
 const SHARED_AUTH_FIELD_COPY = {

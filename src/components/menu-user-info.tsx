@@ -1,10 +1,19 @@
-import { Avatar, Tooltip } from 'antd'
-import { MENU_USER_INFO_COPY, MenuUserInfoPlacement } from '../constants/layout.constant.ts'
+import { LoadingOutlined, LogoutOutlined } from '@ant-design/icons'
+import { Avatar, Dropdown, Tooltip } from 'antd'
+import type { MenuProps } from 'antd'
+import { useState } from 'react'
+import {
+  MENU_USER_INFO_ACTION_KEYS,
+  MENU_USER_INFO_COPY,
+  MenuUserInfoPlacement,
+} from '../constants/layout.constant.ts'
 import { useAuth } from '../hooks/use-auth.ts'
 import { getAvatarInitials } from '../lib/avatar.ts'
 import { cn } from '../lib/cn.ts'
 
 const AVATAR_SIZE_PX = 32
+const DROPDOWN_TRIGGERS: ['click'] = ['click']
+const DROPDOWN_CLASS_NAMES = { root: 'min-w-56' }
 
 interface MenuUserInfoProps {
   placement?: MenuUserInfoPlacement
@@ -15,7 +24,9 @@ function MenuUserInfo({
   placement = MenuUserInfoPlacement.HEADER,
   collapsed = false,
 }: MenuUserInfoProps) {
-  const { user } = useAuth()
+  const { user, logout, isLoggingOut } = useAuth()
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
 
   if (!user) {
     return null
@@ -23,49 +34,131 @@ function MenuUserInfo({
 
   const avatarText = getAvatarInitials(user.name) || getAvatarInitials(user.email)
   const isSider = placement === MenuUserInfoPlacement.SIDER
+  const isCollapsedSider = isSider && collapsed
   const tooltipPlacement = isSider ? 'right' : 'bottomRight'
+  const dropdownPlacement = isSider ? 'topLeft' : 'bottomRight'
 
-  if (isSider && collapsed) {
-    return (
-      <Tooltip placement={tooltipPlacement} title={MENU_USER_INFO_COPY.TOOLTIP_TITLE}>
-        <div className="flex w-full cursor-pointer items-center justify-center rounded-md py-1 transition-colors hover:bg-surface-hover">
-          <Avatar
-            size={AVATAR_SIZE_PX}
-            className="shrink-0 bg-primary text-xs font-semibold text-primary-foreground"
-          >
-            {avatarText}
-          </Avatar>
-        </div>
-      </Tooltip>
-    )
+  function handleDropdownOpenChange(nextOpen: boolean) {
+    setIsDropdownOpen(nextOpen)
+    if (nextOpen) {
+      setIsTooltipOpen(false)
+    }
   }
 
+  function handleTooltipOpenChange(nextOpen: boolean) {
+    if (isDropdownOpen) {
+      setIsTooltipOpen(false)
+      return
+    }
+
+    setIsTooltipOpen(nextOpen)
+  }
+
+  const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
+    setIsDropdownOpen(false)
+    if (key === MENU_USER_INFO_ACTION_KEYS.LOGOUT) {
+      logout()
+    }
+  }
+
+  const menuItems: MenuProps['items'] = [
+    {
+      key: MENU_USER_INFO_ACTION_KEYS.PROFILE_SUMMARY,
+      type: 'group',
+      label: (
+        <div className="flex max-w-56 flex-col gap-0.5">
+          <span className="truncate text-sm font-semibold leading-5 text-heading">{user.name}</span>
+          <span className="truncate text-xs font-medium leading-4 text-foreground-muted">
+            {user.email}
+          </span>
+        </div>
+      ),
+    },
+    {
+      type: 'divider',
+    },
+    {
+      key: MENU_USER_INFO_ACTION_KEYS.LOGOUT,
+      label: MENU_USER_INFO_COPY.LOGOUT_LABEL,
+      icon: isLoggingOut ? <LoadingOutlined spin /> : <LogoutOutlined />,
+      danger: true,
+      disabled: isLoggingOut,
+    },
+  ]
+
   return (
-    <Tooltip placement={tooltipPlacement} title={MENU_USER_INFO_COPY.TOOLTIP_TITLE}>
-      <div
+    <Dropdown
+      trigger={DROPDOWN_TRIGGERS}
+      placement={dropdownPlacement}
+      open={isDropdownOpen}
+      onOpenChange={handleDropdownOpenChange}
+      disabled={isLoggingOut}
+      classNames={DROPDOWN_CLASS_NAMES}
+      menu={{ items: menuItems, onClick: handleMenuClick }}
+    >
+      <button
+        type="button"
+        disabled={isLoggingOut}
+        aria-label={MENU_USER_INFO_COPY.TRIGGER_ARIA_LABEL}
+        aria-expanded={isDropdownOpen}
         className={cn(
-          'flex h-auto cursor-pointer items-center gap-2.5 rounded-md px-2 py-1 leading-normal transition-colors hover:bg-surface-hover',
-          isSider ? 'w-full min-w-0 py-1.5' : 'max-w-60',
+          'block cursor-pointer rounded-md border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-wait disabled:opacity-70',
+          isSider ? 'w-full' : 'max-w-60',
         )}
       >
-        <Avatar
-          size={AVATAR_SIZE_PX}
-          className="shrink-0 bg-primary text-xs font-semibold text-primary-foreground"
+        <Tooltip
+          placement={tooltipPlacement}
+          title={MENU_USER_INFO_COPY.TOOLTIP_TITLE}
+          open={isTooltipOpen}
+          onOpenChange={handleTooltipOpenChange}
         >
-          {avatarText}
-        </Avatar>
+          {isCollapsedSider ? (
+            <span
+              className={cn(
+                'flex w-full items-center justify-center rounded-md py-1 transition-colors hover:bg-surface-hover',
+                isDropdownOpen && 'bg-surface-hover',
+              )}
+            >
+              <Avatar
+                size={AVATAR_SIZE_PX}
+                className="shrink-0 bg-primary text-xs font-semibold text-primary-foreground"
+              >
+                {isLoggingOut ? <LoadingOutlined spin /> : avatarText}
+              </Avatar>
+            </span>
+          ) : (
+            <span
+              className={cn(
+                'flex h-auto items-center gap-2.5 rounded-md px-2 py-1 leading-normal transition-colors hover:bg-surface-hover',
+                isSider ? 'w-full min-w-0 py-1.5' : 'max-w-60',
+                isDropdownOpen && 'bg-surface-hover',
+              )}
+            >
+              <Avatar
+                size={AVATAR_SIZE_PX}
+                className="shrink-0 bg-primary text-xs font-semibold text-primary-foreground"
+              >
+                {isLoggingOut ? <LoadingOutlined spin /> : avatarText}
+              </Avatar>
 
-        <div
-          className={cn(
-            'min-w-0 flex-col text-left leading-normal',
-            isSider ? 'flex flex-1' : 'hidden sm:flex',
+              <span
+                className={cn(
+                  'min-w-0 flex-col text-left leading-normal',
+                  isSider ? 'flex flex-1' : 'hidden sm:flex',
+                )}
+              >
+                <span className="truncate text-sm font-semibold leading-5 text-heading">
+                  {user.name}
+                </span>
+                <span className="truncate text-xs leading-4 text-foreground-muted">
+                  {user.email}
+                </span>
+              </span>
+            </span>
           )}
-        >
-          <span className="truncate text-sm font-semibold leading-5 text-heading">{user.name}</span>
-          <span className="truncate text-xs leading-4 text-foreground-muted">{user.email}</span>
-        </div>
-      </div>
-    </Tooltip>
+        </Tooltip>
+      </button>
+    </Dropdown>
   )
 }
 

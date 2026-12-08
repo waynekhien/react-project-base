@@ -41,10 +41,8 @@ export const AUTH_PUBLIC_ENDPOINTS: readonly string[] = [
   API_ENDPOINTS.AUTH.LOGIN,
   API_ENDPOINTS.AUTH.REGISTER,
   API_ENDPOINTS.AUTH.REFRESH,
+  API_ENDPOINTS.AUTH.LOGOUT,
 ]
 
 // Các endpoint không tự kích hoạt luồng refresh token khi nhận 401
-export const AUTH_REFRESH_EXCLUDED_ENDPOINTS: readonly string[] = [
-  ...AUTH_PUBLIC_ENDPOINTS,
-  API_ENDPOINTS.AUTH.LOGOUT,
-]
+export const AUTH_REFRESH_EXCLUDED_ENDPOINTS: readonly string[] = [...AUTH_PUBLIC_ENDPOINTS]
