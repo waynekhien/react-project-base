@@ -1,4 +1,4 @@
-import { SafetyOutlined, SaveFilled, UserOutlined } from '@ant-design/icons'
+import { IdcardFilled, LockFilled, SaveFilled } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components'
 import type { PageContainerProps } from '@ant-design/pro-components'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -31,12 +31,12 @@ const ACCOUNT_TAB_LIST: NonNullable<PageContainerProps['tabList']> = [
   {
     key: AccountTabKey.ACCOUNT,
     tab: ACCOUNT_PAGE_COPY.TAB_ACCOUNT,
-    icon: <UserOutlined />,
+    icon: <IdcardFilled />,
   },
   {
     key: AccountTabKey.SECURITY,
     tab: ACCOUNT_PAGE_COPY.TAB_SECURITY,
-    icon: <SafetyOutlined />,
+    icon: <LockFilled />,
   },
 ]
 

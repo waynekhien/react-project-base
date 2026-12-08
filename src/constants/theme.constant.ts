@@ -6,6 +6,9 @@ import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 
 export const APP_FONT_FAMILY = '"Montserrat", ui-sans-serif, system-ui, sans-serif'
 
+const MENU_ICON_SIZE_PX = 18
+const MENU_COLLAPSED_ICON_SIZE_PX = 20
+
 export const THEME_CSS_VARIABLES = {
   PRIMARY: '--primary',
   PRIMARY_FOREGROUND: '--primary-foreground',
@@ -114,6 +117,8 @@ export function createAntdTheme(
         fontWeight: 600,
       },
       Menu: {
+        iconSize: MENU_ICON_SIZE_PX,
+        collapsedIconSize: MENU_COLLAPSED_ICON_SIZE_PX,
         itemColor: palette.MENU_TEXT,
         itemHoverColor: palette.MENU_HOVER_TEXT,
         itemHoverBg: palette.MENU_HOVER_BG,

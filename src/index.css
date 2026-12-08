@@ -34,6 +34,49 @@
     font-weight: 600;
   }
 
+  .ant-menu .ant-menu-item .anticon,
+  .ant-menu .ant-menu-submenu-title .anticon {
+    font-size: 18px;
+  }
+
+  .ant-menu-inline-collapsed .ant-menu-item .anticon,
+  .ant-menu-inline-collapsed .ant-menu-submenu-title .anticon {
+    font-size: 20px;
+  }
+
+  .ant-pro-base-menu-inline-item-icon,
+  .ant-pro-base-menu-horizontal-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ant-menu-inline-collapsed .ant-pro-base-menu-inline-item-icon,
+  .ant-menu-inline-collapsed .ant-pro-base-menu-inline-item-icon .anticon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-icon {
+    font-size: 16px;
+    min-width: 16px;
+  }
+
+  .ant-tabs .ant-tabs-tab .ant-tabs-tab-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ant-tabs .ant-tabs-tab .ant-tabs-tab-icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: 18px;
+    line-height: 1;
+  }
+
   .ant-btn-color-primary.ant-btn-variant-solid {
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
   }

@@ -1,4 +1,4 @@
-import { LoadingOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons'
+import { IdcardFilled, LoadingOutlined, RightSquareFilled } from '@ant-design/icons'
 import { Avatar, Dropdown, Tooltip } from 'antd'
 import type { MenuProps } from 'antd'
 import { useState } from 'react'
@@ -98,13 +98,13 @@ function MenuUserInfo({
     {
       key: MENU_USER_INFO_ACTION_KEYS.PROFILE,
       label: MENU_USER_INFO_COPY.PROFILE_LABEL,
-      icon: <UserOutlined />,
+      icon: <IdcardFilled />,
       disabled: isLoggingOut,
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.LOGOUT,
       label: MENU_USER_INFO_COPY.LOGOUT_LABEL,
-      icon: isLoggingOut ? <LoadingOutlined spin /> : <LogoutOutlined />,
+      icon: isLoggingOut ? <LoadingOutlined spin /> : <RightSquareFilled />,
       danger: true,
       disabled: isLoggingOut,
     },
