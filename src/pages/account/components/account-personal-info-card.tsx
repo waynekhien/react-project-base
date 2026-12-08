@@ -1,0 +1,150 @@
+import { ProCard } from '@ant-design/pro-components'
+import { Form, Input, Select } from 'antd'
+import type { BaseSyntheticEvent } from 'react'
+import { Controller } from 'react-hook-form'
+import type { Control } from 'react-hook-form'
+import {
+  ACCOUNT_PERSONAL_INFO_COPY,
+  ACCOUNT_PROFILE_FIELD_IDS,
+} from '../../../constants/account.constant.ts'
+import {
+  AUTH_FIELD_LIMITS,
+  USER_GENDER_OPTIONS,
+} from '../../../constants/auth-validation.constant.ts'
+import type { UpdateProfileFormValues } from '../../../schemas/auth.schema.ts'
+import type { UserProfile } from '../../../types/auth.type.ts'
+
+const DESCRIPTION_TEXTAREA_ROWS = 8
+const GENDER_SELECT_OPTIONS = [...USER_GENDER_OPTIONS]
+
+interface AccountPersonalInfoCardProps {
+  user: UserProfile
+  control: Control<UpdateProfileFormValues>
+  formId: string
+  onSubmit: (event?: BaseSyntheticEvent) => Promise<void>
+}
+
+function AccountPersonalInfoCard({
+  user,
+  control,
+  formId,
+  onSubmit,
+}: AccountPersonalInfoCardProps) {
+  return (
+    <ProCard variant="outlined" className="h-full shadow-sm">
+      <div>
+        <h2 className="m-0 text-base font-semibold leading-6 text-heading">
+          {ACCOUNT_PERSONAL_INFO_COPY.TITLE}
+        </h2>
+        <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
+          {ACCOUNT_PERSONAL_INFO_COPY.SUBTITLE}
+        </p>
+      </div>
+
+      <form id={formId} noValidate onSubmit={onSubmit} className="mt-5">
+        <Form component={false} layout="vertical">
+          <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+            <Controller
+              name="name"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Form.Item
+                  label={ACCOUNT_PERSONAL_INFO_COPY.NAME_LABEL}
+                  htmlFor={ACCOUNT_PROFILE_FIELD_IDS.NAME}
+                  validateStatus={fieldState.error ? 'error' : undefined}
+                  help={fieldState.error?.message}
+                >
+                  <Input
+                    {...field}
+                    id={ACCOUNT_PROFILE_FIELD_IDS.NAME}
+                    autoComplete="name"
+                    maxLength={AUTH_FIELD_LIMITS.NAME_MAX_LENGTH}
+                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.NAME_PLACEHOLDER}
+                  />
+                </Form.Item>
+              )}
+            />
+
+            <Form.Item
+              label={ACCOUNT_PERSONAL_INFO_COPY.EMAIL_LABEL}
+              htmlFor={ACCOUNT_PROFILE_FIELD_IDS.EMAIL}
+            >
+              <Input id={ACCOUNT_PROFILE_FIELD_IDS.EMAIL} value={user.email} disabled />
+            </Form.Item>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+            <Controller
+              name="phone"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Form.Item
+                  label={ACCOUNT_PERSONAL_INFO_COPY.PHONE_LABEL}
+                  htmlFor={ACCOUNT_PROFILE_FIELD_IDS.PHONE}
+                  validateStatus={fieldState.error ? 'error' : undefined}
+                  help={fieldState.error?.message}
+                >
+                  <Input
+                    {...field}
+                    id={ACCOUNT_PROFILE_FIELD_IDS.PHONE}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    maxLength={AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH}
+                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.PHONE_PLACEHOLDER}
+                  />
+                </Form.Item>
+              )}
+            />
+
+            <Controller
+              name="gender"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Form.Item
+                  label={ACCOUNT_PERSONAL_INFO_COPY.GENDER_LABEL}
+                  htmlFor={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
+                  validateStatus={fieldState.error ? 'error' : undefined}
+                  help={fieldState.error?.message}
+                >
+                  <Select
+                    id={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
+                    allowClear
+                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.GENDER_PLACEHOLDER}
+                    options={GENDER_SELECT_OPTIONS}
+                    value={field.value ?? undefined}
+                    onBlur={field.onBlur}
+                    onChange={(value) => field.onChange(value ?? null)}
+                  />
+                </Form.Item>
+              )}
+            />
+          </div>
+
+          <Controller
+            name="description"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Form.Item
+                label={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_LABEL}
+                htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
+                validateStatus={fieldState.error ? 'error' : undefined}
+                help={fieldState.error?.message}
+                className="mb-0"
+              >
+                <Input.TextArea
+                  {...field}
+                  id={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
+                  rows={DESCRIPTION_TEXTAREA_ROWS}
+                  placeholder={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_PLACEHOLDER}
+                />
+              </Form.Item>
+            )}
+          />
+        </Form>
+      </form>
+    </ProCard>
+  )
+}
+
+export default AccountPersonalInfoCard
