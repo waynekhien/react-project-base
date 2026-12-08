@@ -24,12 +24,14 @@ export type MenuUserInfoPlacement =
 
 export const MENU_USER_INFO_ACTION_KEYS = {
   PROFILE_SUMMARY: 'profile-summary',
+  PROFILE: 'profile',
   LOGOUT: 'logout',
 } as const
 
 export const MENU_USER_INFO_COPY = {
   TOOLTIP_TITLE: 'Tài khoản',
   TRIGGER_ARIA_LABEL: 'Mở menu tài khoản',
+  PROFILE_LABEL: ROUTE_TITLES.ACCOUNT,
   LOGOUT_LABEL: AUTH_SESSION_COPY.LOGOUT_BUTTON,
 } as const
 
@@ -45,6 +47,11 @@ export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
       path: ROUTES.SETTINGS,
       name: ROUTE_TITLES.SETTINGS,
       icon: createElement(SettingFilled),
+    },
+    {
+      path: ROUTES.ACCOUNT,
+      name: ROUTE_TITLES.ACCOUNT,
+      hideInMenu: true,
     },
   ],
 }

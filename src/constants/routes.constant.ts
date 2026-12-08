@@ -5,11 +5,13 @@ export const ROUTES = {
   REGISTER: '/auth/register',
   FORGOT_PASSWORD: '/auth/forgot-password',
   SETTINGS: '/settings',
+  ACCOUNT: '/account',
 } as const
 
 export const ROUTE_TITLES = {
   HOME: 'Trang chủ',
   SETTINGS: 'Cài đặt',
+  ACCOUNT: 'Hồ sơ',
   LOGIN: 'Đăng nhập',
   REGISTER: 'Đăng ký',
   FORGOT_PASSWORD: 'Quên mật khẩu',

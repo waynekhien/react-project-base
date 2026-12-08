@@ -7,6 +7,7 @@ import { AUTH_ROUTE_REDIRECTS, ROUTES } from './constants/routes.constant.ts'
 import AuthLayout from './layouts/auth-layout.tsx'
 import MainLayout from './layouts/main-layout.tsx'
 
+const AccountPage = lazy(() => import('./pages/account/account.tsx'))
 const ForgotPasswordPage = lazy(() => import('./pages/auth/forgot-password.tsx'))
 const HomePage = lazy(() => import('./pages/home/home.tsx'))
 const LoginPage = lazy(() => import('./pages/auth/login.tsx'))
@@ -36,6 +37,7 @@ function App() {
           <Route element={<MainLayout />}>
             <Route path={ROUTES.HOME} element={<HomePage />} />
             <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
+            <Route path={ROUTES.ACCOUNT} element={<AccountPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

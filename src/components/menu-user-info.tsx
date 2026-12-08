@@ -1,19 +1,21 @@
-import { LoadingOutlined, LogoutOutlined } from '@ant-design/icons'
+import { LoadingOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons'
 import { Avatar, Dropdown, Tooltip } from 'antd'
 import type { MenuProps } from 'antd'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   MENU_USER_INFO_ACTION_KEYS,
   MENU_USER_INFO_COPY,
   MenuUserInfoPlacement,
 } from '../constants/layout.constant.ts'
+import { ROUTES } from '../constants/routes.constant.ts'
 import { useAuth } from '../hooks/use-auth.ts'
 import { getAvatarInitials } from '../lib/avatar.ts'
 import { cn } from '../lib/cn.ts'
 
 const AVATAR_SIZE_PX = 32
 const DROPDOWN_TRIGGERS: ['click'] = ['click']
-const DROPDOWN_CLASS_NAMES = { root: 'min-w-56' }
+const DROPDOWN_CLASS_NAMES = { root: 'min-w-60' }
 
 interface MenuUserInfoProps {
   placement?: MenuUserInfoPlacement
@@ -24,6 +26,7 @@ function MenuUserInfo({
   placement = MenuUserInfoPlacement.HEADER,
   collapsed = false,
 }: MenuUserInfoProps) {
+  const navigate = useNavigate()
   const { user, logout, isLoggingOut } = useAuth()
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isTooltipOpen, setIsTooltipOpen] = useState(false)
@@ -56,6 +59,11 @@ function MenuUserInfo({
 
   const handleMenuClick: MenuProps['onClick'] = ({ key }) => {
     setIsDropdownOpen(false)
+    if (key === MENU_USER_INFO_ACTION_KEYS.PROFILE) {
+      void navigate(ROUTES.ACCOUNT)
+      return
+    }
+
     if (key === MENU_USER_INFO_ACTION_KEYS.LOGOUT) {
       logout()
     }
@@ -66,16 +74,32 @@ function MenuUserInfo({
       key: MENU_USER_INFO_ACTION_KEYS.PROFILE_SUMMARY,
       type: 'group',
       label: (
-        <div className="flex max-w-56 flex-col gap-0.5">
-          <span className="truncate text-sm font-semibold leading-5 text-heading">{user.name}</span>
-          <span className="truncate text-xs font-medium leading-4 text-foreground-muted">
-            {user.email}
-          </span>
+        <div className="flex max-w-60 items-center gap-2.5 py-0.5">
+          <Avatar
+            size={AVATAR_SIZE_PX}
+            className="shrink-0 bg-primary text-xs font-semibold text-primary-foreground"
+          >
+            {avatarText}
+          </Avatar>
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="truncate text-sm font-semibold leading-5 text-heading">
+              {user.name}
+            </span>
+            <span className="truncate text-xs font-medium leading-4 text-foreground-muted">
+              {user.email}
+            </span>
+          </div>
         </div>
       ),
     },
     {
       type: 'divider',
+    },
+    {
+      key: MENU_USER_INFO_ACTION_KEYS.PROFILE,
+      label: MENU_USER_INFO_COPY.PROFILE_LABEL,
+      icon: <UserOutlined />,
+      disabled: isLoggingOut,
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.LOGOUT,
