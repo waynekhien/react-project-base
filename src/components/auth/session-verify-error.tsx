@@ -1,8 +1,8 @@
 import { LogoutOutlined, ReloadOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
-import { AUTH_SESSION_COPY } from '../constants/auth.constant.ts'
-import { getApiErrorMessage, parseApiError, resolveErrorStateCode } from '../lib/api-error.ts'
-import ErrorState from './error-state.tsx'
+import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
+import { getApiErrorMessage, parseApiError, resolveErrorStateCode } from '../../lib/api-error.ts'
+import ErrorState from '../feedback/error-state.tsx'
 
 interface SessionVerifyErrorProps {
   error: Error | null

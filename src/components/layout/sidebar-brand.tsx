@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ROUTES } from '../constants/routes.constant.ts'
-import { cn } from '../lib/cn.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
+import { cn } from '../../lib/cn.ts'
 
 interface SidebarBrandProps {
   logo: ReactNode

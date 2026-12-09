@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { ROUTES } from '../constants/routes.constant.ts'
-import { useAuth } from '../hooks/auth/use-auth.ts'
-import PageLoading from './page-loading.tsx'
+import { ROUTES } from '../../constants/routes.constant.ts'
+import { useAuth } from '../../hooks/auth/use-auth.ts'
+import PageLoading from '../feedback/page-loading.tsx'
 import SessionVerifyError from './session-verify-error.tsx'
 
 function ProtectedRoute() {

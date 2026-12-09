@@ -2,8 +2,8 @@ import { LockFilled, MailFilled } from '@ant-design/icons'
 import { Button, Divider, Form, Input } from 'antd'
 import { Controller } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import GithubAuthButton from '../../components/github-auth-button.tsx'
-import GoogleAuthButton from '../../components/google-auth-button.tsx'
+import GithubAuthButton from '../../components/auth/github-auth-button.tsx'
+import GoogleAuthButton from '../../components/auth/google-auth-button.tsx'
 import {
   AUTH_LOGIN_COPY,
   AUTH_LOGIN_FIELD_IDS,

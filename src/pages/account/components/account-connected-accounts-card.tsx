@@ -1,6 +1,6 @@
 import { ProCard } from '@ant-design/pro-components'
 import { Button } from 'antd'
-import SocialProviderIcon from '../../../components/social-provider-icon.tsx'
+import SocialProviderIcon from '../../../components/common/social-provider-icon.tsx'
 import {
   ACCOUNT_CONNECTED_COPY,
   CONNECTED_ACCOUNT_ITEMS,

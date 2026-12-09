@@ -1,5 +1,5 @@
-import { AUTH_SOCIAL_COPY, AUTH_SOCIAL_ICONS } from '../constants/auth.constant.ts'
-import { useGithubAuth } from '../hooks/auth/use-github-auth.ts'
+import { AUTH_SOCIAL_COPY, AUTH_SOCIAL_ICONS } from '../../constants/auth.constant.ts'
+import { useGithubAuth } from '../../hooks/auth/use-github-auth.ts'
 import SocialAuthButton from './social-auth-button.tsx'
 
 interface GithubAuthButtonProps {

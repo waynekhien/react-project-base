@@ -107,7 +107,7 @@ Feedback states use Ant Design's semantic status tokens (automatically adapted b
 ### 4.1 Dynamic Brand Logo (`BrandLogo`)
 - **Geometry:** Custom faceted **Shield Crest** (`viewBox="3 3 30 30"`, `src/constants/brand-logo.constant.ts`) symbolizing trust, security, and enterprise management.
 - **Sizing:** `32px × 32px` (`size-8`) in sidebar/header to align optically with `size-8` header controls.
-- **Dynamic Tonal Shading:** Inline SVG component (`src/components/brand-logo.tsx`) using `var(--primary)` for the base fill, `color-mix(in srgb, var(--primary) 48%, #ffffff)` for the left highlight gradient, `color-mix(in srgb, var(--primary) 72%, #000000)` for the right depth gradient, and `var(--primary-foreground)` for the inner checkmark. Always uses React `useId()` for `<linearGradient>` IDs to prevent multi-instance DOM collisions.
+- **Dynamic Tonal Shading:** Inline SVG component (`src/components/common/brand-logo.tsx`) using `var(--primary)` for the base fill, `color-mix(in srgb, var(--primary) 48%, #ffffff)` for the left highlight gradient, `color-mix(in srgb, var(--primary) 72%, #000000)` for the right depth gradient, and `var(--primary-foreground)` for the inner checkmark. Always uses React `useId()` for `<linearGradient>` IDs to prevent multi-instance DOM collisions.
 - **SEO-Safe Dynamic Favicon (`src/lib/favicon.ts`):**
   - Default primary color (`#1677ff`) serves the static `/favicon.svg` URL so search engine crawlers always index a stable favicon asset.
   - Non-default user-selected colors dynamically update `<link rel="icon">` to an inline SVG data URL matching the exact tonal palette.

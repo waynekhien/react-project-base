@@ -1,5 +1,5 @@
-import { cn } from '../lib/cn.ts'
-import SocialProviderIcon from './social-provider-icon.tsx'
+import { cn } from '../../lib/cn.ts'
+import SocialProviderIcon from '../common/social-provider-icon.tsx'
 
 interface SocialAuthButtonProps {
   iconSrc: string

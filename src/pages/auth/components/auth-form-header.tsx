@@ -1,4 +1,4 @@
-import BrandLogo from '../../../components/brand-logo.tsx'
+import BrandLogo from '../../../components/common/brand-logo.tsx'
 import { ENV } from '../../../constants/env.constant.ts'
 
 interface AuthFormHeaderProps {

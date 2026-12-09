@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import AuthIllustration from '../components/auth-illustration.tsx'
-import PageLoading from '../components/page-loading.tsx'
+import AuthIllustration from '../components/auth/auth-illustration.tsx'
+import PageLoading from '../components/feedback/page-loading.tsx'
 import { getAuthPageIllustration } from '../constants/auth.constant.ts'
 
 function AuthLayout() {

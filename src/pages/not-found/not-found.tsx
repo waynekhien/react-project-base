@@ -1,7 +1,7 @@
 import { HomeFilled } from '@ant-design/icons'
 import { Button } from 'antd'
 import { Link } from 'react-router-dom'
-import ErrorState from '../../components/error-state.tsx'
+import ErrorState from '../../components/feedback/error-state.tsx'
 import { ERROR_STATE_ACTION_COPY, ErrorStateCode } from '../../constants/illustration.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'

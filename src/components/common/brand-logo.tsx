@@ -3,9 +3,9 @@ import { useId } from 'react'
 import {
   BRAND_LOGO_SHADE_CONFIG,
   BRAND_LOGO_SVG,
-} from '../constants/brand-logo.constant.ts'
-import { THEME_CSS_VARIABLES } from '../constants/theme.constant.ts'
-import { cn } from '../lib/cn.ts'
+} from '../../constants/brand-logo.constant.ts'
+import { THEME_CSS_VARIABLES } from '../../constants/theme.constant.ts'
+import { cn } from '../../lib/cn.ts'
 
 interface BrandLogoProps {
   className?: string

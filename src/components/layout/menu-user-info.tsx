@@ -7,11 +7,11 @@ import {
   MENU_USER_INFO_ACTION_KEYS,
   MENU_USER_INFO_COPY,
   MenuUserInfoPlacement,
-} from '../constants/layout.constant.ts'
-import { ROUTES } from '../constants/routes.constant.ts'
-import { useAuth } from '../hooks/auth/use-auth.ts'
-import { getAvatarInitials } from '../lib/avatar.ts'
-import { cn } from '../lib/cn.ts'
+} from '../../constants/layout.constant.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
+import { useAuth } from '../../hooks/auth/use-auth.ts'
+import { getAvatarInitials } from '../../lib/avatar.ts'
+import { cn } from '../../lib/cn.ts'
 
 const AVATAR_SIZE_PX = 32
 const DROPDOWN_TRIGGERS: ['click'] = ['click']

@@ -2,12 +2,12 @@ import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense, useMemo } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import BrandLogo from '../components/brand-logo.tsx'
-import MenuUserInfo from '../components/menu-user-info.tsx'
-import PageLoading from '../components/page-loading.tsx'
-import SideSiderHeader from '../components/side-sider-header.tsx'
-import SidebarBrand from '../components/sidebar-brand.tsx'
-import SidebarCollapseButton from '../components/sidebar-collapse-button.tsx'
+import BrandLogo from '../components/common/brand-logo.tsx'
+import PageLoading from '../components/feedback/page-loading.tsx'
+import MenuUserInfo from '../components/layout/menu-user-info.tsx'
+import SideSiderHeader from '../components/layout/side-sider-header.tsx'
+import SidebarBrand from '../components/layout/sidebar-brand.tsx'
+import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.tsx'
 import {
   LAYOUT_CONFIG,
   LAYOUT_ROUTE_CONFIG,
