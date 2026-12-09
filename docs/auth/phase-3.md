@@ -1,6 +1,6 @@
 # Phase 3 — Giao diện Đăng nhập & Đăng ký (`React Hook Form` + `Zod v4` + `Ant Design`)
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành
 - **Quay lại:** [Tổng quan & Tiến độ Module Auth](./overview.md)
 
 ---
@@ -32,76 +32,60 @@ Xây dựng bộ Zod v4 schema chuẩn khớp Backend và hoàn thiện 2 trang 
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Bộ Zod v4 Schema dùng chung (`src/schemas/auth.schema.ts`)
-- [ ] **Viết helper kiểm tra giới hạn UTF-8 bytes cho mật khẩu**
-  - *Cần làm:* Dùng `new TextEncoder().encode(value).length <= AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES` (khớp quy tắc bcrypt 72 bytes UTF-8 của `nest-base`).
-- [ ] **Định nghĩa `loginSchema` & `LoginFormValues`**
-  - *Trường:* `email` (`trim().min(1).max(255).pipe(z.email())`), `password` (`min(1).max(72)`).
-- [ ] **Định nghĩa `registerSchema` & `RegisterFormValues`**
-  - *Trường bắt buộc:* `email`, `name` (`trim().min(1).max(100)`), `password` (`min(8)`, tối đa `72` bytes UTF-8, khớp `AUTH_PATTERNS.PASSWORD_STRENGTH`), `confirmPassword` (khớp `password` qua `.refine(..., { path: ['confirmPassword'] })`).
-  - *Trường tùy chọn:*
-    - `gender`: `z.enum([USER_GENDER.MALE, USER_GENDER.FEMALE, USER_GENDER.OTHER]).nullable()`
-    - `phone`: `z.string().trim().max(20)` + kiểm tra nếu không rỗng phải khớp `AUTH_PATTERNS.PHONE`
-    - `description`: `z.string().trim()`
-- [ ] **Định nghĩa sẵn `updateProfileSchema` & `changePasswordSchema`** (chuẩn bị dùng chung cho Phase 4)
-  - *Cần làm:*
-    - `updateProfileSchema`: `name` (bắt buộc, `trim().min(1).max(100)`), `gender` (enum | `null`), `phone` (optional/rỗng hoặc khớp regex tối đa 20 ký tự), `description` (`string`).
-    - `changePasswordSchema`: `currentPassword` (`min(1).max(72)`), `newPassword` (đủ chuẩn độ mạnh + `.refine` khác `currentPassword`), `confirmNewPassword` (khớp `newPassword`).
+- [x] **Viết helper kiểm tra giới hạn UTF-8 bytes cho mật khẩu**
+  - *Đã làm:* Dùng `TextEncoder` kiểm tra `<= AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES` (`72` bytes UTF-8).
+- [x] **Định nghĩa `loginSchema`, `forgotPasswordSchema` & inferred types**
+  - *Đã làm:* `email` (`trim().min(1).max(255).pipe(z.email())`), `password` (`min(1).max(72)`).
+- [x] **Định nghĩa `registerSchema` & `RegisterFormValues`**
+  - *Đã làm:* Form đăng ký gọn gồm `name`, `email`, `password` (đủ chuẩn độ mạnh & giới hạn 72 bytes UTF-8), `confirmPassword` (kiểm tra khớp `password`). Các thông tin bổ sung (`gender`, `phone`, `description`) được cập nhật trong trang Hồ sơ `/account`.
+- [x] **Định nghĩa sẵn `updateProfileSchema` & `changePasswordSchema`**
+  - *Đã làm:* Đầy đủ quy tắc cho `updateProfileSchema` (`name`, `gender`, `phone`, `description` tối đa `500` ký tự) và `changePasswordSchema` (`currentPassword`, `newPassword` khác mật khẩu cũ, `confirmNewPassword` khớp `newPassword`).
 
-### 3.2. Thành phần giao diện Auth tái sử dụng (1 component / file)
-- [ ] **Tạo `src/pages/auth/components/auth-form-header.tsx`**
-  - *Cần làm:* Component hiển thị `BrandLogo` + tên ứng dụng (`ENV.APP_NAME`) + tiêu đề (`title`) + mô tả phụ (`subtitle`) dùng chung cho `LoginPage`, `RegisterPage` (và `ForgotPasswordPage`).
-- [ ] **Tạo `src/pages/auth/components/auth-error-alert.tsx`**
-  - *Cần làm:* Hiển thị `<Alert type="error" showIcon />` khi có lỗi tổng quát `errors.root?.message` (ẩn gọn khi không có lỗi).
-- [ ] **Tạo helper áp dụng lỗi `422` từ server vào `react-hook-form` (`src/lib/apply-server-form-errors.ts`)**
-  - *Cần làm:* Nhận `error: unknown`, `setError`, và danh sách field hợp lệ của form:
-    - Nếu là `422 request_payload_validation_error` có `details`: tự động map từng key hợp lệ vào `setError(field, { type: 'server', message })`.
-    - Nếu là lỗi nghiệp vụ gắn với field cụ thể (như `409 user_already_exists` → `email`) hoặc lỗi chung (`401 invalid_credentials`, `403 user_deactivated`, `429 too_many_requests`): gán đúng trường hoặc `root`.
-  - *Tác dụng:* Tái sử dụng ở cả 4 form (`login`, `register`, `profile`, `change-password`), đảm bảo xử lý nhất quán cả ở dev (có `details`) lẫn production (ẩn `details`).
+### 3.2. Thành phần giao diện & Hook Auth tái sử dụng (1 component / file)
+- [x] **Tạo `src/pages/auth/components/auth-form-header.tsx`**
+  - *Đã làm:* Hiển thị `BrandLogo` + tên ứng dụng + tiêu đề + mô tả phụ dùng chung cho `LoginPage`, `RegisterPage` và `ForgotPasswordPage`.
+- [x] **Tạo helper ánh xạ lỗi server `src/lib/apply-server-form-errors.ts`**
+  - *Đã làm:* Map `errorCodeFieldMap` (như `invalid_credentials`, `user_already_exists`, `invalid_current_password`, `password_unchanged`) và lỗi `422 details` vào `setError(field, { type: 'server', message })`, đồng thời trả `message` từ BE để hiển thị toast qua `App.useApp()`.
+- [x] **Tách custom form hooks & nút social**
+  - *Đã làm:* `src/hooks/auth/use-login-form.ts`, `src/hooks/auth/use-register-form.ts` cùng `GoogleAuthButton`, `GithubAuthButton`, `SocialAuthButton`.
 
 ### 3.3. Trang Đăng nhập (`src/pages/auth/login.tsx`)
-- [ ] **Hoàn thiện giao diện & logic form Đăng nhập**
-  - *Cần làm:*
-    - Giữ `useDocumentTitle(ROUTE_TITLES.LOGIN)`.
-    - Form gồm: `email` (`autoComplete="email"`), `password` (`<Input.Password autoComplete="current-password" />`), link "Quên mật khẩu?" → `ROUTES.FORGOT_PASSWORD`, nút submit "Đăng nhập" (`type="primary" htmlType="submit" block loading={isPending} disabled={isPending}`).
-    - Footer link "Chưa có tài khoản? Đăng ký ngay" → `ROUTES.REGISTER`.
-    - Khi submit: gọi `loginMutation.mutate(values, { onSuccess, onError })`:
-      - `onSuccess`: dispatch `sessionEstablished()`, hiện `message.success(...)` qua `App.useApp()`, điều hướng tới `from` (đọc an toàn từ `location.state` bằng type guard, không ép kiểu `as any`) hoặc `ROUTES.HOME`.
-      - `onError`: gọi `applyServerFormErrors(...)` hiển thị thông báo rõ ràng (`invalid_credentials`, `user_deactivated`, `too_many_requests`, `422`).
+- [x] **Hoàn thiện giao diện & logic form Đăng nhập**
+  - *Đã làm:*
+    - Tích hợp `useDocumentTitle(ROUTE_TITLES.LOGIN)` và `useLoginForm()`.
+    - Gắn `<Controller>` cho `email`, `password`, link Quên mật khẩu & Đăng ký, nút submit khóa double-submit theo `isSubmitting`.
+    - Khi đăng nhập thành công: lưu token, nạp `authKeys.me()`, dispatch `sessionEstablished()`, hiện toast từ BE và điều hướng mặc định thẳng về trang chủ `ROUTES.HOME` (`/`).
+    - Khi lỗi (`401 invalid_credentials`, `403`, `422`, `429`): ánh xạ trực tiếp lên field tương ứng, tự xóa lỗi server trên field còn lại khi người dùng sửa input và hiện toast lỗi.
 
 ### 3.4. Trang Đăng ký (`src/pages/auth/register.tsx`)
-- [ ] **Hoàn thiện giao diện & logic form Đăng ký**
-  - *Cần làm:*
-    - Giữ `useDocumentTitle(ROUTE_TITLES.REGISTER)`.
-    - Bố cục gọn, dễ quét trên 1 cột hoặc lưới 2 cột cho cặp `gender` + `phone` trên màn hình `sm:` trở lên:
-      - Nhóm bắt buộc: `name` (`autoComplete="name"`), `email` (`autoComplete="email"`), `password` (`autoComplete="new-password"`, kèm dòng gợi ý yêu cầu độ mạnh mật khẩu), `confirmPassword` (`autoComplete="new-password"`).
-      - Nhóm thông tin bổ sung (tùy chọn): `gender` (`<Select allowClear options={USER_GENDER_OPTIONS} />`), `phone` (`autoComplete="tel"`), `description` (`<Input.TextArea rows={2} />`).
-    - Chuẩn hóa payload trước khi gọi `registerMutation.mutate`:
-      - Loại bỏ `confirmPassword`.
-      - Chuyển `phone` / `description` rỗng thành `undefined` (chỉ gửi khi có nội dung); giữ `gender` là giá trị enum hoặc `undefined` nếu chưa chọn.
-    - `onSuccess`: dispatch `sessionEstablished()`, hiện toast chào mừng qua `App.useApp()`, điều hướng thẳng về `ROUTES.HOME` (do BE trả sẵn cặp token và `user`).
-    - `onError`: ánh xạ `409 user_already_exists` trực tiếp lên trường `email`, các lỗi khác qua `applyServerFormErrors(...)`.
-    - Footer link "Đã có tài khoản? Đăng nhập" → `ROUTES.LOGIN`.
+- [x] **Hoàn thiện giao diện & logic form Đăng ký**
+  - *Đã làm:*
+    - Tích hợp `useDocumentTitle(ROUTE_TITLES.REGISTER)` và `useRegisterForm()`.
+    - Loại bỏ `confirmPassword` trước khi gửi `{ name, email, password }` lên `POST /auth/register`.
+    - Khi đăng ký thành công (`201`): hiển thị toast thành công từ BE và điều hướng sang `/auth/login` để người dùng đăng nhập.
+    - Khi lỗi (`409 user_already_exists`, `422`, `429`): ánh xạ `user_already_exists` trực tiếp lên trường `email` và hiển thị toast lỗi.
 
 ---
 
-## 4. Danh sách file dự kiến tạo mới / chỉnh sửa
+## 4. Danh sách file thực tế đã tạo mới / chỉnh sửa
 
 | Loại | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
-| Mới | `src/schemas/auth.schema.ts` | Zod v4 schemas & inferred types cho `login`, `register`, `updateProfile`, `changePassword` |
+| Mới | `src/schemas/auth.schema.ts` | Zod v4 schemas & inferred types cho `login`, `forgotPassword`, `register`, `updateProfile`, `changePassword` |
 | Mới | `src/lib/apply-server-form-errors.ts` | Helper ánh xạ lỗi BE (`errorCode` & `details`) vào `react-hook-form` |
+| Mới | `src/hooks/auth/use-login-form.ts` | Hook quản lý form và luồng submit đăng nhập |
+| Mới | `src/hooks/auth/use-register-form.ts` | Hook quản lý form và luồng submit đăng ký |
 | Mới | `src/pages/auth/components/auth-form-header.tsx` | Header dùng chung cho các trang Auth (`BrandLogo` + tiêu đề) |
-| Mới | `src/pages/auth/components/auth-error-alert.tsx` | Alert hiển thị lỗi tổng quát của form Auth |
+| Mới | `src/components/auth/social-auth-button.tsx`, `google-auth-button.tsx`, `github-auth-button.tsx` | Nút đăng nhập/đăng ký social (UI sẵn sàng, thông báo đang phát triển) |
 | Sửa | `src/pages/auth/login.tsx` | Hoàn thiện trang Đăng nhập tích hợp `POST /auth/login` |
-| Sửa | `src/pages/auth/register.tsx` | Hoàn thiện trang Đăng ký tích hợp `POST /auth/register` (gồm `gender`, `phone`, `description`) |
+| Sửa | `src/pages/auth/register.tsx` | Hoàn thiện trang Đăng ký tích hợp `POST /auth/register` |
 
 ---
 
-## 5. Tiêu chí kiểm chứng (Acceptance Criteria)
+## 5. Kết quả kiểm chứng
 
-- [ ] Đăng ký tài khoản mới (cả khi bỏ trống lẫn khi điền đầy đủ `gender`, `phone`, `description`) tạo user thành công (`201`) và tự đăng nhập vào `/`.
-- [ ] Đăng ký bằng email đã tồn tại hiển thị lỗi ngay dưới ô Email (`409 user_already_exists`).
-- [ ] Đăng ký không gửi `confirmPassword` hay `phone: ""` / `gender: ""` trong Network payload.
-- [ ] Đăng nhập đúng thông tin chuyển về trang trước đó (`state.from`) hoặc `/`; sai thông tin hiển thị `<Alert>` rõ ràng (`401`); tài khoản bị khóa hiển thị lỗi vô hiệu hóa (`403`).
-- [ ] Hiển thị tốt trên cả Light/Dark mode, khi đổi `colorPrimary`, và trên màn hình Mobile (`< 768px`) lẫn Desktop.
-- [ ] `yarn lint` và `yarn build` đạt `0 warnings, 0 errors`.
+- [x] Đăng ký tài khoản mới tạo user thành công (`201`), không gửi `confirmPassword`, thông báo và điều hướng sang `/auth/login`.
+- [x] Đăng ký bằng email đã tồn tại hiển thị lỗi ngay dưới ô Email (`409 user_already_exists`).
+- [x] Đăng nhập đúng thông tin chuyển thẳng về `/`; sai thông tin hiển thị lỗi đúng trường và toast rõ ràng (`401`).
+- [x] Hiển thị đồng bộ trên Light/Dark mode và khi đổi `colorPrimary`.
+- [x] `yarn lint` và `yarn build` đạt `0 warnings, 0 errors`.

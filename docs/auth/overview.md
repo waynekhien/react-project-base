@@ -17,9 +17,9 @@ Quy ước trạng thái:
 
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng HTTP Client, Token Storage & Auth Service (`Axios` + `TanStack Query`)](./phase-1.md)
-- [ ] [Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Header User Menu](./phase-2.md)
-- [ ] [Phase 3 — Giao diện Đăng nhập & Đăng ký (`React Hook Form` + `Zod v4` + `Ant Design`)](./phase-3.md)
-- [ ] [Phase 4 — Trang Thông tin tài khoản, Cập nhật hồ sơ & Đổi mật khẩu](./phase-4.md)
+- [x] [Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Menu Người dùng](./phase-2.md)
+- [x] [Phase 3 — Giao diện Đăng nhập & Đăng ký (`React Hook Form` + `Zod v4` + `Ant Design`)](./phase-3.md)
+- [x] [Phase 4 — Trang Thông tin tài khoản, Cập nhật hồ sơ & Đổi mật khẩu](./phase-4.md)
 - [ ] [Phase 5 — Kiểm chứng End-to-End, Đồng bộ Theme/Responsive & Hardening FE](./phase-5.md)
 
 ---
@@ -34,31 +34,31 @@ Quy ước trạng thái:
 - [x] Xây dựng `src/lib/http-client.ts` với Request Interceptor gắn `Authorization: Bearer` và Response Interceptor **Single-Flight Refresh Queue** cho `POST /auth/refresh`
 - [x] Xây dựng tầng TanStack Query v5 (`src/services/auth/`: `auth.keys.ts`, `auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`)
 
-### Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Header User Menu ([chi tiết](./phase-2.md))
-- [ ] Tạo `src/store/slices/auth.slice.ts` lưu cờ trạng thái phiên tối thiểu (không nhân bản `UserProfile` vào Redux) và đăng ký vào `src/store/index.ts`
-- [ ] Đồng bộ sự kiện hết phiên / thu hồi token từ `http-client` về Redux, `auth-token` và `queryClient.clear()`
-- [ ] Tạo custom hook dùng chung `src/hooks/use-auth.ts` gom trạng thái phiên, `GET /auth/me`, đăng xuất 1 thiết bị và đăng xuất mọi thiết bị
-- [ ] Xây dựng `ProtectedRoute` (`src/components/protected-route.tsx`) và `GuestRoute` (`src/components/guest-route.tsx`), cập nhật định tuyến trong `src/app.tsx` và `src/constants/routes.constant.ts`
-- [ ] Tích hợp User Dropdown Menu trên header `MainLayout` (`src/components/header-user-menu.tsx`): xem tên/email, điều hướng tới trang Hồ sơ tài khoản, Đăng xuất & Đăng xuất mọi thiết bị
+### Phase 2 — Quản lý Phiên đăng nhập, Route Guards & Menu Người dùng ([chi tiết](./phase-2.md))
+- [x] Tạo `src/store/slices/auth.slice.ts` lưu cờ trạng thái phiên tối thiểu (`isAuthenticated`, không nhân bản `UserProfile` vào Redux) và đăng ký vào `src/store/index.ts`
+- [x] Đồng bộ sự kiện hết phiên / thu hồi token từ `http-client` và sự kiện `storage` đa tab qua `src/providers/auth.tsx` về Redux, `auth-token` và `queryClient.clear()`
+- [x] Tạo custom hook dùng chung `src/hooks/auth/use-auth.ts` gom trạng thái phiên, `GET /auth/me`, kiểm tra quyền (`hasRole`/`hasPermission`), đăng xuất 1 thiết bị và đăng xuất mọi thiết bị
+- [x] Xây dựng `ProtectedRoute` (`src/components/auth/protected-route.tsx`), `GuestRoute` (`src/components/auth/guest-route.tsx`) và `SessionVerifyError` (`src/components/auth/session-verify-error.tsx`), cập nhật định tuyến trong `src/app.tsx` và `src/constants/routes.constant.ts`
+- [x] Tích hợp User Dropdown Menu trên `MainLayout` (`src/components/layout/menu-user-info.tsx`): xem tên/email, điều hướng tới trang Hồ sơ tài khoản (`/account`) và Đăng xuất
 
 ### Phase 3 — Giao diện Đăng nhập & Đăng ký ([chi tiết](./phase-3.md))
-- [ ] Xây dựng bộ Zod v4 schemas tập trung tại `src/schemas/auth.schema.ts` (`loginSchema`, `registerSchema`, `updateProfileSchema`, `changePasswordSchema`) khớp 100% quy tắc Backend
-- [ ] Tạo các component phụ trợ dùng chung cho trang Auth theo chuẩn `1 component / file` (`rfce`) và semantic tokens (`DESIGN.md`)
-- [ ] Hoàn thiện trang Đăng nhập (`src/pages/auth/login.tsx`): form `email`/`password`, ánh xạ lỗi `401`/`403`/`422`/`429`, nạp cache `authKeys.me()` và redirect về trang trước đó hoặc `/`
-- [ ] Hoàn thiện trang Đăng ký (`src/pages/auth/register.tsx`): form `email`, `name`, `password`, `confirmPassword` (loại bỏ trước khi gửi API) và các trường tùy chọn `gender`, `phone`, `description` (chuẩn hóa không gửi chuỗi rỗng `""`)
+- [x] Xây dựng bộ Zod v4 schemas tập trung tại `src/schemas/auth.schema.ts` (`loginSchema`, `forgotPasswordSchema`, `registerSchema`, `updateProfileSchema`, `changePasswordSchema`) khớp 100% quy tắc Backend
+- [x] Tạo các component & helper phụ trợ dùng chung theo chuẩn `1 component / file` (`rfce`) và semantic tokens (`src/pages/auth/components/auth-form-header.tsx`, `src/lib/apply-server-form-errors.ts`, `src/hooks/auth/use-login-form.ts`, `src/hooks/auth/use-register-form.ts`)
+- [x] Hoàn thiện trang Đăng nhập (`src/pages/auth/login.tsx`): form `email`/`password`, ánh xạ lỗi `401`/`403`/`422`/`429`, nạp cache `authKeys.me()` và điều hướng mặc định về trang chủ `/`
+- [x] Hoàn thiện trang Đăng ký (`src/pages/auth/register.tsx`): form `name`, `email`, `password`, `confirmPassword` (loại bỏ trước khi gửi API), sau khi tạo tài khoản thành công thông báo và điều hướng sang `/auth/login`
 
 ### Phase 4 — Trang Thông tin tài khoản, Cập nhật hồ sơ & Đổi mật khẩu ([chi tiết](./phase-4.md))
-- [ ] Tạo trang Hồ sơ tài khoản (`src/pages/account/account.tsx`) theo bố cục `PageContainer` + `ProCard` nhất quán với `SettingsPage` và `DESIGN.md`
-- [ ] Tạo `src/pages/account/components/account-summary-card.tsx` hiển thị read-only `email`, trạng thái `isActive`, `roles` (`<Tag>`), `createdAt` và `updatedAt`
-- [ ] Tạo `src/pages/account/components/profile-form.tsx` cập nhật `name`, `gender` (`Select allowClear`), `phone`, `description` qua `PATCH /auth/me` (hỗ trợ gửi `null` để xóa các trường nullable, dùng `useForm({ values })`)
-- [ ] Tạo `src/pages/account/components/change-password-form.tsx` gọi `PATCH /auth/change-password`, ánh xạ lỗi `400 invalid_current_password` & `password_unchanged`, tự dọn phiên và điều hướng về `/auth/login` khi đổi mật khẩu thành công
-- [ ] Tạo `src/pages/account/components/session-security-card.tsx` hỗ trợ "Đăng xuất khỏi tất cả thiết bị" (`POST /auth/logout-all`) có xác nhận qua `modal.confirm` từ `App.useApp()`
+- [x] Tạo trang Hồ sơ tài khoản (`src/pages/account/account.tsx`) bố cục `PageContainer` 2 tab (`Tài khoản` / `Bảo mật`) + `ProCard` nhất quán với `SettingsPage` và `DESIGN.md`
+- [x] Tạo khối Ảnh đại diện & Tài khoản liên kết (`account-profile-photo-card.tsx`, `account-connected-accounts-card.tsx` — khung UI sẵn sàng, hành động tạm hiển thị thông báo đang phát triển)
+- [x] Tạo `src/pages/account/components/account-personal-info-card.tsx` & `src/hooks/account/use-update-profile-form.ts` hiển thị read-only `email` và cập nhật `name`, `gender` (`Select allowClear` kèm SVG icon), `phone`, `description` (tối đa 500 ký tự) qua `PATCH /auth/me` (gửi `null` khi xóa các trường nullable, dùng `useForm({ values })`)
+- [x] Tạo `src/pages/account/components/account-change-password-card.tsx` & `src/hooks/account/use-change-password-form.ts` gọi `PATCH /auth/change-password`, ánh xạ lỗi `400 invalid_current_password` & `password_unchanged`, tự dọn phiên và điều hướng về `/auth/login` khi đổi mật khẩu thành công
+- [x] Tạo `src/pages/account/components/account-session-security-card.tsx` kèm minh họa SVG đồng bộ theme (`public/image/session-security.svg`) và component xác nhận dùng chung `ConfirmModal` (`src/components/feedback/confirm-modal.tsx`) gọi `POST /auth/logout-all`
 
 ### Phase 5 — Kiểm chứng End-to-End, Đồng bộ Theme/Responsive & Hardening FE ([chi tiết](./phase-5.md))
-- [ ] Kiểm thử tích hợp đầy đủ với Backend `nest-base` (Đăng ký, Đăng nhập, `GET/PATCH /auth/me`, xóa trường nullable về `null`, Đổi mật khẩu, Đăng xuất & Đăng xuất mọi thiết bị)
-- [ ] Kiểm thử kịch bản biên: nhiều request song song gặp `401` chỉ phát duy nhất 1 `POST /auth/refresh`, tài khoản bị vô hiệu hóa (`403 user_deactivated`), lỗi `422` (có/không có `details`) và `429` rate limit
-- [ ] Kiểm tra giao diện Light / Dark / System mode, đổi màu `colorPrimary`, responsive Mobile/Tablet/Desktop và accessibility
-- [ ] Kiểm chứng chất lượng mã nguồn: `yarn lint` (`0 warnings, 0 errors`), `yarn build` (`tsc -b && vite build`) và đối chiếu toàn bộ checklist rules trong `AGENTS.md`
+- [x] Kiểm thử tích hợp các luồng chính với Backend `nest-base` (Đăng ký, Đăng nhập luôn về `/`, `GET/PATCH /auth/me`, Đổi mật khẩu, Đăng xuất 1 thiết bị & Đăng xuất mọi thiết bị kèm `tokenVersion` + `replacedByTokenId`)
+- [ ] Kiểm thử đầy đủ các kịch bản biên còn lại: nhiều request song song gặp `401`, tài khoản bị vô hiệu hóa (`403 user_deactivated`), lỗi `422` khi production ẩn `details` và `429` rate limit
+- [x] Kiểm tra giao diện Light / Dark / System mode, đổi màu `colorPrimary` (gồm SVG minh họa, hover nút danger và `ConfirmModal`)
+- [x] Kiểm chứng chất lượng mã nguồn: `yarn lint` (`0 warnings, 0 errors`), `yarn build` (`tsc -b && vite build`) và đối chiếu toàn bộ checklist rules trong `AGENTS.md`
 
 ---
 
@@ -82,14 +82,14 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 
 | Nhóm | Method | Endpoint | Auth | Payload gửi đi | Dữ liệu trả về (`data`) | Hành động FE sau khi thành công |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| Đăng ký | `POST` | `/auth/register` | Public | `RegisterPayload` | `LoginResponseData` (`201`) | Lưu cặp token, `setQueryData(authKeys.me(), data.user)`, chuyển về `/` |
-| Đăng nhập | `POST` | `/auth/login` | Public | `LoginPayload` | `LoginResponseData` (`200`) | Lưu cặp token, `setQueryData(authKeys.me(), data.user)`, chuyển về trang đích hoặc `/` |
+| Đăng ký | `POST` | `/auth/register` | Public | `RegisterPayload` | `LoginResponseData` (`201`) | Thông báo thành công và điều hướng sang `/auth/login` |
+| Đăng nhập | `POST` | `/auth/login` | Public | `LoginPayload` | `LoginResponseData` (`200`) | Lưu cặp token, `setQueryData(authKeys.me(), data.user)`, chuyển thẳng về `/` |
 | Hồ sơ | `GET` | `/auth/me` | Bearer | — | `UserProfile` (`200`) | Nạp thông tin người dùng, `roles`, `permissions` vào TanStack Query cache |
 | Hồ sơ | `PATCH` | `/auth/me` | Bearer | `UpdateProfilePayload` | `UserProfile` (`200`) | Cập nhật cache `authKeys.me()`, thông báo thành công qua `App.useApp()` |
 | Bảo mật | `PATCH` | `/auth/change-password` | Bearer | `ChangePasswordPayload` | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
 | Phiên | `POST` | `/auth/refresh` | Body token | `{ refreshToken }` | `AuthTokenPair` (`200`) | Lưu cặp token mới, phát lại các request đang chờ trong hàng đợi interceptor |
-| Phiên | `POST` | `/auth/logout` | Bearer + Body | `{ refreshToken }` | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
-| Phiên | `POST` | `/auth/logout-all` | Bearer | — | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
+| Phiên | `POST` | `/auth/logout` | Body token | `{ refreshToken }` | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
+| Phiên | `POST` | `/auth/logout-all` | Bearer | — | Rỗng (`204`) | Xóa token cục bộ (khi thành công), `queryClient.clear()`, chuyển về `/auth/login` |
 
 > **Lưu ý quan trọng khi gửi payload lên `nest-base`:**
 > - BE bật `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`: **không bao giờ gửi các field chỉ dùng ở UI** (`confirmPassword`, `confirmNewPassword`).
@@ -111,12 +111,12 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 | :---: | :--- | :--- |
 | `400` | `invalid_current_password` | Gắn lỗi vào trường `currentPassword` bằng `setError('currentPassword', { type: 'server', message })` |
 | `400` | `password_unchanged` | Gắn lỗi vào trường `newPassword` bằng `setError('newPassword', { type: 'server', message })` |
-| `401` | `invalid_credentials` | Gắn lỗi chung `setError('root', ...)` và hiển thị `<Alert type="error" />` trên form đăng nhập |
+| `401` | `invalid_credentials` | Gắn lỗi server vào `email`/`password` qua `applyServerFormErrors` và hiển thị toast lỗi qua `App.useApp()` |
 | `401` | `unauthorized` | Interceptor kích hoạt single-flight `POST /auth/refresh`; nếu thất bại thì dọn phiên và chuyển về `/auth/login` |
 | `401` | `invalid_refresh_token` | Dọn token + `queryClient.clear()`, hiển thị thông báo phiên hết hạn và chuyển về `/auth/login` |
 | `403` | `user_deactivated` | Thông báo tài khoản bị vô hiệu hóa; nếu đang trong phiên đăng nhập thì dọn phiên và về `/auth/login` |
-| `409` | `user_already_exists` | Gắn lỗi vào trường `email` trên form đăng ký bằng `setError('email', { type: 'server', message })` |
-| `422` | `request_payload_validation_error` | Nếu có `details`, map từng field vào `setError(field, ...)`; nếu không có `details` (production), hiển thị `<Alert type="error" />` tổng quát |
+| `409` | `user_already_exists` | Gắn lỗi vào trường `email` trên form đăng ký bằng `setError('email', { type: 'server', message })` + toast lỗi |
+| `422` | `request_payload_validation_error` | Nếu có `details`, map từng field vào `setError(field, ...)` và hiển thị toast lỗi tổng quát từ `message` của BE |
 | `429` | `too_many_requests` | Hiển thị thông báo thao tác quá nhanh, vui lòng thử lại sau ít phút |
 
 ---
