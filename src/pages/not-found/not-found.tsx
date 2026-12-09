@@ -1,5 +1,8 @@
-import { Button, Result } from 'antd'
+import { HomeFilled } from '@ant-design/icons'
+import { Button } from 'antd'
 import { Link } from 'react-router-dom'
+import ErrorState from '../../components/error-state.tsx'
+import { ERROR_STATE_ACTION_COPY, ErrorStateCode } from '../../constants/illustration.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 
@@ -7,18 +10,16 @@ function NotFoundPage() {
   useDocumentTitle(ROUTE_TITLES.NOT_FOUND)
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
-      <Result
-        status="404"
-        title="404"
-        subTitle="Trang bạn tìm không tồn tại."
-        extra={
-          <Link to={ROUTES.HOME}>
-            <Button type="primary">Về trang chủ</Button>
-          </Link>
-        }
-      />
-    </main>
+    <ErrorState
+      code={ErrorStateCode.NOT_FOUND}
+      actions={
+        <Link to={ROUTES.HOME}>
+          <Button type="primary" size="large" icon={<HomeFilled />}>
+            {ERROR_STATE_ACTION_COPY.BACK_HOME}
+          </Button>
+        </Link>
+      }
+    />
   )
 }
 

@@ -1,4 +1,6 @@
 import axios from 'axios'
+import { HTTP_STATUS } from '../constants/api.constant.ts'
+import { ErrorStateCode } from '../constants/illustration.constant.ts'
 import type { ApiErrorResponse } from '../types/api.type.ts'
 import { toNonEmptyText } from './string.ts'
 
@@ -100,4 +102,51 @@ export function getApiErrorMessage(error: unknown): string | null {
 // Lấy thông điệp lỗi hiển thị từ BE (dùng fallback nếu không có)
 export function getAuthErrorMessage(error: unknown, fallbackMessage: string): string {
   return getApiErrorMessage(error) ?? fallbackMessage
+}
+
+// Trích xuất HTTP status code từ ApiErrorResponse hoặc AxiosError
+export function getApiErrorStatusCode(error: unknown): number | null {
+  const apiError = parseApiError(error)
+  if (apiError !== null) {
+    return apiError.statusCode
+  }
+
+  if (axios.isAxiosError(error) && typeof error.response?.status === 'number') {
+    return error.response.status
+  }
+
+  return null
+}
+
+// Quy đổi HTTP status code sang mã trạng thái lỗi UI tương ứng (400, 401, 403, 404, 500)
+export function resolveErrorStateCode(
+  error: unknown,
+  fallbackCode: ErrorStateCode = ErrorStateCode.INTERNAL_SERVER_ERROR,
+): ErrorStateCode {
+  const statusCode = getApiErrorStatusCode(error)
+  if (statusCode === null) {
+    return fallbackCode
+  }
+
+  if (statusCode === HTTP_STATUS.BAD_REQUEST || statusCode === HTTP_STATUS.UNPROCESSABLE_ENTITY) {
+    return ErrorStateCode.BAD_REQUEST
+  }
+
+  if (statusCode === HTTP_STATUS.UNAUTHORIZED) {
+    return ErrorStateCode.UNAUTHORIZED
+  }
+
+  if (statusCode === HTTP_STATUS.FORBIDDEN) {
+    return ErrorStateCode.FORBIDDEN
+  }
+
+  if (statusCode === HTTP_STATUS.NOT_FOUND) {
+    return ErrorStateCode.NOT_FOUND
+  }
+
+  if (statusCode >= HTTP_STATUS.INTERNAL_SERVER_ERROR) {
+    return ErrorStateCode.INTERNAL_SERVER_ERROR
+  }
+
+  return fallbackCode
 }
