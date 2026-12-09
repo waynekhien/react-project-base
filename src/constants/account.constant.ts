@@ -122,6 +122,9 @@ export const ACCOUNT_SECURITY_COPY = {
   SESSIONS_TITLE: 'Quản lý phiên đăng nhập',
   SESSIONS_SUBTITLE: 'Kiểm soát và thu hồi quyền truy cập trên các thiết bị khác.',
   LOGOUT_ALL_BUTTON: 'Đăng xuất mọi thiết bị',
+  LOGOUT_ALL_CONFIRM_TITLE: 'Đăng xuất khỏi mọi thiết bị?',
+  LOGOUT_ALL_CONFIRM_SUBTITLE:
+    'Bạn sẽ bị đăng xuất khỏi tất cả thiết bị, bao gồm cả thiết bị hiện tại.',
 } as const
 
 export const ACCOUNT_CHANGE_PASSWORD_FIELD_IDS = {

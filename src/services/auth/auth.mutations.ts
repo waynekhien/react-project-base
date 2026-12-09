@@ -140,13 +140,13 @@ export function useLogoutAllMutation(callbacks?: VoidMutationCallbacks) {
   return useMutation({
     mutationFn: logoutAllSessions,
     onSuccess: () => {
+      clearAuthenticatedSession(queryClient, dispatch)
       callbacks?.onSuccess?.()
     },
     onError: (error) => {
       callbacks?.onError?.(error)
     },
     onSettled: () => {
-      clearAuthenticatedSession(queryClient, dispatch)
       callbacks?.onSettled?.()
     },
   })

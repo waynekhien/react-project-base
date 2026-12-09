@@ -111,7 +111,7 @@ function AccountPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <AccountSessionSecurityCard onLogoutAllClick={notifyInDevelopment} />
+            <AccountSessionSecurityCard />
           </div>
         </div>
       )}

@@ -7,7 +7,8 @@ import { useNavigate } from 'react-router-dom'
 import { HTTP_STATUS } from '../../constants/api.constant.ts'
 import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
-import { getRefreshToken } from '../../lib/auth-token.ts'
+import { getApiErrorMessage } from '../../lib/api-error.ts'
+import { getRefreshToken, hasStoredTokens } from '../../lib/auth-token.ts'
 import {
   clearAuthenticatedSession,
   useLogoutAllMutation,
@@ -32,7 +33,7 @@ export interface UseAuthResult {
   hasRole: (roleCode: string) => boolean
   hasPermission: (permissionCode: string) => boolean
   logout: () => void
-  logoutAll: () => Promise<void>
+  logoutAll: () => void
   isLoggingOut: boolean
 }
 
@@ -60,7 +61,22 @@ export function useAuth(): UseAuthResult {
       void navigate(ROUTES.LOGIN, { replace: true })
     },
   })
-  const { mutateAsync: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation()
+  const { mutate: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation({
+    onSuccess: () => {
+      message.success(AUTH_SESSION_COPY.LOGOUT_ALL_SUCCESS_MESSAGE)
+      void navigate(ROUTES.LOGIN, { replace: true })
+    },
+    onError: (error) => {
+      if (!hasStoredTokens()) {
+        return
+      }
+
+      const errorMessage = getApiErrorMessage(error)
+      if (errorMessage !== null) {
+        message.error(errorMessage)
+      }
+    },
+  })
 
   const user = meQuery.data
   const isLoggingOut = isLogoutPending || isLogoutAllPending
@@ -91,9 +107,13 @@ export function useAuth(): UseAuthResult {
     submitLogout({ refreshToken })
   }, [dispatch, isLoggingOut, message, navigate, queryClient, submitLogout])
 
-  const logoutAll = useCallback(async (): Promise<void> => {
-    await submitLogoutAll()
-  }, [submitLogoutAll])
+  const logoutAll = useCallback((): void => {
+    if (isLoggingOut) {
+      return
+    }
+
+    submitLogoutAll()
+  }, [isLoggingOut, submitLogoutAll])
 
   return {
     user,

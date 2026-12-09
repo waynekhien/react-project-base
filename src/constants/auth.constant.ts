@@ -15,6 +15,7 @@ export const AUTH_SESSION_COPY = {
   RETRY_BUTTON: 'Thử lại',
   LOGOUT_BUTTON: 'Đăng xuất',
   LOGOUT_SUCCESS_MESSAGE: 'Đăng xuất thành công',
+  LOGOUT_ALL_SUCCESS_MESSAGE: 'Đã đăng xuất khỏi tất cả thiết bị',
   LOGOUT_LOCAL_FALLBACK_MESSAGE:
     'Đã đăng xuất khỏi thiết bị này, nhưng chưa thể đồng bộ với máy chủ.',
 } as const
