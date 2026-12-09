@@ -81,6 +81,15 @@
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
   }
 
+  .ant-btn-color-dangerous.ant-btn-variant-outlined {
+    --ant-btn-bg-color-hover: var(--ant-btn-color-base);
+    --ant-btn-border-color-hover: var(--ant-btn-color-base);
+    --ant-btn-text-color-hover: var(--primary-foreground);
+    --ant-btn-bg-color-active: var(--ant-btn-color-active);
+    --ant-btn-border-color-active: var(--ant-btn-color-active);
+    --ant-btn-text-color-active: var(--primary-foreground);
+  }
+
   .ant-pro-sider-logo {
     padding-inline: 8px;
   }

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none">
+  <g id="backdrop">
+    <path
+      d="M72 174C52 154 44 120 58 88C71 58 104 42 142 36C182 30 224 22 266 30C312 39 354 58 368 94C380 125 370 158 346 176C320 194 272 194 212 194C152 194 94 196 72 174Z"
+      fill="#f5f5f5"
+    />
+    <ellipse cx="210" cy="196" rx="166" ry="7" fill="#f0f0f0" />
+    <rect x="28" y="191" width="364" height="1" rx="0.5" fill="#ebebeb" />
+    <rect x="74" y="205" width="44" height="1" rx="0.5" fill="#ebebeb" />
+    <rect x="294" y="205" width="58" height="1" rx="0.5" fill="#ebebeb" />
+
+    <g fill="#e6e6e6">
+      <circle cx="42" cy="34" r="2" />
+      <circle cx="52" cy="34" r="2" />
+      <circle cx="62" cy="34" r="2" />
+      <circle cx="42" cy="44" r="2" />
+      <circle cx="52" cy="44" r="2" />
+      <circle cx="62" cy="44" r="2" />
+      <circle cx="42" cy="54" r="2" />
+      <circle cx="52" cy="54" r="2" />
+      <circle cx="62" cy="54" r="2" />
+    </g>
+
+    <path
+      d="M368 44V52M364 48H372"
+      stroke="#407bff"
+      stroke-width="2"
+      stroke-linecap="round"
+      opacity="0.45"
+    />
+    <path
+      d="M84 62V68M81 65H87"
+      stroke="#e0e0e0"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <circle cx="384" cy="70" r="3.5" stroke="#407bff" stroke-width="1.5" opacity="0.35" />
+    <circle cx="36" cy="74" r="3" fill="#407bff" opacity="0.22" />
+  </g>
+
+  <g id="connection-arcs">
+    <path
+      d="M72 94C72 48 118 32 162 46"
+      stroke="#407bff"
+      stroke-width="1.6"
+      stroke-dasharray="4 4"
+      stroke-linecap="round"
+      opacity="0.5"
+    />
+    <path
+      d="M350 92C350 48 304 32 260 46"
+      stroke="#407bff"
+      stroke-width="1.6"
+      stroke-dasharray="4 4"
+      stroke-linecap="round"
+      opacity="0.5"
+    />
+
+    <circle cx="106" cy="44" r="10" fill="#fafafa" stroke="#e6e6e6" stroke-width="1.2" />
+    <circle cx="106" cy="44" r="4" fill="#407bff" opacity="0.85" />
+
+    <circle cx="322" cy="46" r="10" fill="#fafafa" stroke="#e6e6e6" stroke-width="1.2" />
+    <path
+      d="M318.5 46.2L321 48.6L325.8 43.6"
+      stroke="#407bff"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <g id="tablet-device">
+    <rect x="30" y="94" width="74" height="92" rx="9" fill="#263238" />
+    <rect x="35" y="100" width="64" height="78" rx="5" fill="#fafafa" />
+    <path d="M35 105C35 102.239 37.239 100 40 100H94C96.761 100 99 102.239 99 105V111H35V105Z" fill="#f0f0f0" />
+    <circle cx="42" cy="105.5" r="1.5" fill="#e0e0e0" />
+    <circle cx="47" cy="105.5" r="1.5" fill="#e0e0e0" />
+    <rect x="76" y="104" width="16" height="3" rx="1.5" fill="#e0e0e0" />
+
+    <circle cx="47" cy="124" r="6" fill="#407bff" opacity="0.16" />
+    <circle cx="47" cy="124" r="2.6" fill="#407bff" />
+    <rect x="57" y="120" width="32" height="3.5" rx="1.75" fill="#e0e0e0" />
+    <rect x="57" y="126.5" width="22" height="3" rx="1.5" fill="#ebebeb" />
+
+    <rect x="41" y="138" width="52" height="32" rx="4.5" fill="#f0f0f0" />
+    <rect x="46" y="144" width="28" height="3.5" rx="1.75" fill="#e0e0e0" />
+    <rect x="46" y="151" width="38" height="3" rx="1.5" fill="#e6e6e6" />
+    <rect x="46" y="159" width="20" height="5.5" rx="2.75" fill="#407bff" opacity="0.8" />
+
+    <rect x="58" y="181" width="18" height="2.2" rx="1.1" fill="#455a64" />
+  </g>
+
+  <g id="laptop-device">
+    <rect x="124" y="46" width="172" height="124" rx="10" fill="#263238" />
+    <circle cx="210" cy="50.5" r="1.5" fill="#455a64" />
+    <rect x="131" y="54" width="158" height="109" rx="5" fill="#fafafa" />
+
+    <path d="M131 59C131 56.239 133.239 54 136 54H284C286.761 54 289 56.239 289 59V69H131V59Z" fill="#f0f0f0" />
+    <rect x="131" y="69" width="158" height="1" fill="#e6e6e6" />
+    <circle cx="139" cy="61.5" r="2" fill="#407bff" opacity="0.7" />
+    <circle cx="145.5" cy="61.5" r="2" fill="#e0e0e0" />
+    <circle cx="152" cy="61.5" r="2" fill="#e0e0e0" />
+    <rect x="164" y="58.5" width="92" height="6" rx="3" fill="#fafafa" />
+
+    <path d="M131 70H170V163H136C133.239 163 131 160.761 131 158V70Z" fill="#f0f0f0" />
+    <rect x="170" y="70" width="1" height="93" fill="#e6e6e6" />
+    <rect x="136" y="78" width="28" height="9.5" rx="3" fill="#407bff" opacity="0.16" />
+    <rect x="140" y="81.2" width="18" height="3" rx="1.5" fill="#407bff" />
+    <rect x="139" y="95" width="22" height="3.2" rx="1.6" fill="#e0e0e0" />
+    <rect x="139" y="106" width="17" height="3.2" rx="1.6" fill="#e0e0e0" />
+    <rect x="139" y="117" width="24" height="3.2" rx="1.6" fill="#e0e0e0" />
+    <rect x="139" y="128" width="19" height="3.2" rx="1.6" fill="#e0e0e0" />
+
+    <rect x="179" y="78" width="101" height="26" rx="4.5" fill="#f0f0f0" />
+    <rect x="186" y="85" width="38" height="4" rx="2" fill="#e0e0e0" />
+    <rect x="186" y="93" width="60" height="3" rx="1.5" fill="#e6e6e6" />
+
+    <rect x="179" y="111" width="47" height="44" rx="4.5" fill="#f0f0f0" />
+    <rect x="186" y="119" width="24" height="3.5" rx="1.75" fill="#e0e0e0" />
+    <rect x="186" y="127" width="33" height="3" rx="1.5" fill="#e6e6e6" />
+    <rect x="186" y="135" width="28" height="3" rx="1.5" fill="#e6e6e6" />
+
+    <rect x="233" y="111" width="47" height="44" rx="4.5" fill="#f0f0f0" />
+    <rect x="240" y="119" width="26" height="3.5" rx="1.75" fill="#e0e0e0" />
+    <rect x="240" y="127" width="32" height="3" rx="1.5" fill="#e6e6e6" />
+    <rect x="240" y="135" width="22" height="3" rx="1.5" fill="#e6e6e6" />
+
+    <rect x="108" y="170" width="204" height="10" rx="4" fill="#37474f" />
+    <path d="M112 180H308L300 186H120L112 180Z" fill="#263238" />
+    <rect x="193" y="170" width="34" height="3.5" rx="1.75" fill="#e0e0e0" />
+  </g>
+
+  <g id="phone-device">
+    <rect x="320" y="92" width="62" height="94" rx="11" fill="#263238" />
+    <rect x="325" y="98" width="52" height="80" rx="6.5" fill="#fafafa" />
+    <rect x="343" y="101.5" width="16" height="3.2" rx="1.6" fill="#263238" />
+
+    <circle cx="351" cy="121" r="10.5" fill="#407bff" opacity="0.15" />
+    <path
+      d="M351 114.8L356.5 117V121.3C356.5 124.7 354.2 127.2 351 128.5C347.8 127.2 345.5 124.7 345.5 121.3V117L351 114.8Z"
+      fill="#407bff"
+    />
+    <path
+      d="M348.7 121.5L350.3 123.1L353.5 119.7"
+      stroke="#ffffff"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <rect x="333" y="139" width="36" height="3.8" rx="1.9" fill="#e0e0e0" />
+    <rect x="337" y="146.5" width="28" height="3" rx="1.5" fill="#ebebeb" />
+    <rect x="333" y="157" width="36" height="11" rx="5.5" fill="#407bff" />
+    <rect x="342" y="161" width="18" height="3" rx="1.5" fill="#ffffff" opacity="0.85" />
+
+    <rect x="343" y="181.2" width="16" height="2" rx="1" fill="#455a64" />
+  </g>
+
+  <g id="security-shield-hub">
+    <circle cx="228" cy="115" r="40" fill="#407bff" opacity="0.1" />
+    <circle cx="228" cy="115" r="32" fill="#fafafa" stroke="#e6e6e6" stroke-width="1.5" />
+
+    <path
+      d="M228 92L247 99.5V114.2C247 126.1 239.1 134.5 228 139C216.9 134.5 209 126.1 209 114.2V99.5L228 92Z"
+      fill="#407bff"
+    />
+    <path
+      d="M228 92L209 99.5V114.2C209 126.1 216.9 134.5 228 139V92Z"
+      fill="#ffffff"
+      opacity="0.16"
+    />
+    <path
+      d="M228 92L247 99.5V114.2C247 126.1 239.1 134.5 228 139V92Z"
+      fill="#263238"
+      opacity="0.12"
+    />
+
+    <path
+      d="M222.5 113V109.5C222.5 106.462 224.962 104 228 104C231.038 104 233.5 106.462 233.5 109.5V113"
+      stroke="#ffffff"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    <rect x="219.5" y="112.5" width="17" height="13.5" rx="3" fill="#ffffff" />
+    <circle cx="228" cy="118" r="1.8" fill="#407bff" />
+    <rect x="227.1" y="119" width="1.8" height="3.5" rx="0.9" fill="#407bff" />
+  </g>
+</svg>

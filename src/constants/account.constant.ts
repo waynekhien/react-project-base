@@ -121,12 +121,6 @@ export const ACCOUNT_SECURITY_COPY = {
   CHANGE_PASSWORD_SUCCESS_MESSAGE: 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.',
   SESSIONS_TITLE: 'Quản lý phiên đăng nhập',
   SESSIONS_SUBTITLE: 'Kiểm soát và thu hồi quyền truy cập trên các thiết bị khác.',
-  CURRENT_SESSION_TITLE: 'Phiên đăng nhập hiện tại',
-  CURRENT_SESSION_STATUS: 'Đang hoạt động',
-  CURRENT_SESSION_DESCRIPTION: 'Trình duyệt hiện tại đang sử dụng phiên làm việc này.',
-  LOGOUT_ALL_TITLE: 'Đăng xuất khỏi mọi thiết bị',
-  LOGOUT_ALL_DESCRIPTION:
-    'Thu hồi toàn bộ refresh token đang hoạt động trên mọi trình duyệt và thiết bị khác.',
   LOGOUT_ALL_BUTTON: 'Đăng xuất mọi thiết bị',
 } as const
 

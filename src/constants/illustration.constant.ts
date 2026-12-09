@@ -26,6 +26,10 @@ export const APP_ILLUSTRATIONS = {
     src: '/image/app-development.svg',
     alt: 'Minh họa tính năng đang phát triển',
   },
+  SESSION_SECURITY: {
+    src: '/image/session-security.svg',
+    alt: 'Minh họa bảo mật phiên đăng nhập đa thiết bị',
+  },
   ERROR_400: {
     src: '/image/400-bad-request.svg',
     alt: 'Minh họa lỗi yêu cầu không hợp lệ (400)',
