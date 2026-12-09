@@ -1,11 +1,10 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { ROUTES } from '../../constants/routes.constant.ts'
 import { useAuth } from '../../hooks/auth/use-auth.ts'
 import PageLoading from '../feedback/page-loading.tsx'
 import SessionVerifyError from './session-verify-error.tsx'
 
 function ProtectedRoute() {
-  const location = useLocation()
   const {
     user,
     isAuthenticated,
@@ -19,7 +18,7 @@ function ProtectedRoute() {
   } = useAuth()
 
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />
+    return <Navigate to={ROUTES.LOGIN} replace />
   }
 
   if (isPending && !user) {

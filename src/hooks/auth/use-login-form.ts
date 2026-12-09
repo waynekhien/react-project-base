@@ -4,17 +4,17 @@ import type { BaseSyntheticEvent } from 'react'
 import { useCallback, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Control, Path } from 'react-hook-form'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {
   DEFAULT_LOGIN_VALUES,
   LOGIN_ERROR_CODE_FIELD_MAP,
   LOGIN_FORM_FIELDS,
 } from '../../constants/auth.constant.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
 import {
   SERVER_FORM_ERROR_TYPE,
   applyServerFormErrors,
 } from '../../lib/apply-server-form-errors.ts'
-import { resolvePostLoginRedirect } from '../../lib/auth-redirect.ts'
 import { toNonEmptyText } from '../../lib/string.ts'
 import { loginSchema } from '../../schemas/auth.schema.ts'
 import type { LoginFormValues } from '../../schemas/auth.schema.ts'
@@ -39,7 +39,6 @@ export interface UseLoginFormResult {
 // Hook quản lý form và xử lý submit đăng nhập
 export function useLoginForm(): UseLoginFormResult {
   const { message } = App.useApp()
-  const location = useLocation()
   const navigate = useNavigate()
 
   const { control, handleSubmit, formState, setError, clearErrors, getFieldState, subscribe } =
@@ -54,7 +53,7 @@ export function useLoginForm(): UseLoginFormResult {
       if (successMessage !== null) {
         message.success(successMessage)
       }
-      void navigate(resolvePostLoginRedirect(location.state), { replace: true })
+      void navigate(ROUTES.HOME, { replace: true })
     },
     onError: (error) => {
       const errorMessage = applyServerFormErrors(error, setError, {

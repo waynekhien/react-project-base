@@ -57,7 +57,7 @@ export function useAuth(): UseAuthResult {
       message.warning(AUTH_SESSION_COPY.LOGOUT_LOCAL_FALLBACK_MESSAGE)
     },
     onSettled: () => {
-      void navigate(ROUTES.LOGIN, { replace: true, state: null })
+      void navigate(ROUTES.LOGIN, { replace: true })
     },
   })
   const { mutateAsync: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation()
@@ -84,7 +84,7 @@ export function useAuth(): UseAuthResult {
     if (refreshToken === null) {
       clearAuthenticatedSession(queryClient, dispatch)
       message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
-      void navigate(ROUTES.LOGIN, { replace: true, state: null })
+      void navigate(ROUTES.LOGIN, { replace: true })
       return
     }
 

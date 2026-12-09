@@ -1,13 +1,12 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { resolvePostLoginRedirect } from '../../lib/auth-redirect.ts'
+import { Navigate, Outlet } from 'react-router-dom'
+import { ROUTES } from '../../constants/routes.constant.ts'
 import { useAppSelector } from '../../store/hooks.ts'
 
 function GuestRoute() {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated)
-  const location = useLocation()
 
   if (isAuthenticated) {
-    return <Navigate to={resolvePostLoginRedirect(location.state)} replace />
+    return <Navigate to={ROUTES.HOME} replace />
   }
 
   return <Outlet />

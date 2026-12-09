@@ -46,7 +46,7 @@ export function useChangePasswordForm(): UseChangePasswordFormResult {
   const { mutate: submitChangePassword, isPending } = useChangePasswordMutation({
     onSuccess: () => {
       message.success(ACCOUNT_SECURITY_COPY.CHANGE_PASSWORD_SUCCESS_MESSAGE)
-      void navigate(ROUTES.LOGIN, { replace: true, state: null })
+      void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {
       const errorMessage = applyServerFormErrors(error, setError, {
