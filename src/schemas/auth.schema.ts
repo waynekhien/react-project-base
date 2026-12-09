@@ -68,7 +68,12 @@ export const updateProfileSchema = z.object({
     .refine((value) => value.length === 0 || AUTH_PATTERNS.PHONE.test(value), {
       message: AUTH_VALIDATION_MESSAGES.PHONE_INVALID,
     }),
-  description: z.string(),
+  description: z
+    .string()
+    .max(
+      AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH,
+      AUTH_VALIDATION_MESSAGES.DESCRIPTION_MAX_LENGTH,
+    ),
 })
 
 export const changePasswordSchema = z

@@ -7,6 +7,7 @@ export const AUTH_FIELD_LIMITS = {
   PASSWORD_MAX_LENGTH: 72,
   PASSWORD_MAX_BYTES: 72,
   PHONE_MAX_LENGTH: 20,
+  DESCRIPTION_MAX_LENGTH: 500,
 } as const
 
 export const AUTH_PATTERNS = {
@@ -66,4 +67,5 @@ export const AUTH_VALIDATION_MESSAGES = {
   CONFIRM_PASSWORD_MISMATCH: 'Mật khẩu xác nhận không khớp',
   PHONE_MAX_LENGTH: `Số điện thoại tối đa ${AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH} ký tự`,
   PHONE_INVALID: 'Số điện thoại không hợp lệ (7–20 chữ số, có thể bắt đầu bằng +)',
+  DESCRIPTION_MAX_LENGTH: `Giới thiệu tối đa ${AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH} ký tự`,
 } as const

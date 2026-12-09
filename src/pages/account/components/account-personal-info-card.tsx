@@ -153,12 +153,14 @@ function AccountPersonalInfoCard({
                 htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
-                className="mb-0"
+                className="mb-5"
               >
                 <Input.TextArea
                   {...field}
                   id={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
                   rows={DESCRIPTION_TEXTAREA_ROWS}
+                  maxLength={AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH}
+                  showCount
                   placeholder={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_PLACEHOLDER}
                 />
               </Form.Item>
