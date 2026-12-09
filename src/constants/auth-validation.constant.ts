@@ -32,12 +32,19 @@ export type AuthErrorCode = (typeof AUTH_ERROR_CODES)[keyof typeof AUTH_ERROR_CO
 export interface UserGenderOption {
   label: string
   value: UserGender
+  iconSrc: string
+}
+
+export const USER_GENDER_ICONS: Readonly<Record<UserGender, string>> = {
+  [UserGender.MALE]: '/icon/gender-male.svg',
+  [UserGender.FEMALE]: '/icon/gender-female.svg',
+  [UserGender.OTHER]: '/icon/gender-other.svg',
 }
 
 export const USER_GENDER_OPTIONS: readonly UserGenderOption[] = [
-  { label: 'Nam', value: UserGender.MALE },
-  { label: 'Nữ', value: UserGender.FEMALE },
-  { label: 'Khác', value: UserGender.OTHER },
+  { label: 'Nam', value: UserGender.MALE, iconSrc: USER_GENDER_ICONS[UserGender.MALE] },
+  { label: 'Nữ', value: UserGender.FEMALE, iconSrc: USER_GENDER_ICONS[UserGender.FEMALE] },
+  { label: 'Khác', value: UserGender.OTHER, iconSrc: USER_GENDER_ICONS[UserGender.OTHER] },
 ]
 
 export const AUTH_VALIDATION_MESSAGES = {

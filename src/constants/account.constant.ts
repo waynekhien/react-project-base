@@ -73,7 +73,7 @@ export const ACCOUNT_PERSONAL_INFO_COPY = {
   NAME_PLACEHOLDER: 'Nguyễn Văn A',
   EMAIL_LABEL: 'Địa chỉ email',
   PHONE_LABEL: 'Số điện thoại',
-  PHONE_PLACEHOLDER: 'Ví dụ: 0912345678 hoặc +84 912 345 678',
+  PHONE_PLACEHOLDER: '0912 345 678',
   GENDER_LABEL: 'Giới tính',
   GENDER_PLACEHOLDER: 'Chọn giới tính',
   DESCRIPTION_LABEL: 'Giới thiệu',

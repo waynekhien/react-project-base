@@ -11,8 +11,10 @@ import {
   AUTH_FIELD_LIMITS,
   USER_GENDER_OPTIONS,
 } from '../../../constants/auth-validation.constant.ts'
+import type { UserGenderOption } from '../../../constants/auth-validation.constant.ts'
 import type { UpdateProfileFormValues } from '../../../schemas/auth.schema.ts'
-import type { UserProfile } from '../../../types/auth.type.ts'
+import type { UserGender, UserProfile } from '../../../types/auth.type.ts'
+import GenderOptionLabel from './gender-option-label.tsx'
 
 const DESCRIPTION_TEXTAREA_ROWS = 8
 const GENDER_SELECT_OPTIONS = [...USER_GENDER_OPTIONS]
@@ -107,11 +109,32 @@ function AccountPersonalInfoCard({
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
                 >
-                  <Select
+                  <Select<UserGender | undefined, UserGenderOption>
                     id={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
                     allowClear
                     placeholder={ACCOUNT_PERSONAL_INFO_COPY.GENDER_PLACEHOLDER}
                     options={GENDER_SELECT_OPTIONS}
+                    optionRender={(option) => (
+                      <GenderOptionLabel
+                        iconSrc={option.data.iconSrc}
+                        label={option.data.label}
+                      />
+                    )}
+                    labelRender={({ label, value }) => {
+                      const selectedOption = GENDER_SELECT_OPTIONS.find(
+                        (item) => item.value === value,
+                      )
+                      if (!selectedOption) {
+                        return label
+                      }
+
+                      return (
+                        <GenderOptionLabel
+                          iconSrc={selectedOption.iconSrc}
+                          label={selectedOption.label}
+                        />
+                      )
+                    }}
                     value={field.value ?? undefined}
                     onBlur={field.onBlur}
                     onChange={(value) => field.onChange(value ?? null)}
