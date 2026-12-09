@@ -3,7 +3,7 @@ import { Button, Result } from 'antd'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { AUTH_SESSION_COPY } from '../constants/auth.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
-import { useAuth } from '../hooks/use-auth.ts'
+import { useAuth } from '../hooks/auth/use-auth.ts'
 import { getApiErrorMessage } from '../lib/api-error.ts'
 import PageLoading from './page-loading.tsx'
 

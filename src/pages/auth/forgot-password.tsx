@@ -8,7 +8,7 @@ import {
   AUTH_FORGOT_PASSWORD_FIELD_IDS,
 } from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
-import { useDocumentTitle } from '../../hooks/use-document-title.ts'
+import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 import { forgotPasswordSchema } from '../../schemas/auth.schema.ts'
 import type { ForgotPasswordFormValues } from '../../schemas/auth.schema.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'

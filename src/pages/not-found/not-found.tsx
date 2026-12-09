@@ -1,7 +1,7 @@
 import { Button, Result } from 'antd'
 import { Link } from 'react-router-dom'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
-import { useDocumentTitle } from '../../hooks/use-document-title.ts'
+import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 
 function NotFoundPage() {
   useDocumentTitle(ROUTE_TITLES.NOT_FOUND)

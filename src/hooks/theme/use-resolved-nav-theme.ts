@@ -3,10 +3,10 @@ import {
   getSystemNavTheme,
   resolveNavTheme,
   subscribeSystemNavTheme,
-} from '../lib/system-theme.ts'
-import { useAppSelector } from '../store/hooks.ts'
-import { NavThemeMode } from '../types/layout-settings.type.ts'
-import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
+} from '../../lib/system-theme.ts'
+import { useAppSelector } from '../../store/hooks.ts'
+import { NavThemeMode } from '../../types/layout-settings.type.ts'
+import type { ResolvedNavTheme } from '../../types/layout-settings.type.ts'
 
 function getServerSystemTheme(): ResolvedNavTheme {
   return NavThemeMode.LIGHT

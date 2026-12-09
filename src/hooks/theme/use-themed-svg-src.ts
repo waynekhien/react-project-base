@@ -5,9 +5,9 @@ import {
   recolorSvgMarkup,
   subscribeSvgMarkup,
   svgMarkupToDataUrl,
-} from '../lib/themed-svg.ts'
-import { useAppSelector } from '../store/hooks.ts'
-import { NavThemeMode } from '../types/layout-settings.type.ts'
+} from '../../lib/themed-svg.ts'
+import { useAppSelector } from '../../store/hooks.ts'
+import { NavThemeMode } from '../../types/layout-settings.type.ts'
 import { useResolvedNavTheme } from './use-resolved-nav-theme.ts'
 
 export function useThemedSvgSrc(src: string): string {

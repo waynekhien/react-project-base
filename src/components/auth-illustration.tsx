@@ -1,4 +1,4 @@
-import { useThemedSvgSrc } from '../hooks/use-themed-svg-src.ts'
+import { useThemedSvgSrc } from '../hooks/theme/use-themed-svg-src.ts'
 import { cn } from '../lib/cn.ts'
 
 interface AuthIllustrationProps {

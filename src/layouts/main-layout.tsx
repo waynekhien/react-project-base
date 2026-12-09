@@ -15,7 +15,7 @@ import {
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
-import { useResolvedNavTheme } from '../hooks/use-resolved-nav-theme.ts'
+import { useResolvedNavTheme } from '../hooks/theme/use-resolved-nav-theme.ts'
 import {
   renderProLayoutBreadcrumbItem,
   renderProLayoutMenuItem,

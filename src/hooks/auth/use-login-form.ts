@@ -9,17 +9,17 @@ import {
   DEFAULT_LOGIN_VALUES,
   LOGIN_ERROR_CODE_FIELD_MAP,
   LOGIN_FORM_FIELDS,
-} from '../constants/auth.constant.ts'
+} from '../../constants/auth.constant.ts'
 import {
   SERVER_FORM_ERROR_TYPE,
   applyServerFormErrors,
-} from '../lib/apply-server-form-errors.ts'
-import { resolvePostLoginRedirect } from '../lib/auth-redirect.ts'
-import { toNonEmptyText } from '../lib/string.ts'
-import { loginSchema } from '../schemas/auth.schema.ts'
-import type { LoginFormValues } from '../schemas/auth.schema.ts'
-import { useLoginMutation } from '../services/auth/auth.mutations.ts'
-import type { LoginPayload } from '../types/auth.type.ts'
+} from '../../lib/apply-server-form-errors.ts'
+import { resolvePostLoginRedirect } from '../../lib/auth-redirect.ts'
+import { toNonEmptyText } from '../../lib/string.ts'
+import { loginSchema } from '../../schemas/auth.schema.ts'
+import type { LoginFormValues } from '../../schemas/auth.schema.ts'
+import { useLoginMutation } from '../../services/auth/auth.mutations.ts'
+import type { LoginPayload } from '../../types/auth.type.ts'
 
 const CHANGE_EVENT_TYPE = 'change'
 

@@ -10,7 +10,7 @@ import {
   TOAST_MESSAGE_PLACEMENT_CLASSES,
 } from '../constants/layout-settings.constant.ts'
 import { THEME_CSS_VARIABLES, createAntdTheme } from '../constants/theme.constant.ts'
-import { useResolvedNavTheme } from '../hooks/use-resolved-nav-theme.ts'
+import { useResolvedNavTheme } from '../hooks/theme/use-resolved-nav-theme.ts'
 import { syncDocumentFavicon } from '../lib/favicon.ts'
 import { useAppSelector } from '../store/hooks.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'

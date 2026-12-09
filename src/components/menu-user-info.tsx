@@ -9,7 +9,7 @@ import {
   MenuUserInfoPlacement,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
-import { useAuth } from '../hooks/use-auth.ts'
+import { useAuth } from '../hooks/auth/use-auth.ts'
 import { getAvatarInitials } from '../lib/avatar.ts'
 import { cn } from '../lib/cn.ts'
 

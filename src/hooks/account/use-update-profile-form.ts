@@ -7,13 +7,13 @@ import type { Control } from 'react-hook-form'
 import {
   DEFAULT_UPDATE_PROFILE_VALUES,
   UPDATE_PROFILE_FORM_FIELDS,
-} from '../constants/account.constant.ts'
-import { applyServerFormErrors } from '../lib/apply-server-form-errors.ts'
-import { toNonEmptyText } from '../lib/string.ts'
-import { updateProfileSchema } from '../schemas/auth.schema.ts'
-import type { UpdateProfileFormValues } from '../schemas/auth.schema.ts'
-import { useUpdateProfileMutation } from '../services/auth/auth.mutations.ts'
-import type { UpdateProfilePayload, UserProfile } from '../types/auth.type.ts'
+} from '../../constants/account.constant.ts'
+import { applyServerFormErrors } from '../../lib/apply-server-form-errors.ts'
+import { toNonEmptyText } from '../../lib/string.ts'
+import { updateProfileSchema } from '../../schemas/auth.schema.ts'
+import type { UpdateProfileFormValues } from '../../schemas/auth.schema.ts'
+import { useUpdateProfileMutation } from '../../services/auth/auth.mutations.ts'
+import type { UpdateProfilePayload, UserProfile } from '../../types/auth.type.ts'
 
 function toUpdateProfileFormValues(user: UserProfile): UpdateProfileFormValues {
   return {

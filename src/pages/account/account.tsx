@@ -9,8 +9,8 @@ import {
   AccountTabKey,
 } from '../../constants/account.constant.ts'
 import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
-import { useAuth } from '../../hooks/use-auth.ts'
-import { useUpdateProfileForm } from '../../hooks/use-update-profile-form.ts'
+import { useUpdateProfileForm } from '../../hooks/account/use-update-profile-form.ts'
+import { useAuth } from '../../hooks/auth/use-auth.ts'
 import AccountChangePasswordCard from './components/account-change-password-card.tsx'
 import AccountConnectedAccountsCard from './components/account-connected-accounts-card.tsx'
 import AccountPersonalInfoCard from './components/account-personal-info-card.tsx'

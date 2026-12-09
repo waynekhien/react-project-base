@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ENV } from '../constants/env.constant.ts'
+import { ENV } from '../../constants/env.constant.ts'
 
 const DOCUMENT_TITLE_SEPARATOR = ' - '
 

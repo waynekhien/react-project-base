@@ -4,18 +4,18 @@ import { App } from 'antd'
 import axios from 'axios'
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { HTTP_STATUS } from '../constants/api.constant.ts'
-import { AUTH_SESSION_COPY } from '../constants/auth.constant.ts'
-import { ROUTES } from '../constants/routes.constant.ts'
-import { getRefreshToken } from '../lib/auth-token.ts'
+import { HTTP_STATUS } from '../../constants/api.constant.ts'
+import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
+import { getRefreshToken } from '../../lib/auth-token.ts'
 import {
   clearAuthenticatedSession,
   useLogoutAllMutation,
   useLogoutMutation,
-} from '../services/auth/auth.mutations.ts'
-import { authMeQueryOptions } from '../services/auth/auth.queries.ts'
-import { useAppDispatch, useAppSelector } from '../store/hooks.ts'
-import type { UserProfile } from '../types/auth.type.ts'
+} from '../../services/auth/auth.mutations.ts'
+import { authMeQueryOptions } from '../../services/auth/auth.queries.ts'
+import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
+import type { UserProfile } from '../../types/auth.type.ts'
 
 function isUnauthorizedLogoutError(error: unknown): boolean {
   return axios.isAxiosError(error) && error.response?.status === HTTP_STATUS.UNAUTHORIZED

@@ -9,14 +9,14 @@ import {
   DEFAULT_REGISTER_VALUES,
   REGISTER_ERROR_CODE_FIELD_MAP,
   REGISTER_FORM_FIELDS,
-} from '../constants/auth.constant.ts'
-import { ROUTES } from '../constants/routes.constant.ts'
-import { applyServerFormErrors } from '../lib/apply-server-form-errors.ts'
-import { toNonEmptyText } from '../lib/string.ts'
-import { registerSchema } from '../schemas/auth.schema.ts'
-import type { RegisterFormValues } from '../schemas/auth.schema.ts'
-import { useRegisterMutation } from '../services/auth/auth.mutations.ts'
-import type { RegisterPayload } from '../types/auth.type.ts'
+} from '../../constants/auth.constant.ts'
+import { ROUTES } from '../../constants/routes.constant.ts'
+import { applyServerFormErrors } from '../../lib/apply-server-form-errors.ts'
+import { toNonEmptyText } from '../../lib/string.ts'
+import { registerSchema } from '../../schemas/auth.schema.ts'
+import type { RegisterFormValues } from '../../schemas/auth.schema.ts'
+import { useRegisterMutation } from '../../services/auth/auth.mutations.ts'
+import type { RegisterPayload } from '../../types/auth.type.ts'
 
 function buildRegisterPayload(values: RegisterFormValues): RegisterPayload {
   return {
