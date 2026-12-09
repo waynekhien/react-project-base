@@ -1,6 +1,3 @@
-import { GithubOutlined } from '@ant-design/icons'
-import { createElement } from 'react'
-import type { ReactNode } from 'react'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
 
 export const AccountTabKey = {
@@ -42,7 +39,8 @@ export interface ConnectedAccountItem {
   id: ConnectedAccountProvider
   name: string
   statusText: string
-  icon: ReactNode
+  iconSrc: string
+  isMonochromeIcon?: boolean
 }
 
 export const ACCOUNT_CONNECTED_COPY = {
@@ -57,17 +55,14 @@ export const CONNECTED_ACCOUNT_ITEMS: readonly ConnectedAccountItem[] = [
     id: ConnectedAccountProvider.GOOGLE,
     name: 'Google',
     statusText: ACCOUNT_CONNECTED_COPY.STATUS_NOT_CONNECTED,
-    icon: createElement('img', {
-      src: AUTH_SOCIAL_ICONS.GOOGLE,
-      alt: 'Google',
-      className: 'size-4 select-none',
-    }),
+    iconSrc: AUTH_SOCIAL_ICONS.GOOGLE,
   },
   {
     id: ConnectedAccountProvider.GITHUB,
     name: 'GitHub',
     statusText: ACCOUNT_CONNECTED_COPY.STATUS_NOT_CONNECTED,
-    icon: createElement(GithubOutlined, { className: 'text-base text-heading' }),
+    iconSrc: AUTH_SOCIAL_ICONS.GITHUB,
+    isMonochromeIcon: true,
   },
 ]
 

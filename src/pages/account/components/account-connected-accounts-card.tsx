@@ -1,5 +1,6 @@
 import { ProCard } from '@ant-design/pro-components'
 import { Button } from 'antd'
+import SocialProviderIcon from '../../../components/social-provider-icon.tsx'
 import {
   ACCOUNT_CONNECTED_COPY,
   CONNECTED_ACCOUNT_ITEMS,
@@ -34,7 +35,11 @@ function AccountConnectedAccountsCard({
           >
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-default bg-surface-subtle">
-                {provider.icon}
+                <SocialProviderIcon
+                  src={provider.iconSrc}
+                  isMonochrome={provider.isMonochromeIcon}
+                  className="size-4"
+                />
               </span>
               <div className="min-w-0">
                 <p className="m-0 truncate text-sm font-semibold leading-5 text-heading">

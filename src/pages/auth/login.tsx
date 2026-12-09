@@ -2,6 +2,7 @@ import { LockFilled, MailFilled } from '@ant-design/icons'
 import { Button, Divider, Form, Input } from 'antd'
 import { Controller } from 'react-hook-form'
 import { Link } from 'react-router-dom'
+import GithubAuthButton from '../../components/github-auth-button.tsx'
 import GoogleAuthButton from '../../components/google-auth-button.tsx'
 import {
   AUTH_LOGIN_COPY,
@@ -98,7 +99,10 @@ function LoginPage() {
         </span>
       </Divider>
 
-      <GoogleAuthButton label={AUTH_SOCIAL_COPY.GOOGLE_LOGIN_BUTTON} disabled={isSubmitting} />
+      <div className="flex flex-col gap-3">
+        <GoogleAuthButton label={AUTH_SOCIAL_COPY.GOOGLE_LOGIN_BUTTON} disabled={isSubmitting} />
+        <GithubAuthButton label={AUTH_SOCIAL_COPY.GITHUB_LOGIN_BUTTON} disabled={isSubmitting} />
+      </div>
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
         {AUTH_LOGIN_COPY.REGISTER_PROMPT}{' '}

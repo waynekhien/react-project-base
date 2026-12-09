@@ -75,13 +75,19 @@ export const AUTH_REGISTER_FIELD_IDS = {
 
 export const AUTH_SOCIAL_ICONS = {
   GOOGLE: '/icon/google.svg',
+  GITHUB: '/icon/github.svg',
 } as const
+
+const SOCIAL_IN_DEVELOPMENT_MESSAGE = 'Chức năng đang trong quá trình phát triển'
 
 export const AUTH_SOCIAL_COPY = {
   DIVIDER_TEXT: 'Hoặc',
   GOOGLE_LOGIN_BUTTON: 'Đăng nhập bằng Google',
   GOOGLE_REGISTER_BUTTON: 'Đăng ký bằng Google',
-  GOOGLE_IN_DEVELOPMENT_MESSAGE: 'Chức năng đang trong quá trình phát triển',
+  GOOGLE_IN_DEVELOPMENT_MESSAGE: SOCIAL_IN_DEVELOPMENT_MESSAGE,
+  GITHUB_LOGIN_BUTTON: 'Đăng nhập bằng GitHub',
+  GITHUB_REGISTER_BUTTON: 'Đăng ký bằng GitHub',
+  GITHUB_IN_DEVELOPMENT_MESSAGE: SOCIAL_IN_DEVELOPMENT_MESSAGE,
 } as const
 
 export type AuthRoutePath =
