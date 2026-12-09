@@ -3,6 +3,10 @@ export const APP_ILLUSTRATIONS = {
     src: '/image/app-development.svg',
     alt: 'Minh họa tính năng đang phát triển',
   },
+  ERROR_STATE: {
+    src: '/image/404-error.svg',
+    alt: 'Minh họa trạng thái lỗi',
+  },
 } as const
 
 export const PAGE_IN_DEVELOPMENT_COPY = {
