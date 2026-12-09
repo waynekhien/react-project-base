@@ -8,15 +8,10 @@ import {
   ACCOUNT_FORM_IDS,
   ACCOUNT_PAGE_COPY,
   ACCOUNT_SECURITY_COPY,
+  DEFAULT_CHANGE_PASSWORD_VALUES,
 } from '../../../constants/account.constant.ts'
 import { changePasswordSchema } from '../../../schemas/auth.schema.ts'
 import type { ChangePasswordFormValues } from '../../../schemas/auth.schema.ts'
-
-const DEFAULT_CHANGE_PASSWORD_VALUES: ChangePasswordFormValues = {
-  currentPassword: '',
-  newPassword: '',
-  confirmNewPassword: '',
-}
 
 interface AccountChangePasswordCardProps {
   onSubmitValid: () => void

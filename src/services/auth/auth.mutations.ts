@@ -86,8 +86,8 @@ export function useUpdateProfileMutation() {
 
   return useMutation({
     mutationFn: updateOwnProfile,
-    onSuccess: (updatedUser) => {
-      queryClient.setQueryData(authKeys.me(), updatedUser)
+    onSuccess: (response) => {
+      queryClient.setQueryData(authKeys.me(), response.data)
     },
   })
 }

@@ -1,3 +1,5 @@
+import type { Path } from 'react-hook-form'
+import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schemas/auth.schema.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
 
 export const AccountTabKey = {
@@ -88,6 +90,20 @@ export const ACCOUNT_PROFILE_FIELD_IDS = {
   DESCRIPTION: 'account-profile-description',
 } as const
 
+export const DEFAULT_UPDATE_PROFILE_VALUES: UpdateProfileFormValues = {
+  name: '',
+  gender: null,
+  phone: '',
+  description: '',
+}
+
+export const UPDATE_PROFILE_FORM_FIELDS: readonly Path<UpdateProfileFormValues>[] = [
+  'name',
+  'gender',
+  'phone',
+  'description',
+]
+
 export const ACCOUNT_SECURITY_COPY = {
   CHANGE_PASSWORD_TITLE: 'Đổi mật khẩu',
   CHANGE_PASSWORD_SUBTITLE: 'Sử dụng mật khẩu mạnh để bảo vệ tài khoản của bạn.',
@@ -116,3 +132,9 @@ export const ACCOUNT_CHANGE_PASSWORD_FIELD_IDS = {
   NEW_PASSWORD: 'account-new-password',
   CONFIRM_NEW_PASSWORD: 'account-confirm-new-password',
 } as const
+
+export const DEFAULT_CHANGE_PASSWORD_VALUES: ChangePasswordFormValues = {
+  currentPassword: '',
+  newPassword: '',
+  confirmNewPassword: '',
+}

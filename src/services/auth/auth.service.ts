@@ -44,12 +44,14 @@ export async function getCurrentUser(signal?: AbortSignal): Promise<UserProfile>
 }
 
 // Cập nhật thông tin hồ sơ cá nhân
-export async function updateOwnProfile(payload: UpdateProfilePayload): Promise<UserProfile> {
+export async function updateOwnProfile(
+  payload: UpdateProfilePayload,
+): Promise<ApiSuccessResponse<UserProfile>> {
   const response = await httpClient.patch<ApiSuccessResponse<UserProfile>>(
     API_ENDPOINTS.AUTH.ME,
     payload,
   )
-  return response.data.data
+  return response.data
 }
 
 // Đổi mật khẩu tài khoản hiện tại

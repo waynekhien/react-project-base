@@ -1,3 +1,7 @@
+import type { Path } from 'react-hook-form'
+import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
+import type { LoginFormValues, RegisterFormValues } from '../schemas/auth.schema.ts'
+import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { ROUTES } from './routes.constant.ts'
 
 export const AUTH_TOKEN_STORAGE_KEYS = {
@@ -39,6 +43,19 @@ export const AUTH_LOGIN_FIELD_IDS = {
   PASSWORD: 'login-password',
 } as const
 
+export const DEFAULT_LOGIN_VALUES: LoginFormValues = {
+  email: '',
+  password: '',
+}
+
+export const LOGIN_FORM_FIELDS: readonly Path<LoginFormValues>[] = ['email', 'password']
+
+export const LOGIN_ERROR_CODE_FIELD_MAP: Partial<
+  Record<string, ErrorCodeFieldTarget<LoginFormValues>>
+> = {
+  [AUTH_ERROR_CODES.INVALID_CREDENTIALS]: ['email', 'password'],
+}
+
 export const AUTH_FORGOT_PASSWORD_COPY = {
   SUBTITLE: 'Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu.',
   EMAIL_LABEL: SHARED_AUTH_FIELD_COPY.EMAIL_LABEL,
@@ -72,6 +89,21 @@ export const AUTH_REGISTER_FIELD_IDS = {
   PASSWORD: 'register-password',
   CONFIRM_PASSWORD: 'register-confirm-password',
 } as const
+
+export const DEFAULT_REGISTER_VALUES: RegisterFormValues = {
+  name: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+}
+
+export const REGISTER_FORM_FIELDS: readonly Path<RegisterFormValues>[] = ['name', 'email', 'password']
+
+export const REGISTER_ERROR_CODE_FIELD_MAP: Partial<
+  Record<string, ErrorCodeFieldTarget<RegisterFormValues>>
+> = {
+  [AUTH_ERROR_CODES.USER_ALREADY_EXISTS]: 'email',
+}
 
 export const AUTH_SOCIAL_ICONS = {
   GOOGLE: '/icon/google.svg',

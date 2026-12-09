@@ -11,7 +11,7 @@ import {
 } from '../../constants/auth.constant.ts'
 import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/use-document-title.ts'
-import { useLoginForm } from '../../hooks/use-auth.ts'
+import { useLoginForm } from '../../hooks/use-login-form.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
 
 function LoginPage() {

@@ -1,10 +1,8 @@
 import { IdcardFilled, LockFilled, SaveFilled } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components'
 import type { PageContainerProps } from '@ant-design/pro-components'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { App, Button } from 'antd'
-import { useMemo, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useState } from 'react'
 import {
   ACCOUNT_FORM_IDS,
   ACCOUNT_PAGE_COPY,
@@ -12,20 +10,12 @@ import {
 } from '../../constants/account.constant.ts'
 import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { useAuth } from '../../hooks/use-auth.ts'
-import { updateProfileSchema } from '../../schemas/auth.schema.ts'
-import type { UpdateProfileFormValues } from '../../schemas/auth.schema.ts'
+import { useUpdateProfileForm } from '../../hooks/use-update-profile-form.ts'
 import AccountChangePasswordCard from './components/account-change-password-card.tsx'
 import AccountConnectedAccountsCard from './components/account-connected-accounts-card.tsx'
 import AccountPersonalInfoCard from './components/account-personal-info-card.tsx'
 import AccountProfilePhotoCard from './components/account-profile-photo-card.tsx'
 import AccountSessionSecurityCard from './components/account-session-security-card.tsx'
-
-const DEFAULT_PROFILE_VALUES: UpdateProfileFormValues = {
-  name: '',
-  gender: null,
-  phone: '',
-  description: '',
-}
 
 const ACCOUNT_TAB_LIST: NonNullable<PageContainerProps['tabList']> = [
   {
@@ -48,26 +38,7 @@ function AccountPage() {
   const { message } = App.useApp()
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState<AccountTabKey>(AccountTabKey.ACCOUNT)
-
-  const profileFormValues = useMemo<UpdateProfileFormValues | undefined>(() => {
-    if (!user) {
-      return undefined
-    }
-
-    return {
-      name: user.name,
-      gender: user.gender,
-      phone: user.phone ?? '',
-      description: user.description ?? '',
-    }
-  }, [user])
-
-  const { control, handleSubmit, reset, formState } = useForm<UpdateProfileFormValues>({
-    resolver: zodResolver(updateProfileSchema),
-    defaultValues: DEFAULT_PROFILE_VALUES,
-    values: profileFormValues,
-  })
-  const { isDirty, isSubmitting } = formState
+  const { control, isDirty, isSubmitting, onSubmit, onReset } = useUpdateProfileForm(user)
 
   if (!user) {
     return null
@@ -83,10 +54,6 @@ function AccountPage() {
     }
   }
 
-  const onProfileSubmit = handleSubmit(() => {
-    notifyInDevelopment()
-  })
-
   return (
     <PageContainer
       title={ROUTE_TITLES.ACCOUNT}
@@ -96,7 +63,7 @@ function AccountPage() {
             <Button
               htmlType="button"
               disabled={!isDirty || isSubmitting}
-              onClick={() => reset()}
+              onClick={onReset}
             >
               {ACCOUNT_PAGE_COPY.CANCEL_BUTTON}
             </Button>
@@ -132,7 +99,8 @@ function AccountPage() {
               user={user}
               control={control}
               formId={ACCOUNT_FORM_IDS.PROFILE}
-              onSubmit={onProfileSubmit}
+              isSubmitting={isSubmitting}
+              onSubmit={onSubmit}
             />
           </div>
         </div>

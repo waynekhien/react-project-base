@@ -23,6 +23,7 @@ interface AccountPersonalInfoCardProps {
   user: UserProfile
   control: Control<UpdateProfileFormValues>
   formId: string
+  isSubmitting: boolean
   onSubmit: (event?: BaseSyntheticEvent) => Promise<void>
 }
 
@@ -30,6 +31,7 @@ function AccountPersonalInfoCard({
   user,
   control,
   formId,
+  isSubmitting,
   onSubmit,
 }: AccountPersonalInfoCardProps) {
   return (
@@ -62,6 +64,7 @@ function AccountPersonalInfoCard({
                     autoComplete="name"
                     maxLength={AUTH_FIELD_LIMITS.NAME_MAX_LENGTH}
                     placeholder={ACCOUNT_PERSONAL_INFO_COPY.NAME_PLACEHOLDER}
+                    disabled={isSubmitting}
                   />
                 </Form.Item>
               )}
@@ -94,6 +97,7 @@ function AccountPersonalInfoCard({
                     autoComplete="tel"
                     maxLength={AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH}
                     placeholder={ACCOUNT_PERSONAL_INFO_COPY.PHONE_PLACEHOLDER}
+                    disabled={isSubmitting}
                   />
                 </Form.Item>
               )}
@@ -138,6 +142,7 @@ function AccountPersonalInfoCard({
                     value={field.value ?? undefined}
                     onBlur={field.onBlur}
                     onChange={(value) => field.onChange(value ?? null)}
+                    disabled={isSubmitting}
                   />
                 </Form.Item>
               )}
@@ -162,6 +167,7 @@ function AccountPersonalInfoCard({
                   maxLength={AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH}
                   showCount
                   placeholder={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_PLACEHOLDER}
+                  disabled={isSubmitting}
                 />
               </Form.Item>
             )}
