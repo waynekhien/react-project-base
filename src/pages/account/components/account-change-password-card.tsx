@@ -1,32 +1,17 @@
 import { LockFilled } from '@ant-design/icons'
 import { ProCard } from '@ant-design/pro-components'
-import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Form, Input } from 'antd'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller } from 'react-hook-form'
 import {
   ACCOUNT_CHANGE_PASSWORD_FIELD_IDS,
   ACCOUNT_FORM_IDS,
   ACCOUNT_PAGE_COPY,
   ACCOUNT_SECURITY_COPY,
-  DEFAULT_CHANGE_PASSWORD_VALUES,
 } from '../../../constants/account.constant.ts'
-import { changePasswordSchema } from '../../../schemas/auth.schema.ts'
-import type { ChangePasswordFormValues } from '../../../schemas/auth.schema.ts'
+import { useChangePasswordForm } from '../../../hooks/account/use-change-password-form.ts'
 
-interface AccountChangePasswordCardProps {
-  onSubmitValid: () => void
-}
-
-function AccountChangePasswordCard({ onSubmitValid }: AccountChangePasswordCardProps) {
-  const { control, handleSubmit, reset, formState } = useForm<ChangePasswordFormValues>({
-    resolver: zodResolver(changePasswordSchema),
-    defaultValues: DEFAULT_CHANGE_PASSWORD_VALUES,
-  })
-  const { isDirty, isSubmitting } = formState
-
-  function handleChangePasswordSubmit(): void {
-    onSubmitValid()
-  }
+function AccountChangePasswordCard() {
+  const { control, isDirty, isSubmitting, onSubmit, onReset } = useChangePasswordForm()
 
   return (
     <ProCard variant="outlined" className="h-full shadow-sm">
@@ -42,7 +27,7 @@ function AccountChangePasswordCard({ onSubmitValid }: AccountChangePasswordCardP
       <form
         id={ACCOUNT_FORM_IDS.CHANGE_PASSWORD}
         noValidate
-        onSubmit={handleSubmit(handleChangePasswordSubmit)}
+        onSubmit={onSubmit}
         className="mt-5"
       >
         <Form component={false} layout="vertical">
@@ -131,7 +116,7 @@ function AccountChangePasswordCard({ onSubmitValid }: AccountChangePasswordCardP
             <Button
               htmlType="button"
               disabled={!isDirty || isSubmitting}
-              onClick={() => reset()}
+              onClick={onReset}
             >
               {ACCOUNT_PAGE_COPY.CANCEL_BUTTON}
             </Button>

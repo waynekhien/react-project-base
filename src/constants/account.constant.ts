@@ -1,5 +1,7 @@
 import type { Path } from 'react-hook-form'
+import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
 import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schemas/auth.schema.ts'
+import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
 
 export const AccountTabKey = {
@@ -116,6 +118,7 @@ export const ACCOUNT_SECURITY_COPY = {
   PASSWORD_NOTICE:
     'Sau khi đổi mật khẩu, toàn bộ các thiết bị đang đăng nhập sẽ được đăng xuất để đảm bảo an toàn.',
   CHANGE_PASSWORD_BUTTON: 'Cập nhật mật khẩu',
+  CHANGE_PASSWORD_SUCCESS_MESSAGE: 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.',
   SESSIONS_TITLE: 'Quản lý phiên đăng nhập',
   SESSIONS_SUBTITLE: 'Kiểm soát và thu hồi quyền truy cập trên các thiết bị khác.',
   CURRENT_SESSION_TITLE: 'Phiên đăng nhập hiện tại',
@@ -137,4 +140,16 @@ export const DEFAULT_CHANGE_PASSWORD_VALUES: ChangePasswordFormValues = {
   currentPassword: '',
   newPassword: '',
   confirmNewPassword: '',
+}
+
+export const CHANGE_PASSWORD_FORM_FIELDS: readonly Path<ChangePasswordFormValues>[] = [
+  'currentPassword',
+  'newPassword',
+]
+
+export const CHANGE_PASSWORD_ERROR_CODE_FIELD_MAP: Partial<
+  Record<string, ErrorCodeFieldTarget<ChangePasswordFormValues>>
+> = {
+  [AUTH_ERROR_CODES.INVALID_CURRENT_PASSWORD]: 'currentPassword',
+  [AUTH_ERROR_CODES.PASSWORD_UNCHANGED]: 'newPassword',
 }

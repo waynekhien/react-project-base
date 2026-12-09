@@ -107,7 +107,7 @@ function AccountPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <AccountChangePasswordCard onSubmitValid={notifyInDevelopment} />
+            <AccountChangePasswordCard />
           </div>
 
           <div className="lg:col-span-5">
