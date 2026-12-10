@@ -1,6 +1,7 @@
 export const HTTP_HEADER = {
   AUTHORIZATION: 'Authorization',
   CONTENT_TYPE: 'Content-Type',
+  REQUESTED_WITH: 'X-Requested-With',
 } as const
 
 export const HTTP_AUTH_SCHEME = {
@@ -22,6 +23,7 @@ export const HTTP_STATUS = {
 export const HTTP_CLIENT_CONFIG = {
   TIMEOUT_MS: 15_000,
   JSON_CONTENT_TYPE: 'application/json',
+  CSRF_HEADER_VALUE: 'XMLHttpRequest',
 } as const
 
 export const API_ENDPOINTS = {

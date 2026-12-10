@@ -24,6 +24,7 @@ export const AUTH_ERROR_CODES = {
   USER_NOT_FOUND: 'user_not_found',
   USER_ALREADY_EXISTS: 'user_already_exists',
   USER_DEACTIVATED: 'user_deactivated',
+  CSRF_VALIDATION_FAILED: 'csrf_validation_failed',
   REQUEST_PAYLOAD_VALIDATION_ERROR: 'request_payload_validation_error',
   TOO_MANY_REQUESTS: 'too_many_requests',
 } as const

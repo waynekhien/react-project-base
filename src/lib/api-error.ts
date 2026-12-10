@@ -119,11 +119,10 @@ export function getApiErrorStatusCode(error: unknown): number | null {
 }
 
 // Quy đổi HTTP status code sang mã trạng thái lỗi UI tương ứng (400, 401, 403, 404, 500)
-export function resolveErrorStateCode(
-  error: unknown,
+export function resolveErrorStateCodeFromStatus(
+  statusCode: number | null,
   fallbackCode: ErrorStateCode = ErrorStateCode.INTERNAL_SERVER_ERROR,
 ): ErrorStateCode {
-  const statusCode = getApiErrorStatusCode(error)
   if (statusCode === null) {
     return fallbackCode
   }
@@ -149,4 +148,12 @@ export function resolveErrorStateCode(
   }
 
   return fallbackCode
+}
+
+// Quy đổi đối tượng lỗi sang mã trạng thái lỗi UI tương ứng (400, 401, 403, 404, 500)
+export function resolveErrorStateCode(
+  error: unknown,
+  fallbackCode: ErrorStateCode = ErrorStateCode.INTERNAL_SERVER_ERROR,
+): ErrorStateCode {
+  return resolveErrorStateCodeFromStatus(getApiErrorStatusCode(error), fallbackCode)
 }
