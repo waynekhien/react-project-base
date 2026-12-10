@@ -1,6 +1,6 @@
 # Danh sách đầu việc cần sửa — Luồng Access Token & Refresh Token (FE & BE)
 
-- **Trạng thái:** `[ ]` Đang thực hiện (đã hoàn thành toàn bộ mục FE Giai đoạn A & B, BE mục 3 & 11; còn lại BE mục 5, 12, 13 và Giai đoạn C tùy chọn)
+- **Trạng thái:** `[x]` Đã hoàn thành toàn bộ Giai đoạn A, B và Giai đoạn C (`HttpOnly Cookie` + In-Memory `accessToken`)
 - **Quay lại:** [Tổng quan & Tiến độ Module Auth](./overview.md)
 - **Phạm vi:** Rà soát và khắc phục các lỗi logic, race condition và thiếu sót bảo mật trên cả `react-project-base` (FE) và `nest-base` (BE) liên quan đến luồng cấp phát, làm mới (`refresh`), thu hồi (`logout`) và hết hạn phiên đăng nhập.
 
@@ -14,15 +14,15 @@
 | 2 | Race condition đa tab kích hoạt nhầm `reuse_detected` → đá văng toàn bộ phiên | Cao | **FE** (chính) | `[x]` | Không đổi |
 | 3 | `POST /auth/logout` khi access token hết hạn làm rò rỉ refresh token mới trong DB | Cao | **FE + BE** | `[x]` | Giữ nguyên URL, body, `204` |
 | 4 | Race condition giữa request refresh đang bay với thao tác Logout / Login tài khoản mới | Cao | **FE** | `[x]` | Không đổi |
-| 5 | Kiểm tra `revokedAt` trước `user.isActive` khi refresh làm mất mã `403 user_deactivated` | Cao | **BE** | `[ ]` | Khớp sẵn code FE |
+| 5 | Kiểm tra `revokedAt` trước `user.isActive` khi refresh làm mất mã `403 user_deactivated` | Cao | **BE** | `[x]` | Khớp sẵn code FE |
 | 6 | TanStack Query `retry: 1` retry lại cả lỗi `401` / `403` | Trung bình | **FE** | `[x]` | Không đổi |
 | 7 | Chống gọi lặp `notifySessionExpired` khi nhiều request song song trả `403 user_deactivated` | Trung bình | **FE** | `[x]` | Không đổi |
 | 8 | Refresh thừa khi request ban đầu không có header `Authorization` | Trung bình | **FE** | `[x]` | Không đổi |
 | 9 | Làm sạch `refreshAuthTokens` & không gắn `Authorization` cũ lên public auth endpoints | Trung bình | **FE** | `[x]` | Không đổi |
 | 10 | Chuẩn hóa `isApiErrorResponse` không reject lỗi khi `details` có dạng object khác `Record<string, string[]>` | Thấp | **FE** | `[x]` | Khớp `HttpErrorResponseDto` BE |
 | 11 | Vô hiệu hóa ngay access token cũ khi `changePassword` / `logoutAll` / admin reset password (+ phân biệt `replacedByTokenId`) | Trung bình | **BE** | `[x]` | Vẫn trả `401 unauthorized` |
-| 12 | Bổ sung header `Cache-Control: no-store` cho các endpoint `/api/v1/auth/*` | Thấp | **BE** | `[ ]` | Không đổi |
-| 13 | Siết regex `JWT_EXPIRES_IN_PATTERN` (cấm chuỗi thuần số thiếu đơn vị thời gian) | Thấp | **BE** | `[ ]` | Không đổi |
+| 12 | Bổ sung header `Cache-Control: no-store` cho các endpoint `/api/v1/auth/*` | Thấp | **BE** | `[x]` | Không đổi |
+| 13 | Siết regex `JWT_EXPIRES_IN_PATTERN` (cấm chuỗi thuần số thiếu đơn vị thời gian) | Thấp | **BE** | `[x]` | Không đổi |
 | 14 | Kết nối listener hết phiên, Route Guard & tích hợp API vào trang Login/Register | Bắt buộc | **FE** (Phase 2 & 3) | `[x]` | Không đổi |
 
 > **Khuyến nghị lộ trình triển khai (có thể làm cuốn chiếu, không cần sửa hết ngay lập tức):**
@@ -80,9 +80,8 @@
 - [x] **Cho phép `POST /api/v1/auth/logout` thu hồi refresh token ngay cả khi access token đã hết hạn** (`src/modules/auth/auth.controller.ts`, `src/modules/auth/auth.service.ts`)
   - *Đã làm:* Gắn `@Public()`, `@Throttle({ default: AUTH_LOGOUT_THROTTLE })`, `@UseGuards(JwtRefreshGuard)` và cập nhật `AuthService.logout(verifiedToken)` thu hồi atomic theo `tokenId`, `userId`, `tokenHash`.
 
-- [ ] **Kiểm tra trạng thái `user.isActive` trước `tokenRecord.revokedAt` trong `executeRefreshRotation`** (`src/modules/auth/auth.service.ts`)
-  - *Hiện trạng:* Khi admin vô hiệu hóa tài khoản (`UserService.update` set `isActive = false`), toàn bộ refresh token bị revoke ngay. Khi FE gọi `/auth/refresh`, `if (tokenRecord.revokedAt !== null)` vẫn chạy trước `manager.findOne(User)`, dẫn tới trả `401 invalid_refresh_token` thay vì `403 user_deactivated`.
-  - *Cần sửa:* Truy vấn `user` trước (sau khi đã xác thực `tokenRecord` tồn tại, đúng `userId` và khớp `tokenHash`). Nếu `!user` → `invalid`; nếu `!user.isActive` → revoke (nếu chưa revoke) và trả `{ status: 'deactivated' }` (`403 user_deactivated`); sau đó mới kiểm tra `tokenRecord.revokedAt !== null`.
+- [x] **Kiểm tra trạng thái `user.isActive` trước `tokenRecord.revokedAt` trong `executeRefreshRotation`** (`src/modules/auth/auth.service.ts`)
+  - *Đã làm:* Truy vấn `user` ngay sau khi đối chiếu `tokenRecord`, `userId`, `tokenHash`. Nếu `!user` → `invalid`; nếu `!user.isActive` → thu hồi token nếu chưa thu hồi và trả `{ status: 'deactivated' }` (`403 user_deactivated`); sau đó mới kiểm tra `tokenRecord.revokedAt !== null`.
 
 ### 3.2. Mức độ Trung bình / Nhỏ
 
@@ -92,13 +91,11 @@
     - Tăng `tokenVersion` nguyên tử (`manager.increment`) cùng transaction với thu hồi `refresh_tokens` khi `logoutAll`, `changePassword`, `reuse_detected` và admin đổi mật khẩu / khóa user.
     - Thêm cột `refresh_tokens.replacedByTokenId` (migration `AddRefreshTokenReplacedBy1796825980000`) để chỉ kích hoạt `reuse_detected` khi token **đã xoay vòng** bị tái sử dụng, tránh thiết bị cũ gọi refresh sau `logout-all` gây tăng `tokenVersion` lần 2 và đá nhầm phiên mới.
 
-- [ ] **Áp dụng `Cache-Control: no-store` cho các endpoint `/api/v1/auth/*`** (`src/app.module.ts` hoặc `src/main.ts`)
-  - *Hiện trạng:* `noStoreCacheMiddleware` mới chỉ gắn cho `SWAGGER_NO_CACHE_PATHS`.
-  - *Cần sửa:* Gắn `noStoreCacheMiddleware` cho toàn bộ `AuthController` (hoặc route prefix `/api/v1/auth/*`) nhằm ngăn proxy/trình duyệt lưu cache response chứa token (theo RFC 6749).
+- [x] **Áp dụng `Cache-Control: no-store` cho các endpoint `/api/v1/auth/*`** (`src/app.module.ts`)
+  - *Đã làm:* Gắn `consumer.apply(noStoreCacheMiddleware).forRoutes(AuthController)` trong `AppModule.configure`.
 
-- [ ] **Siết regex `JWT_EXPIRES_IN_PATTERN` bắt buộc có đơn vị thời gian** (`src/common/constant/auth.constant.ts`)
-  - *Hiện trạng:* Pattern hiện cho phép chuỗi số thuần (vd `"900"`), nhưng `@nestjs/jwt` / `ms` hiểu chuỗi số không đơn vị là **milliseconds** (`0.9s`) thay vì giây.
-  - *Cần sửa:* Bỏ dấu `?` ở nhóm đơn vị thời gian để bắt buộc khai báo rõ đơn vị (vd `"15m"`, `"7d"`, `"900s"`).
+- [x] **Siết regex `JWT_EXPIRES_IN_PATTERN` bắt buộc có đơn vị thời gian** (`src/common/constant/auth.constant.ts`)
+  - *Đã làm:* Bỏ `?` ở nhóm đơn vị thời gian, bắt buộc khai báo rõ đơn vị (`15m`, `7d`, `900s`…).
 
 ---
 
@@ -112,33 +109,29 @@
 Khi ghép Login/Register và Phase 2–4 ở hiện tại, tuân thủ 4 nguyên tắc sau để mọi trang UI (`login.tsx`, `register.tsx`, `account.tsx`, `menu-user-info.tsx`...) không bị ảnh hưởng về sau:
 - [x] **Component/Page tuyệt đối không đọc/ghi `localStorage` hay gọi `getAccessToken()`/`getRefreshToken()` trực tiếp** — chỉ tương tác qua `useAuth()` và các mutation hooks (`useLoginMutation`, `useRegisterMutation`, `useLogoutMutation`, `useLogoutAllMutation`, `useChangePasswordMutation`).
 - [x] **Không bắt UI truyền `{ refreshToken }` khi gọi `logout()`:** `useAuth().logout()` tự đọc `refreshToken` và xử lý payload.
-- [ ] **Tách trạng thái khởi tạo phiên (`checking`) trong tầng Auth/Guard:** Hiện `auth.slice.ts` dùng boolean `isAuthenticated` (chỉ cần nâng cấp khi bắt đầu Giai đoạn C sang silent refresh).
+- [x] **Tách trạng thái khởi tạo phiên (`checking`) trong tầng Auth/Guard:** Đã nâng cấp `auth.slice.ts` sang 4 trạng thái (`checking`, `authenticated`, `unauthenticated`, `error`) phục vụ silent refresh.
 - [x] **Gom toàn bộ cơ chế lưu token trong `src/lib/auth-token.ts` và cơ chế refresh trong `src/lib/http-client.ts`** — các file còn lại chỉ gọi qua interface của 2 module này.
 
-### 4.3. Checklist chuyển đổi sang `HttpOnly Cookie` (Giai đoạn C — làm trong tương lai)
+### 4.3. Checklist chuyển đổi sang `HttpOnly Cookie` (Giai đoạn C — Đã hoàn thành)
 
 #### Phía Backend (`nest-base`)
-- [ ] **Cài `cookie-parser` và đăng ký middleware** trong `src/main.ts`; khai báo hằng số tên cookie & tùy chọn bảo mật (`httpOnly: true`, `secure: isProduction`, `sameSite: 'lax'` hoặc `'strict'`, `path: '/api/v1/auth'`) trong `src/common/constant/auth.constant.ts`.
-- [ ] **Siết CORS chặt cho credentials:** Không dùng wildcard `*` ở production khi `credentials: true`; chỉ định rõ danh sách `CORS_ORIGINS` hợp lệ.
-- [ ] **Phát hành & xóa cookie tại `AuthController`:**
-  - `POST /auth/login`, `POST /auth/register`, `POST /auth/refresh`: set `refreshToken` qua `response.cookie(...)` với `maxAge` khớp `expiresAt`, và loại bỏ `refreshToken` khỏi JSON response body (chỉ trả `accessToken` + `user` hoặc `accessToken`).
-  - `POST /auth/logout`, `POST /auth/logout-all`, `PATCH /auth/change-password`: gọi `response.clearCookie(...)` với đúng `path` / `sameSite` / `secure`.
-- [ ] **Cập nhật `JwtRefreshStrategy`:** Đổi extractor từ `ExtractJwt.fromBodyField('refreshToken')` sang đọc từ `request.cookies[REFRESH_TOKEN_COOKIE_NAME]`. (Nếu vẫn cần hỗ trợ Mobile App song song, có thể tách mode theo client header hoặc giữ fallback có kiểm soát).
-- [ ] **Bổ sung chống CSRF cho các endpoint đọc cookie (`/auth/refresh`, `/auth/logout`):**
-  - Tối thiểu kiểm tra header `Origin` / `Referer` khớp `CORS_ORIGINS` kết hợp `SameSite=Lax`/`Strict` và bắt buộc custom header (ví dụ `X-Requested-With`) hoặc Double-Submit CSRF token.
-- [ ] **Cập nhật Swagger & tài liệu BE (`nest-base/docs/auth/`):** Ghi rõ cơ chế cookie auth và bỏ `RefreshTokenDto` khỏi body của `refresh` / `logout`.
+- [x] **Cài `cookie-parser` và đăng ký middleware** trong `src/main.ts`; khai báo hằng số tên cookie & tùy chọn bảo mật (`httpOnly: true`, `secure: isProduction`, `sameSite: 'lax'`, `path: '/api/v1/auth'`) trong `src/common/constant/auth.constant.ts`, `src/config/env.validation.ts` và `src/common/util/auth-cookie.util.ts`.
+- [x] **Siết CORS chặt cho credentials:** Cấm wildcard `*` / rỗng ở `production` trong `env.validation.ts`, chỉ cho phép danh sách `CORS_ORIGINS` tường minh.
+- [x] **Phát hành & xóa cookie tại `AuthController`:**
+  - `POST /auth/register`: chỉ tạo tài khoản và trả `UserResponseDto` (không cấp token hay đặt cookie).
+  - `POST /auth/login`, `POST /auth/refresh`: đặt/xoay vòng `refreshToken` qua `HttpOnly Cookie` với `expires`/`maxAge` khớp hạn JWT và loại bỏ `refreshToken` khỏi JSON body.
+  - `POST /auth/logout`, `POST /auth/logout-all`, `PATCH /auth/change-password` (và cả khi `/refresh`, `/logout` từ chối xác thực): gọi `clearRefreshTokenCookie(...)` với đúng `path`/`sameSite`/`secure`/`domain`.
+- [x] **Cập nhật `JwtRefreshStrategy` & `JwtRefreshGuard`:** Đọc token từ `request.cookies[AUTH_COOKIE_NAME]`, tự clear cookie khi token hết hạn/hỏng, và xóa `RefreshTokenDto`.
+- [x] **Bổ sung chống CSRF (`CookieCsrfGuard`) cho `/auth/refresh` và `/auth/logout`:** Bắt buộc header `X-Requested-With: XMLHttpRequest`, chặn `Sec-Fetch-Site: cross-site` (khi `SameSite !== 'none'`) và đối chiếu `Origin`/`Referer` với `CORS_ORIGINS`.
+- [x] **Cập nhật Swagger & tài liệu BE (`nest-base/docs/auth/`):** Thêm `.addCookieAuth(...)`, `@ApiCookieAuth()`, `@ApiHeader('X-Requested-With')`, bổ sung `phase-9.md` và đồng bộ `overview.md` / `README.md`.
 
 #### Phía Frontend (`react-project-base`)
-- [ ] **Chuyển `accessToken` sang lưu trong bộ nhớ RAM (in-memory)** tại `src/lib/auth-token.ts`: bỏ hoàn toàn lưu `accessToken` và `refreshToken` vào `localStorage`.
-- [ ] **Bật `withCredentials: true`** cho `refreshHttpClient` (và các request tới `/auth/login`, `/auth/register`, `/auth/logout`, `/auth/logout-all`, `/auth/change-password` trên `httpClient`) tại `src/lib/http-client.ts`; gửi body rỗng cho `POST /auth/refresh` và `POST /auth/logout`.
-- [ ] **Bổ sung bước Silent Refresh khi khởi động App (F5 / Reload):**
-  - Vì JS không đọc được `HttpOnly cookie` và RAM bị xóa sau F5, app cần gọi 1 lần silent refresh (`POST /auth/refresh`) ở tầng bootstrap (`AuthInitializer` / `useAuth`) trong trạng thái `checking` để lấy lại `accessToken` mới trước khi render route.
-  - Nếu silent refresh trả `401` (khách chưa đăng nhập) → chuyển sang trạng thái `unauthenticated` êm ái, **không** hiển thị toast báo lỗi hết phiên.
-- [ ] **Đổi đồng bộ đa tab sang `BroadcastChannel` + `navigator.locks`:**
-  - Vì thay đổi cookie không kích hoạt sự kiện `storage`, dùng `BroadcastChannel('auth-session')` để phát tín hiệu `LOGIN`, `LOGOUT`, `TOKEN_REFRESHED` (gửi kèm `accessToken` mới cho các tab cùng origin nếu muốn tránh F5 refresh thừa) và giữ `navigator.locks` chống 2 tab cùng F5 bắn trùng `POST /auth/refresh`.
-- [ ] **Cấu hình dev proxy & triển khai cùng site:**
-  - Local dev: cấu hình `server.proxy` trong `vite.config.ts` (ví dụ `/api` → `http://localhost:3000`) để trình duyệt coi là same-origin, tránh lỗi `SameSite`/`Secure` ở local.
-  - Production: đặt FE và BE cùng root domain (vd `app.example.com` và `api.example.com`) hoặc chung reverse proxy Nginx dưới `/api`.
+- [x] **Chuyển `accessToken` sang lưu trong bộ nhớ RAM (in-memory)** tại `src/lib/auth-token.ts`: bỏ hoàn toàn lưu `accessToken` và `refreshToken` vào `localStorage`.
+- [x] **Bật `withCredentials: true` và gắn header `X-Requested-With: XMLHttpRequest`** trên `sharedAxiosConfig` tại `src/lib/http-client.ts`; gửi body rỗng cho `POST /auth/refresh` và `POST /auth/logout`, hỗ trợ đường dẫn tương đối (`VITE_API_BASE_URL=/api/v1`).
+- [x] **Bổ sung bước Silent Refresh khi khởi động App (F5 / Reload):**
+  - `AuthProvider` gọi single-flight `refreshAccessTokenForBootstrap()` (an toàn với React `<StrictMode>`) ở trạng thái `checking`; nếu trả `401` → chuyển `unauthenticated` êm ái (không toast); nếu lỗi mạng/`5xx` → `error` để `ProtectedRoute` hiển thị `SessionVerifyError` có nút Thử lại.
+- [x] **Đổi đồng bộ đa tab sang `BroadcastChannel` + `navigator.locks`:** Tạo `src/lib/auth-sync.ts` phát và lắng nghe `session_established`, `token_refreshed`, `session_cleared` giữa các tab cùng origin.
+- [x] **Cấu hình dev proxy:** Bổ sung `server.proxy` trong `vite.config.ts` đọc động từ `VITE_API_BASE_URL` (khi là path tương đối) và `VITE_API_PROXY_TARGET` trong `.env` (không hardcode target hay prefix trong mã nguồn).
 
 ---
 

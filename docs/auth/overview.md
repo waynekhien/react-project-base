@@ -69,27 +69,27 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 | Tầng State | Công cụ bắt buộc | Vai trò trong Module Auth | Tài liệu quy tắc |
 | :--- | :--- | :--- | :--- |
 | **Server State** | **TanStack Query v5** | Quản lý `GET /auth/me` (`authKeys.me()`) và toàn bộ mutations (`login`, `register`, `updateProfile`, `changePassword`, `logout`, `logoutAll`). **Cấm copy `UserProfile` sang Redux.** | [tanstack-query.md](../../.agents/rules/tanstack-query.md) |
-| **Global Client State** | **Redux Toolkit** | Chỉ giữ cờ trạng thái phiên tối thiểu (ví dụ `isAuthenticated`) để đồng bộ UI/Guard toàn cục; reducer thuần khiết, không đọc/ghi `localStorage` trực tiếp trong reducer. | [redux.md](../../.agents/rules/redux.md) |
+| **Global Client State** | **Redux Toolkit** | Chỉ giữ trạng thái phiên 4 bước (`checking`, `authenticated`, `unauthenticated`, `error`) và lỗi bootstrap tối thiểu để đồng bộ UI/Guard toàn cục; reducer thuần khiết. | [redux.md](../../.agents/rules/redux.md) |
 | **Form & Validation** | **React Hook Form + Zod v4** | Toàn bộ form state & validate client; dùng `z.email()`, không dùng `.default()`, tích hợp Ant Design qua `<Controller>` + `<Form component={false}>`, cấm dùng `Form.useForm()`. | [react-hook-form-zod.md](../../.agents/rules/react-hook-form-zod.md) |
-| **Token Storage** | **Module thuần (`auth-token.ts`)** | Đọc/ghi/xóa `accessToken` và `refreshToken` tập trung, tách biệt khỏi React component và Redux reducer. | [AGENTS.md](../../AGENTS.md) |
+| **Token Storage & Sync** | **RAM (`auth-token.ts`) + `BroadcastChannel` (`auth-sync.ts`)** | `accessToken` lưu thuần trong bộ nhớ RAM (không dùng `localStorage`); `refreshToken` nằm trong `HttpOnly Cookie` phía BE; đồng bộ đa tab qua `BroadcastChannel` + `navigator.locks`. | [AGENTS.md](../../AGENTS.md) |
 | **Styling & UI** | **Semantic Tokens + AntD v6** | Chỉ dùng semantic classes (`bg-surface`, `text-heading`, `border-default`, `bg-primary`...), cấm `dark:bg-*` hay màu palette thô; toast/modal gọi qua `App.useApp()`. | [theming.md](../../.agents/rules/theming.md) · [DESIGN.md](../../DESIGN.md) |
 
 ---
 
 ## 4. Đầu mục API kết nối Backend (`/api/v1/auth`)
 
-**Base URL:** `${ENV.API_BASE_URL}` (mặc định `http://localhost:3000/api/v1`)
+**Base URL:** `${ENV.API_BASE_URL}` (mặc định `/api/v1` qua Vite dev proxy `VITE_API_PROXY_TARGET=http://localhost:3000`; bật `withCredentials: true` và header `X-Requested-With: XMLHttpRequest`)
 
 | Nhóm | Method | Endpoint | Auth | Payload gửi đi | Dữ liệu trả về (`data`) | Hành động FE sau khi thành công |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| Đăng ký | `POST` | `/auth/register` | Public | `RegisterPayload` | `LoginResponseData` (`201`) | Thông báo thành công và điều hướng sang `/auth/login` |
-| Đăng nhập | `POST` | `/auth/login` | Public | `LoginPayload` | `LoginResponseData` (`200`) | Lưu cặp token, `setQueryData(authKeys.me(), data.user)`, chuyển thẳng về `/` |
+| Đăng ký | `POST` | `/auth/register` | Public | `RegisterPayload` | `UserProfile` (`201`) | Thông báo thành công và điều hướng sang `/auth/login` (BE không đặt cookie) |
+| Đăng nhập | `POST` | `/auth/login` | Public | `LoginPayload` | `LoginResponseData` (`200`, kèm `Set-Cookie` HttpOnly) | Lưu `accessToken` vào RAM, `setQueryData(authKeys.me(), data.user)`, broadcast đa tab, chuyển thẳng về `/` |
 | Hồ sơ | `GET` | `/auth/me` | Bearer | — | `UserProfile` (`200`) | Nạp thông tin người dùng, `roles`, `permissions` vào TanStack Query cache |
 | Hồ sơ | `PATCH` | `/auth/me` | Bearer | `UpdateProfilePayload` | `UserProfile` (`200`) | Cập nhật cache `authKeys.me()`, thông báo thành công qua `App.useApp()` |
-| Bảo mật | `PATCH` | `/auth/change-password` | Bearer | `ChangePasswordPayload` | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
-| Phiên | `POST` | `/auth/refresh` | Body token | `{ refreshToken }` | `AuthTokenPair` (`200`) | Lưu cặp token mới, phát lại các request đang chờ trong hàng đợi interceptor |
-| Phiên | `POST` | `/auth/logout` | Body token | `{ refreshToken }` | Rỗng (`204`) | Xóa token cục bộ, `queryClient.clear()`, chuyển về `/auth/login` |
-| Phiên | `POST` | `/auth/logout-all` | Bearer | — | Rỗng (`204`) | Xóa token cục bộ (khi thành công), `queryClient.clear()`, chuyển về `/auth/login` |
+| Bảo mật | `PATCH` | `/auth/change-password` | Bearer | `ChangePasswordPayload` | Rỗng (`204`, kèm `Clear-Cookie`) | Xóa `accessToken` RAM, `queryClient.clear()`, broadcast đa tab, chuyển về `/auth/login` |
+| Phiên | `POST` | `/auth/refresh` | Cookie + CSRF | Rỗng | `AccessTokenResponseData` (`200`, xoay vòng `Set-Cookie`) | Lưu `accessToken` mới vào RAM, broadcast đa tab, phát lại các request đang chờ trong hàng đợi interceptor |
+| Phiên | `POST` | `/auth/logout` | Cookie + CSRF | Rỗng | Rỗng (`204`, kèm `Clear-Cookie`) | Xóa `accessToken` RAM, `queryClient.clear()`, broadcast đa tab, chuyển về `/auth/login` |
+| Phiên | `POST` | `/auth/logout-all` | Bearer | — | Rỗng (`204`, kèm `Clear-Cookie`) | Xóa `accessToken` RAM (khi thành công), `queryClient.clear()`, broadcast đa tab, chuyển về `/auth/login` |
 
 > **Lưu ý quan trọng khi gửi payload lên `nest-base`:**
 > - BE bật `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`: **không bao giờ gửi các field chỉ dùng ở UI** (`confirmPassword`, `confirmNewPassword`).
@@ -114,6 +114,7 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 | `401` | `invalid_credentials` | Gắn lỗi server vào `email`/`password` qua `applyServerFormErrors` và hiển thị toast lỗi qua `App.useApp()` |
 | `401` | `unauthorized` | Interceptor kích hoạt single-flight `POST /auth/refresh`; nếu thất bại thì dọn phiên và chuyển về `/auth/login` |
 | `401` | `invalid_refresh_token` | Dọn token + `queryClient.clear()`, hiển thị thông báo phiên hết hạn và chuyển về `/auth/login` |
+| `403` | `csrf_validation_failed` | Hiển thị thông báo yêu cầu bị từ chối vì lý do bảo mật (không tự xóa phiên) |
 | `403` | `user_deactivated` | Thông báo tài khoản bị vô hiệu hóa; nếu đang trong phiên đăng nhập thì dọn phiên và về `/auth/login` |
 | `409` | `user_already_exists` | Gắn lỗi vào trường `email` trên form đăng ký bằng `setError('email', { type: 'server', message })` + toast lỗi |
 | `422` | `request_payload_validation_error` | Nếu có `details`, map từng field vào `setError(field, ...)` và hiển thị toast lỗi tổng quát từ `message` của BE |
