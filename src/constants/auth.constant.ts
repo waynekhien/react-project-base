@@ -4,10 +4,7 @@ import type { LoginFormValues, RegisterFormValues } from '../schemas/auth.schema
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { ROUTES } from './routes.constant.ts'
 
-export const AUTH_TOKEN_STORAGE_KEYS = {
-  ACCESS_TOKEN: 'react-project-base:access-token',
-  REFRESH_TOKEN: 'react-project-base:refresh-token',
-} as const
+export const AUTH_SYNC_CHANNEL_NAME = 'react-project-base:auth-session'
 
 export const AUTH_SESSION_COPY = {
   VERIFY_FAILED_TITLE: 'Không thể xác thực phiên đăng nhập',

@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import type { QueryObserverResult } from '@tanstack/react-query'
 import { App } from 'antd'
 import axios from 'axios'
@@ -8,14 +8,17 @@ import { HTTP_STATUS } from '../../constants/api.constant.ts'
 import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
 import { getApiErrorMessage } from '../../lib/api-error.ts'
-import { getRefreshToken, hasStoredTokens } from '../../lib/auth-token.ts'
-import {
-  clearAuthenticatedSession,
-  useLogoutAllMutation,
-  useLogoutMutation,
-} from '../../services/auth/auth.mutations.ts'
+import { handleBootstrapRefreshError } from '../../lib/auth-bootstrap.ts'
+import { hasAccessToken } from '../../lib/auth-token.ts'
+import { refreshAccessTokenForBootstrap } from '../../lib/http-client.ts'
+import { useLogoutAllMutation, useLogoutMutation } from '../../services/auth/auth.mutations.ts'
 import { authMeQueryOptions } from '../../services/auth/auth.queries.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
+import {
+  AuthSessionStatus,
+  sessionCheckStarted,
+  sessionEstablished,
+} from '../../store/slices/auth.slice.ts'
 import type { UserProfile } from '../../types/auth.type.ts'
 
 function isUnauthorizedLogoutError(error: unknown): boolean {
@@ -25,11 +28,16 @@ function isUnauthorizedLogoutError(error: unknown): boolean {
 export interface UseAuthResult {
   user: UserProfile | undefined
   isAuthenticated: boolean
+  isCheckingSession: boolean
+  isBootstrapError: boolean
+  bootstrapErrorMessage: string | null
+  bootstrapErrorStatusCode: number | null
   isPending: boolean
   isFetching: boolean
   isError: boolean
   error: Error | null
   refetch: () => Promise<QueryObserverResult<UserProfile, Error>>
+  retrySessionBootstrap: () => void
   hasRole: (roleCode: string) => boolean
   hasPermission: (permissionCode: string) => boolean
   logout: () => void
@@ -42,8 +50,13 @@ export function useAuth(): UseAuthResult {
   const { message } = App.useApp()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  const queryClient = useQueryClient()
-  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated)
+  const sessionStatus = useAppSelector((state) => state.auth.status)
+  const bootstrapErrorMessage = useAppSelector((state) => state.auth.bootstrapErrorMessage)
+  const bootstrapErrorStatusCode = useAppSelector((state) => state.auth.bootstrapErrorStatusCode)
+  const isAuthenticated = sessionStatus === AuthSessionStatus.AUTHENTICATED
+  const isCheckingSession = sessionStatus === AuthSessionStatus.CHECKING
+  const isBootstrapError = sessionStatus === AuthSessionStatus.ERROR
+
   const meQuery = useQuery(authMeQueryOptions(isAuthenticated))
   const { mutate: submitLogout, isPending: isLogoutPending } = useLogoutMutation({
     onSuccess: () => {
@@ -67,7 +80,7 @@ export function useAuth(): UseAuthResult {
       void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {
-      if (!hasStoredTokens()) {
+      if (!hasAccessToken()) {
         return
       }
 
@@ -91,21 +104,31 @@ export function useAuth(): UseAuthResult {
     [user],
   )
 
+  const retrySessionBootstrap = useCallback((): void => {
+    if (isCheckingSession) {
+      return
+    }
+
+    dispatch(sessionCheckStarted())
+    void refreshAccessTokenForBootstrap().then(
+      () => {
+        dispatch(sessionEstablished())
+      },
+      (error: unknown) => {
+        handleBootstrapRefreshError(error, dispatch, (warningMessage) => {
+          message.warning(warningMessage)
+        })
+      },
+    )
+  }, [dispatch, isCheckingSession, message])
+
   const logout = useCallback((): void => {
     if (isLoggingOut) {
       return
     }
 
-    const refreshToken = getRefreshToken()
-    if (refreshToken === null) {
-      clearAuthenticatedSession(queryClient, dispatch)
-      message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
-      void navigate(ROUTES.LOGIN, { replace: true })
-      return
-    }
-
-    submitLogout({ refreshToken })
-  }, [dispatch, isLoggingOut, message, navigate, queryClient, submitLogout])
+    submitLogout()
+  }, [isLoggingOut, submitLogout])
 
   const logoutAll = useCallback((): void => {
     if (isLoggingOut) {
@@ -118,11 +141,16 @@ export function useAuth(): UseAuthResult {
   return {
     user,
     isAuthenticated,
+    isCheckingSession,
+    isBootstrapError,
+    bootstrapErrorMessage,
+    bootstrapErrorStatusCode,
     isPending: meQuery.isPending,
     isFetching: meQuery.isFetching,
     isError: meQuery.isError,
     error: meQuery.error,
     refetch: meQuery.refetch,
+    retrySessionBootstrap,
     hasRole,
     hasPermission,
     logout,

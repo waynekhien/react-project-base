@@ -1,9 +1,12 @@
 import { App } from 'antd'
 import { useEffect } from 'react'
 import type { PropsWithChildren } from 'react'
-import { hasStoredTokens, subscribeAuthTokenStorageChanges } from '../lib/auth-token.ts'
+import { handleBootstrapRefreshError } from '../lib/auth-bootstrap.ts'
+import { AuthSyncEventType, subscribeAuthSync } from '../lib/auth-sync.ts'
+import { clearAccessToken, setAccessToken } from '../lib/auth-token.ts'
 import {
   bumpAuthSessionEpoch,
+  refreshAccessTokenForBootstrap,
   registerAuthSessionExpiredListener,
 } from '../lib/http-client.ts'
 import { queryClient } from '../lib/query-client.ts'
@@ -16,6 +19,8 @@ function AuthProvider({ children }: PropsWithChildren) {
   const dispatch = useAppDispatch()
 
   useEffect(() => {
+    let isActive = true
+
     registerAuthSessionExpiredListener((_reason, serverMessage) => {
       queryClient.clear()
       dispatch(sessionCleared())
@@ -25,22 +30,50 @@ function AuthProvider({ children }: PropsWithChildren) {
       }
     })
 
-    const unsubscribeStorage = subscribeAuthTokenStorageChanges(() => {
-      bumpAuthSessionEpoch()
-
-      if (!hasStoredTokens()) {
+    const unsubscribeSync = subscribeAuthSync((event) => {
+      if (event.type === AuthSyncEventType.SESSION_CLEARED) {
+        bumpAuthSessionEpoch()
+        clearAccessToken()
         queryClient.clear()
         dispatch(sessionCleared())
         return
       }
 
+      if (event.type === AuthSyncEventType.TOKEN_REFRESHED) {
+        setAccessToken(event.accessToken)
+        dispatch(sessionEstablished())
+        return
+      }
+
+      bumpAuthSessionEpoch()
+      setAccessToken(event.accessToken)
       dispatch(sessionEstablished())
       void queryClient.invalidateQueries({ queryKey: authKeys.me() })
     })
 
+    void refreshAccessTokenForBootstrap().then(
+      () => {
+        if (!isActive) {
+          return
+        }
+
+        dispatch(sessionEstablished())
+      },
+      (error: unknown) => {
+        if (!isActive) {
+          return
+        }
+
+        handleBootstrapRefreshError(error, dispatch, (warningMessage) => {
+          message.warning(warningMessage)
+        })
+      },
+    )
+
     return () => {
+      isActive = false
       registerAuthSessionExpiredListener(null)
-      unsubscribeStorage()
+      unsubscribeSync()
     }
   }, [dispatch, message])
 

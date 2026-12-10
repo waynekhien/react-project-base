@@ -1,5 +1,4 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit'
-import { hasStoredTokens } from '../lib/auth-token.ts'
 import { loadLayoutSettings } from '../lib/layout-settings-storage.ts'
 import layoutSettingsMiddleware from './middleware/layout-settings.middleware.ts'
 import authReducer from './slices/auth.slice.ts'
@@ -15,9 +14,6 @@ const rootReducer = combineReducers({
 export const store = configureStore({
   reducer: rootReducer,
   preloadedState: {
-    auth: {
-      isAuthenticated: hasStoredTokens(),
-    },
     layoutSettings: loadLayoutSettings(),
   },
   middleware: (getDefaultMiddleware) =>

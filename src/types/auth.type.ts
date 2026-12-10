@@ -20,12 +20,11 @@ export interface UserProfile {
   updatedAt: string
 }
 
-export interface AuthTokenPair {
+export interface AccessTokenResponseData {
   accessToken: string
-  refreshToken: string
 }
 
-export interface LoginResponseData extends AuthTokenPair {
+export interface LoginResponseData extends AccessTokenResponseData {
   user: UserProfile
 }
 
@@ -53,12 +52,4 @@ export interface UpdateProfilePayload {
 export interface ChangePasswordPayload {
   currentPassword: string
   newPassword: string
-}
-
-export interface RefreshTokenPayload {
-  refreshToken: string
-}
-
-export interface LogoutPayload {
-  refreshToken: string
 }

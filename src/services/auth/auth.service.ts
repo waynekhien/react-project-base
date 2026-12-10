@@ -2,22 +2,19 @@ import { API_ENDPOINTS } from '../../constants/api.constant.ts'
 import { httpClient } from '../../lib/http-client.ts'
 import type { ApiSuccessResponse } from '../../types/api.type.ts'
 import type {
-  AuthTokenPair,
   ChangePasswordPayload,
   LoginPayload,
   LoginResponseData,
-  LogoutPayload,
-  RefreshTokenPayload,
   RegisterPayload,
   UpdateProfilePayload,
   UserProfile,
 } from '../../types/auth.type.ts'
 
-// Đăng ký tài khoản mới
+// Đăng ký tài khoản mới (không tạo phiên hay đặt cookie)
 export async function registerAccount(
   payload: RegisterPayload,
-): Promise<ApiSuccessResponse<LoginResponseData>> {
-  const response = await httpClient.post<ApiSuccessResponse<LoginResponseData>>(
+): Promise<ApiSuccessResponse<UserProfile>> {
+  const response = await httpClient.post<ApiSuccessResponse<UserProfile>>(
     API_ENDPOINTS.AUTH.REGISTER,
     payload,
   )
@@ -59,18 +56,9 @@ export async function changeOwnPassword(payload: ChangePasswordPayload): Promise
   await httpClient.patch(API_ENDPOINTS.AUTH.CHANGE_PASSWORD, payload)
 }
 
-// Làm mới cặp access token và refresh token
-export async function refreshAuthTokens(payload: RefreshTokenPayload): Promise<AuthTokenPair> {
-  const response = await httpClient.post<ApiSuccessResponse<AuthTokenPair>>(
-    API_ENDPOINTS.AUTH.REFRESH,
-    payload,
-  )
-  return response.data.data
-}
-
-// Đăng xuất phiên đăng nhập hiện tại
-export async function logoutSession(payload: LogoutPayload): Promise<void> {
-  await httpClient.post(API_ENDPOINTS.AUTH.LOGOUT, payload)
+// Đăng xuất phiên đăng nhập hiện tại (BE đọc refresh token từ HttpOnly Cookie và xóa cookie)
+export async function logoutSession(): Promise<void> {
+  await httpClient.post(API_ENDPOINTS.AUTH.LOGOUT)
 }
 
 // Đăng xuất khỏi tất cả thiết bị

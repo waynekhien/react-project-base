@@ -8,14 +8,37 @@ function ProtectedRoute() {
   const {
     user,
     isAuthenticated,
+    isCheckingSession,
+    isBootstrapError,
+    bootstrapErrorMessage,
+    bootstrapErrorStatusCode,
     isPending,
     isFetching,
     isError,
     error,
     refetch,
+    retrySessionBootstrap,
     logout,
     isLoggingOut,
   } = useAuth()
+
+  if (isCheckingSession) {
+    return <PageLoading />
+  }
+
+  if (isBootstrapError) {
+    return (
+      <SessionVerifyError
+        error={null}
+        fallbackStatusCode={bootstrapErrorStatusCode}
+        fallbackMessage={bootstrapErrorMessage}
+        isRetrying={isCheckingSession}
+        isLoggingOut={isLoggingOut}
+        onRetry={retrySessionBootstrap}
+        onLogout={logout}
+      />
+    )
+  }
 
   if (!isAuthenticated) {
     return <Navigate to={ROUTES.LOGIN} replace />

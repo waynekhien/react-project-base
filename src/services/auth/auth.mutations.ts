@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { QueryClient } from '@tanstack/react-query'
-import { clearAuthTokens, setAuthTokens } from '../../lib/auth-token.ts'
+import { AuthSyncEventType, broadcastAuthSync } from '../../lib/auth-sync.ts'
+import { clearAccessToken, setAccessToken } from '../../lib/auth-token.ts'
 import { bumpAuthSessionEpoch } from '../../lib/http-client.ts'
 import { useAppDispatch } from '../../store/hooks.ts'
 import type { AppDispatch } from '../../store/index.ts'
@@ -29,28 +30,30 @@ export interface VoidMutationCallbacks {
   onSettled?: () => void
 }
 
-// Lưu cặp token, làm sạch cache cũ và đồng bộ trạng thái phiên sau khi đăng nhập
+// Lưu access token vào RAM, làm sạch cache cũ và đồng bộ trạng thái phiên sau khi đăng nhập
 function persistAuthenticatedSession(
   queryClient: QueryClient,
   dispatch: AppDispatch,
   data: LoginResponseData,
 ): void {
   bumpAuthSessionEpoch()
-  setAuthTokens({
-    accessToken: data.accessToken,
-    refreshToken: data.refreshToken,
-  })
+  setAccessToken(data.accessToken)
   queryClient.clear()
   queryClient.setQueryData(authKeys.me(), data.user)
   dispatch(sessionEstablished())
+  broadcastAuthSync({
+    type: AuthSyncEventType.SESSION_ESTABLISHED,
+    accessToken: data.accessToken,
+  })
 }
 
-// Xóa token, dọn sạch toàn bộ cache và đặt lại trạng thái phiên đăng nhập
+// Xóa access token khỏi RAM, dọn sạch toàn bộ cache và đặt lại trạng thái phiên đăng nhập
 export function clearAuthenticatedSession(queryClient: QueryClient, dispatch: AppDispatch): void {
   bumpAuthSessionEpoch()
-  clearAuthTokens()
+  clearAccessToken()
   queryClient.clear()
   dispatch(sessionCleared())
+  broadcastAuthSync({ type: AuthSyncEventType.SESSION_CLEARED })
 }
 
 // Mutation đăng nhập tài khoản (chạy callbacks trước khi GuestRoute kịp unmount trang đăng nhập)

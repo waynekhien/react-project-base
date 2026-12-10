@@ -12,14 +12,14 @@ import {
 import { AUTH_ERROR_CODES } from '../constants/auth-validation.constant.ts'
 import { ENV } from '../constants/env.constant.ts'
 import type { ApiSuccessResponse } from '../types/api.type.ts'
-import type { AuthTokenPair } from '../types/auth.type.ts'
+import type { AccessTokenResponseData } from '../types/auth.type.ts'
 import { getApiErrorMessage, parseApiError } from './api-error.ts'
+import { AuthSyncEventType, broadcastAuthSync } from './auth-sync.ts'
 import {
-  clearAuthTokens,
+  clearAccessToken,
   getAccessToken,
-  getRefreshToken,
-  hasStoredTokens,
-  setAuthTokens,
+  hasAccessToken,
+  setAccessToken,
 } from './auth-token.ts'
 
 declare module 'axios' {
@@ -29,6 +29,7 @@ declare module 'axios' {
 }
 
 const REFRESH_LOCK_NAME = 'react-project-base:auth-refresh'
+const FALLBACK_BASE_ORIGIN = 'http://localhost'
 const TRAILING_SLASHES_PATTERN = /\/+$/
 
 export const AuthSessionExpiredReason = {
@@ -44,7 +45,12 @@ export type AuthSessionExpiredListener = (
   serverMessage: string | null,
 ) => void
 
-let activeRefreshPromise: Promise<AuthTokenPair> | null = null
+interface SingleFlightRefreshOptions {
+  failedAccessToken: string | null
+  notifyOnReject: boolean
+}
+
+let activeRefreshPromise: Promise<string> | null = null
 let authSessionExpiredListener: AuthSessionExpiredListener | null = null
 let authSessionEpoch = 0
 
@@ -54,7 +60,7 @@ export function registerAuthSessionExpiredListener(
   authSessionExpiredListener = listener
 }
 
-// Đánh dấu phiên đã thay đổi chủ động (login, logout, storage sync) để vô hiệu hóa các refresh cũ đang bay
+// Đánh dấu phiên đã thay đổi chủ động (login, logout, cross-tab sync) để vô hiệu hóa các refresh cũ đang bay
 export function bumpAuthSessionEpoch(): void {
   authSessionEpoch += 1
 }
@@ -63,11 +69,12 @@ function notifySessionExpired(
   reason: AuthSessionExpiredReason,
   serverMessage: string | null,
 ): void {
-  const hadTokens = hasStoredTokens()
+  const hadActiveSession = hasAccessToken()
   authSessionEpoch += 1
-  clearAuthTokens()
+  clearAccessToken()
 
-  if (hadTokens) {
+  if (hadActiveSession) {
+    broadcastAuthSync({ type: AuthSyncEventType.SESSION_CLEARED })
     authSessionExpiredListener?.(reason, serverMessage)
   }
 }
@@ -76,10 +83,14 @@ function setAuthorizationHeader(config: InternalAxiosRequestConfig, accessToken:
   config.headers.set(HTTP_HEADER.AUTHORIZATION, `${HTTP_AUTH_SCHEME.BEARER} ${accessToken}`)
 }
 
+function resolveCurrentOrigin(): string {
+  return typeof window !== 'undefined' ? window.location.origin : FALLBACK_BASE_ORIGIN
+}
+
 function normalizeEndpointPath(url: string): string {
   const baseWithSlash = `${ENV.API_BASE_URL}/`
-  const resolvedUrl = new URL(url, baseWithSlash)
-  const baseUrl = new URL(baseWithSlash)
+  const baseUrl = new URL(baseWithSlash, resolveCurrentOrigin())
+  const resolvedUrl = new URL(url, baseUrl)
   const pathname = resolvedUrl.pathname.replace(TRAILING_SLASHES_PATTERN, '')
   const basePathname = baseUrl.pathname.replace(TRAILING_SLASHES_PATTERN, '')
 
@@ -99,7 +110,7 @@ function matchesEndpointList(url: string | undefined, endpoints: readonly string
   return endpoints.includes(normalizeEndpointPath(url))
 }
 
-function isAuthRejectionError(error: unknown): boolean {
+export function isAuthRejectionError(error: unknown): boolean {
   if (!axios.isAxiosError(error)) {
     return false
   }
@@ -136,14 +147,16 @@ async function runWithCrossTabRefreshLock<TResult>(task: () => Promise<TResult>)
 const sharedAxiosConfig = {
   baseURL: ENV.API_BASE_URL,
   timeout: HTTP_CLIENT_CONFIG.TIMEOUT_MS,
+  withCredentials: true,
   headers: {
     [HTTP_HEADER.CONTENT_TYPE]: HTTP_CLIENT_CONFIG.JSON_CONTENT_TYPE,
+    [HTTP_HEADER.REQUESTED_WITH]: HTTP_CLIENT_CONFIG.CSRF_HEADER_VALUE,
   },
 }
 
 const refreshHttpClient = axios.create(sharedAxiosConfig)
 
-function requestSingleFlightRefresh(usedRefreshToken: string): Promise<AuthTokenPair> {
+function requestSingleFlightRefresh(options: SingleFlightRefreshOptions): Promise<string> {
   if (activeRefreshPromise !== null) {
     return activeRefreshPromise
   }
@@ -154,43 +167,43 @@ function requestSingleFlightRefresh(usedRefreshToken: string): Promise<AuthToken
       throw new Error('Authentication session changed during token refresh')
     }
 
-    const latestRefreshToken = getRefreshToken()
     const latestAccessToken = getAccessToken()
 
-    if (latestRefreshToken === null) {
-      throw new Error('Authentication session was cleared before token refresh')
-    }
-
-    // Tab khác đã rotate token thành công trong lúc chờ lock
-    if (latestRefreshToken !== usedRefreshToken && latestAccessToken !== null) {
-      return {
-        accessToken: latestAccessToken,
-        refreshToken: latestRefreshToken,
-      }
+    // Tab khác hoặc request song song đã làm mới access token thành công trong lúc chờ lock
+    if (latestAccessToken !== null && latestAccessToken !== options.failedAccessToken) {
+      return latestAccessToken
     }
 
     try {
-      const response = await refreshHttpClient.post<ApiSuccessResponse<AuthTokenPair>>(
+      const response = await refreshHttpClient.post<ApiSuccessResponse<AccessTokenResponseData>>(
         API_ENDPOINTS.AUTH.REFRESH,
-        { refreshToken: latestRefreshToken },
       )
-      const nextTokens = response.data.data
+      const nextAccessToken = response.data.data.accessToken
 
       if (authSessionEpoch !== requestEpoch) {
-        throw new Error('Authentication session changed before persisting refreshed tokens')
+        throw new Error('Authentication session changed before persisting refreshed access token')
       }
 
-      setAuthTokens(nextTokens)
-      return nextTokens
+      setAccessToken(nextAccessToken)
+      broadcastAuthSync({
+        type: AuthSyncEventType.TOKEN_REFRESHED,
+        accessToken: nextAccessToken,
+      })
+
+      return nextAccessToken
     } catch (refreshError: unknown) {
       if (authSessionEpoch === requestEpoch && isAuthRejectionError(refreshError)) {
-        const apiError = parseApiError(refreshError)
-        const reason =
-          apiError?.errorCode === AUTH_ERROR_CODES.USER_DEACTIVATED
-            ? AuthSessionExpiredReason.USER_DEACTIVATED
-            : AuthSessionExpiredReason.REFRESH_FAILED
+        if (options.notifyOnReject) {
+          const apiError = parseApiError(refreshError)
+          const reason =
+            apiError?.errorCode === AUTH_ERROR_CODES.USER_DEACTIVATED
+              ? AuthSessionExpiredReason.USER_DEACTIVATED
+              : AuthSessionExpiredReason.REFRESH_FAILED
 
-        notifySessionExpired(reason, getApiErrorMessage(refreshError))
+          notifySessionExpired(reason, getApiErrorMessage(refreshError))
+        } else {
+          clearAccessToken()
+        }
       }
 
       throw refreshError
@@ -203,6 +216,19 @@ function requestSingleFlightRefresh(usedRefreshToken: string): Promise<AuthToken
 
   activeRefreshPromise = currentRefreshPromise
   return currentRefreshPromise
+}
+
+// Khôi phục access token qua HttpOnly refresh cookie khi ứng dụng khởi động (F5 / mở tab mới)
+export function refreshAccessTokenForBootstrap(): Promise<string> {
+  const existingAccessToken = getAccessToken()
+  if (existingAccessToken !== null) {
+    return Promise.resolve(existingAccessToken)
+  }
+
+  return requestSingleFlightRefresh({
+    failedAccessToken: null,
+    notifyOnReject: false,
+  })
 }
 
 export const httpClient = axios.create(sharedAxiosConfig)
@@ -251,29 +277,24 @@ httpClient.interceptors.response.use(
       throw error
     }
 
-    const refreshToken = getRefreshToken()
-    if (!refreshToken) {
-      if (getAccessToken() !== null) {
-        notifySessionExpired(AuthSessionExpiredReason.REFRESH_FAILED, getApiErrorMessage(error))
-      }
-
+    const currentAccessToken = getAccessToken()
+    if (currentAccessToken === null) {
       throw error
     }
 
     originalRequest.hasRetriedAuth = true
 
-    const currentAccessToken = getAccessToken()
     const requestAuthHeader = originalRequest.headers.get(HTTP_HEADER.AUTHORIZATION)
-    if (
-      currentAccessToken !== null &&
-      requestAuthHeader !== `${HTTP_AUTH_SCHEME.BEARER} ${currentAccessToken}`
-    ) {
+    if (requestAuthHeader !== `${HTTP_AUTH_SCHEME.BEARER} ${currentAccessToken}`) {
       setAuthorizationHeader(originalRequest, currentAccessToken)
       return httpClient(originalRequest)
     }
 
-    const nextTokens = await requestSingleFlightRefresh(refreshToken)
-    setAuthorizationHeader(originalRequest, nextTokens.accessToken)
+    const nextAccessToken = await requestSingleFlightRefresh({
+      failedAccessToken: currentAccessToken,
+      notifyOnReject: true,
+    })
+    setAuthorizationHeader(originalRequest, nextAccessToken)
 
     return httpClient(originalRequest)
   },
