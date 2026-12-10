@@ -1,5 +1,5 @@
 const DEFAULT_APP_NAME = 'React Project Base'
-const DEFAULT_API_BASE_URL = 'http://localhost:3000/api/v1'
+const DEFAULT_API_BASE_URL = '/api/v1'
 const TRAILING_SLASHES_PATTERN = /\/+$/
 
 function readEnvString(value: string | undefined, fallback: string): string {
