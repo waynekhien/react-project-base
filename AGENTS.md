@@ -263,4 +263,5 @@ export default AntdProvider
 - **TanStack Query + Axios (Server State):** [.agents/rules/tanstack-query.md](./.agents/rules/tanstack-query.md)
 - **Redux Toolkit + React-Redux (Global Client/UI State):** [.agents/rules/redux.md](./.agents/rules/redux.md)
 - **React Hook Form + Zod v4 + Ant Design (Form & Validation):** [.agents/rules/react-hook-form-zod.md](./.agents/rules/react-hook-form-zod.md)
+- **Date & Time Handling (Constants & Centralized Dayjs):** [.agents/rules/date-time.md](./.agents/rules/date-time.md) — *Bắt buộc cấu hình mọi định dạng thời gian tại `src/constants/date.constant.ts` và chỉ dùng helper từ `src/lib/date.ts`, cấm import/khởi tạo `dayjs` trực tiếp ở các file khác.*
 

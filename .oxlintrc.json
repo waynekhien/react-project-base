@@ -26,6 +26,31 @@
     "react/set-state-in-effect": "error",
     "react/no-multi-comp": ["error", { "ignoreStateless": false }],
     "react/only-export-components": ["error", { "allowConstantExport": true }],
-    "unicorn/filename-case": ["error", { "case": "kebabCase" }]
-  }
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "dayjs",
+            "message": "Không import trực tiếp 'dayjs'. Hãy dùng các hàm tiện ích từ 'src/lib/date.ts' và hằng số định dạng từ 'src/constants/date.constant.ts'."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["dayjs/*"],
+            "message": "Không import trực tiếp plugin/locale từ 'dayjs/*'. Mọi cấu hình dayjs phải tập trung tại 'src/lib/date.ts'."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/lib/date.ts"],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
 }
