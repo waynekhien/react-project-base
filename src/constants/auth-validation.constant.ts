@@ -8,6 +8,7 @@ export const AUTH_FIELD_LIMITS = {
   PASSWORD_MAX_BYTES: 72,
   PHONE_MAX_LENGTH: 20,
   DESCRIPTION_MAX_LENGTH: 500,
+  DATE_OF_BIRTH_MIN_YEAR: 1900,
 } as const
 
 export const AUTH_PATTERNS = {
@@ -69,4 +70,7 @@ export const AUTH_VALIDATION_MESSAGES = {
   PHONE_MAX_LENGTH: `Số điện thoại tối đa ${AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH} ký tự`,
   PHONE_INVALID: 'Số điện thoại không hợp lệ (7–20 chữ số, có thể bắt đầu bằng +)',
   DESCRIPTION_MAX_LENGTH: `Giới thiệu tối đa ${AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH} ký tự`,
+  DATE_OF_BIRTH_INVALID: 'Ngày sinh không hợp lệ',
+  DATE_OF_BIRTH_MIN: `Ngày sinh phải từ năm ${AUTH_FIELD_LIMITS.DATE_OF_BIRTH_MIN_YEAR} trở đi`,
+  DATE_OF_BIRTH_FUTURE: 'Ngày sinh không được lớn hơn ngày hiện tại',
 } as const

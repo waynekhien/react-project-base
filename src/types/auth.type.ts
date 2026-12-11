@@ -13,6 +13,7 @@ export interface UserProfile {
   description: string | null
   gender: UserGender | null
   phone: string | null
+  dateOfBirth: string | null
   isActive: boolean
   roles: string[]
   permissions: string[]
@@ -40,6 +41,7 @@ export interface RegisterPayload {
   description?: string | null
   gender?: UserGender | null
   phone?: string | null
+  dateOfBirth?: string | null
 }
 
 export interface UpdateProfilePayload {
@@ -47,6 +49,7 @@ export interface UpdateProfilePayload {
   description?: string | null
   gender?: UserGender | null
   phone?: string | null
+  dateOfBirth?: string | null
 }
 
 export interface ChangePasswordPayload {
