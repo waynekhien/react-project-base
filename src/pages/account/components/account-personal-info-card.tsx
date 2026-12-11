@@ -169,7 +169,7 @@ function AccountPersonalInfoCard({
                     id={ACCOUNT_PROFILE_FIELD_IDS.DATE_OF_BIRTH}
                     className="w-full"
                     allowClear
-                    format={DATE_FORMATS.DISPLAY}
+                    format={DATE_FORMATS.DISPLAY_DATE}
                     placeholder={ACCOUNT_PERSONAL_INFO_COPY.DATE_OF_BIRTH_PLACEHOLDER}
                     disabledDate={isDateOutsideBirthRange}
                     value={parseApiDateToDayjs(field.value)}

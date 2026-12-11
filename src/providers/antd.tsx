@@ -3,8 +3,6 @@ import { IconProvider } from '@ant-design/icons'
 import { App as AntdApp, ConfigProvider } from 'antd'
 import type { AppProps } from 'antd'
 import viVN from 'antd/locale/vi_VN'
-import dayjs from 'dayjs'
-import 'dayjs/locale/vi'
 import { useEffect, useMemo } from 'react'
 import type { PropsWithChildren } from 'react'
 import {
@@ -13,14 +11,14 @@ import {
 } from '../constants/layout-settings.constant.ts'
 import { THEME_CSS_VARIABLES, createAntdTheme } from '../constants/theme.constant.ts'
 import { useResolvedNavTheme } from '../hooks/theme/use-resolved-nav-theme.ts'
+import { configureDateLocale } from '../lib/date.ts'
 import { syncDocumentFavicon } from '../lib/favicon.ts'
 import { useAppSelector } from '../store/hooks.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'
 
 const ICON_PROVIDER_VALUE = { layer: 'antd' }
-const DAYJS_LOCALE_VI = 'vi'
 
-dayjs.locale(DAYJS_LOCALE_VI)
+configureDateLocale()
 
 function AntdProvider({ children }: PropsWithChildren) {
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
