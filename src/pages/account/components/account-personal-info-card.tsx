@@ -1,5 +1,5 @@
 import { ProCard } from '@ant-design/pro-components'
-import { Form, Input, Select } from 'antd'
+import { DatePicker, Form, Input, Select } from 'antd'
 import type { BaseSyntheticEvent } from 'react'
 import { Controller } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
@@ -12,6 +12,12 @@ import {
   USER_GENDER_OPTIONS,
 } from '../../../constants/auth-validation.constant.ts'
 import type { UserGenderOption } from '../../../constants/auth-validation.constant.ts'
+import { DATE_FORMATS } from '../../../constants/date.constant.ts'
+import {
+  formatDayjsToApiDate,
+  isDateOutsideBirthRange,
+  parseApiDateToDayjs,
+} from '../../../lib/date.ts'
 import type { UpdateProfileFormValues } from '../../../schemas/auth.schema.ts'
 import type { UserGender, UserProfile } from '../../../types/auth.type.ts'
 import GenderOptionLabel from './gender-option-label.tsx'
@@ -78,7 +84,7 @@ function AccountPersonalInfoCard({
             </Form.Item>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2 xl:grid-cols-3">
             <Controller
               name="phone"
               control={control}
@@ -142,6 +148,33 @@ function AccountPersonalInfoCard({
                     value={field.value ?? undefined}
                     onBlur={field.onBlur}
                     onChange={(value) => field.onChange(value ?? null)}
+                    disabled={isSubmitting}
+                  />
+                </Form.Item>
+              )}
+            />
+
+            <Controller
+              name="dateOfBirth"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Form.Item
+                  label={ACCOUNT_PERSONAL_INFO_COPY.DATE_OF_BIRTH_LABEL}
+                  htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DATE_OF_BIRTH}
+                  validateStatus={fieldState.error ? 'error' : undefined}
+                  help={fieldState.error?.message}
+                  className="sm:col-span-2 xl:col-span-1"
+                >
+                  <DatePicker
+                    id={ACCOUNT_PROFILE_FIELD_IDS.DATE_OF_BIRTH}
+                    className="w-full"
+                    allowClear
+                    format={DATE_FORMATS.DISPLAY}
+                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.DATE_OF_BIRTH_PLACEHOLDER}
+                    disabledDate={isDateOutsideBirthRange}
+                    value={parseApiDateToDayjs(field.value)}
+                    onBlur={field.onBlur}
+                    onChange={(date) => field.onChange(formatDayjsToApiDate(date))}
                     disabled={isSubmitting}
                   />
                 </Form.Item>

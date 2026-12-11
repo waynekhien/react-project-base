@@ -4,6 +4,7 @@ import {
   AUTH_PATTERNS,
   AUTH_VALIDATION_MESSAGES,
 } from '../constants/auth-validation.constant.ts'
+import { isCalendarDateInFuture, parseCalendarDate } from '../lib/date.ts'
 import { UserGender } from '../types/auth.type.ts'
 
 const utf8Encoder = new TextEncoder()
@@ -54,6 +55,36 @@ export const registerSchema = z
     path: ['confirmPassword'],
   })
 
+const dateOfBirthSchema = z
+  .string()
+  .trim()
+  .superRefine((value, ctx) => {
+    const parsedDate = parseCalendarDate(value)
+    if (!parsedDate) {
+      ctx.addIssue({
+        code: 'custom',
+        message: AUTH_VALIDATION_MESSAGES.DATE_OF_BIRTH_INVALID,
+      })
+      return
+    }
+
+    if (parsedDate.year < AUTH_FIELD_LIMITS.DATE_OF_BIRTH_MIN_YEAR) {
+      ctx.addIssue({
+        code: 'custom',
+        message: AUTH_VALIDATION_MESSAGES.DATE_OF_BIRTH_MIN,
+      })
+      return
+    }
+
+    if (isCalendarDateInFuture(parsedDate)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: AUTH_VALIDATION_MESSAGES.DATE_OF_BIRTH_FUTURE,
+      })
+    }
+  })
+  .nullable()
+
 export const updateProfileSchema = z.object({
   name: z
     .string()
@@ -68,6 +99,7 @@ export const updateProfileSchema = z.object({
     .refine((value) => value.length === 0 || AUTH_PATTERNS.PHONE.test(value), {
       message: AUTH_VALIDATION_MESSAGES.PHONE_INVALID,
     }),
+  dateOfBirth: dateOfBirthSchema,
   description: z
     .string()
     .max(

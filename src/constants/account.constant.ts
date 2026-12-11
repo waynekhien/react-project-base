@@ -80,6 +80,8 @@ export const ACCOUNT_PERSONAL_INFO_COPY = {
   PHONE_PLACEHOLDER: '0912 345 678',
   GENDER_LABEL: 'Giới tính',
   GENDER_PLACEHOLDER: 'Chọn giới tính',
+  DATE_OF_BIRTH_LABEL: 'Ngày sinh',
+  DATE_OF_BIRTH_PLACEHOLDER: 'Chọn ngày sinh',
   DESCRIPTION_LABEL: 'Giới thiệu',
   DESCRIPTION_PLACEHOLDER: 'Viết vài dòng giới thiệu ngắn về bản thân...',
 } as const
@@ -89,6 +91,7 @@ export const ACCOUNT_PROFILE_FIELD_IDS = {
   EMAIL: 'account-profile-email',
   PHONE: 'account-profile-phone',
   GENDER: 'account-profile-gender',
+  DATE_OF_BIRTH: 'account-profile-date-of-birth',
   DESCRIPTION: 'account-profile-description',
 } as const
 
@@ -96,6 +99,7 @@ export const DEFAULT_UPDATE_PROFILE_VALUES: UpdateProfileFormValues = {
   name: '',
   gender: null,
   phone: '',
+  dateOfBirth: null,
   description: '',
 }
 
@@ -103,6 +107,7 @@ export const UPDATE_PROFILE_FORM_FIELDS: readonly Path<UpdateProfileFormValues>[
   'name',
   'gender',
   'phone',
+  'dateOfBirth',
   'description',
 ]
 

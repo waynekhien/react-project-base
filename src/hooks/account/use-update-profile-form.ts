@@ -20,6 +20,7 @@ function toUpdateProfileFormValues(user: UserProfile): UpdateProfileFormValues {
     name: user.name,
     gender: user.gender,
     phone: user.phone ?? '',
+    dateOfBirth: user.dateOfBirth,
     description: user.description ?? '',
   }
 }
@@ -32,6 +33,7 @@ function buildUpdateProfilePayload(values: UpdateProfileFormValues): UpdateProfi
     name: values.name,
     gender: values.gender,
     phone: normalizedPhone.length > 0 ? normalizedPhone : null,
+    dateOfBirth: values.dateOfBirth,
     description: normalizedDescription.length > 0 ? normalizedDescription : null,
   }
 }
