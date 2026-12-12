@@ -9,6 +9,7 @@ import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { isDefaultLayoutSettings } from '../../lib/layout-settings-storage.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
 import { layoutSettingsReset } from '../../store/slices/layout-settings.slice.ts'
+import LanguageSelector from './components/language-selector.tsx'
 import LayoutModeSelector from './components/layout-mode-selector.tsx'
 import NavThemeSelector from './components/nav-theme-selector.tsx'
 import PrimaryColorSelector from './components/primary-color-selector.tsx'
@@ -84,6 +85,10 @@ function SettingsPage() {
             </ProCard>
           </div>
         </div>
+
+        <ProCard variant="outlined" className="shadow-sm">
+          <LanguageSelector />
+        </ProCard>
       </div>
     </PageContainer>
   )
