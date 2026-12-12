@@ -7,3 +7,29 @@ export function toNonEmptyText(value: string | null | undefined): string | null 
   const trimmedValue = value.trim()
   return trimmedValue.length > 0 ? trimmedValue : null
 }
+
+// Chuẩn hóa chuỗi tìm kiếm: bỏ dấu tiếng Việt, chuyển chữ thường và gọn khoảng trắng
+export function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .trim()
+}
+
+// Lọc danh sách theo từ khóa tìm kiếm (hỗ trợ tiếng Việt không dấu, không phân biệt hoa thường)
+export function filterBySearchQuery<T>(
+  items: readonly T[],
+  keyword: string,
+  getSearchFields: (item: T) => readonly string[],
+): T[] {
+  const normalizedQuery = normalizeSearchText(keyword)
+  if (!normalizedQuery) {
+    return [...items]
+  }
+
+  return items.filter((item) =>
+    normalizeSearchText(getSearchFields(item).join(' ')).includes(normalizedQuery),
+  )
+}

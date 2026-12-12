@@ -9,11 +9,13 @@ import { cn } from '../../lib/cn.ts'
 interface MenuSearchProps {
   placement?: MenuSearchPlacement
   collapsed?: boolean
+  onClick?: () => void
 }
 
 function MenuSearch({
   placement = MenuSearchPlacement.HEADER,
   collapsed = false,
+  onClick,
 }: MenuSearchProps) {
   const isSider = placement === MenuSearchPlacement.SIDER
   const isCollapsedSider = isSider && collapsed
@@ -24,6 +26,7 @@ function MenuSearch({
         <button
           type="button"
           aria-label={MENU_SEARCH_COPY.ARIA_LABEL}
+          onClick={onClick}
           className="mx-auto flex size-10 cursor-pointer items-center justify-center rounded-lg border border-default bg-surface-subtle text-base text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           <SearchOutlined />
@@ -36,6 +39,7 @@ function MenuSearch({
     <button
       type="button"
       aria-label={MENU_SEARCH_COPY.ARIA_LABEL}
+      onClick={onClick}
       className={cn(
         'flex h-10 cursor-pointer items-center gap-2.5 rounded-lg border border-default bg-surface-subtle text-left leading-normal text-foreground-subtle outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
         isSider ? 'w-full px-3' : 'w-64 px-3.5 lg:w-80 xl:w-96',

@@ -30,6 +30,10 @@ export const APP_ILLUSTRATIONS = {
     src: '/image/session-security.svg',
     alt: 'Minh họa bảo mật phiên đăng nhập đa thiết bị',
   },
+  EMPTY_SEARCH: {
+    src: '/image/empty-search.svg',
+    alt: 'Minh họa không tìm thấy kết quả tìm kiếm',
+  },
   ERROR_400: {
     src: '/image/400-bad-request.svg',
     alt: 'Minh họa lỗi yêu cầu không hợp lệ (400)',
@@ -90,4 +94,8 @@ export const ERROR_STATE_ACTION_COPY = {
 export const PAGE_IN_DEVELOPMENT_COPY = {
   TITLE: 'Tính năng đang phát triển',
   DESCRIPTION: 'Nội dung của trang này đang được hoàn thiện và sẽ sớm ra mắt.',
+} as const
+
+export const EMPTY_SEARCH_COPY = {
+  TITLE: 'Không tìm thấy kết quả phù hợp',
 } as const

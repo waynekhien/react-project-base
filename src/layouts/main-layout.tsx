@@ -1,9 +1,10 @@
 import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
-import { Suspense, useMemo } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/common/brand-logo.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
+import MenuSearchDialog from '../components/layout/menu-search-dialog.tsx'
 import MenuSearch from '../components/layout/menu-search.tsx'
 import MenuUserInfo from '../components/layout/menu-user-info.tsx'
 import SideSiderHeader from '../components/layout/side-sider-header.tsx'
@@ -38,6 +39,7 @@ function MainLayout() {
   const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
   const resolvedNavTheme = useResolvedNavTheme()
+  const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false)
 
   const layoutToken = useMemo(
     () => createLayoutToken(colorPrimary, resolvedNavTheme),
@@ -87,7 +89,10 @@ function MainLayout() {
               collapsed={sidebarCollapsed}
               onToggle={() => dispatch(toggleSidebar())}
             />
-            <MenuSearch placement={MenuSearchPlacement.HEADER} />
+            <MenuSearch
+              placement={MenuSearchPlacement.HEADER}
+              onClick={() => setIsSearchDialogOpen(true)}
+            />
           </div>
         )
       }}
@@ -100,6 +105,7 @@ function MainLayout() {
           <MenuSearch
             placement={MenuSearchPlacement.SIDER}
             collapsed={Boolean(siderProps.collapsed)}
+            onClick={() => setIsSearchDialogOpen(true)}
           />
         )
       }}
@@ -145,6 +151,11 @@ function MainLayout() {
       <Suspense fallback={<PageLoading />}>
         <Outlet />
       </Suspense>
+
+      <MenuSearchDialog
+        open={isSearchDialogOpen}
+        onClose={() => setIsSearchDialogOpen(false)}
+      />
     </ProLayout>
   )
 }

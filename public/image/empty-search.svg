@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <g id="backdrop">
+    <path
+      d="M52 142C36 125 32 96 45 70C57 46 86 30 120 25C154 20 192 22 218 39C242 54 252 84 244 113C237 138 214 156 178 158C136 160 72 162 52 142Z"
+      fill="#f5f5f5"
+    />
+    <ellipse cx="140" cy="162" rx="102" ry="6" fill="#f0f0f0" />
+    <rect x="46" y="158" width="188" height="1" rx="0.5" fill="#ebebeb" />
+    <rect x="86" y="169" width="38" height="1" rx="0.5" fill="#ebebeb" />
+    <rect x="174" y="169" width="44" height="1" rx="0.5" fill="#ebebeb" />
+
+    <g fill="#e6e6e6">
+      <circle cx="34" cy="28" r="1.8" />
+      <circle cx="43" cy="28" r="1.8" />
+      <circle cx="52" cy="28" r="1.8" />
+      <circle cx="34" cy="37" r="1.8" />
+      <circle cx="43" cy="37" r="1.8" />
+      <circle cx="52" cy="37" r="1.8" />
+      <circle cx="34" cy="46" r="1.8" />
+      <circle cx="43" cy="46" r="1.8" />
+      <circle cx="52" cy="46" r="1.8" />
+    </g>
+
+    <path
+      d="M236 34V42M232 38H240"
+      stroke="#407bff"
+      stroke-width="2"
+      stroke-linecap="round"
+      opacity="0.48"
+    />
+    <path
+      d="M42 108V114M39 111H45"
+      stroke="#e0e0e0"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <circle cx="248" cy="58" r="3.2" stroke="#407bff" stroke-width="1.5" opacity="0.35" />
+    <circle cx="32" cy="82" r="2.8" fill="#407bff" opacity="0.22" />
+  </g>
+
+  <g id="search-window">
+    <rect x="64" y="34" width="136" height="108" rx="10" fill="#fafafa" stroke="#e6e6e6" stroke-width="1.5" />
+    <path
+      d="M64 44C64 38.477 68.477 34 74 34H190C195.523 34 200 38.477 200 44V52H64V44Z"
+      fill="#f0f0f0"
+    />
+    <rect x="64" y="52" width="136" height="1" fill="#e6e6e6" />
+
+    <circle cx="75" cy="43" r="2.2" fill="#407bff" opacity="0.72" />
+    <circle cx="83" cy="43" r="2.2" fill="#e0e0e0" />
+    <circle cx="91" cy="43" r="2.2" fill="#e0e0e0" />
+    <rect x="103" y="39.5" width="84" height="7" rx="3.5" fill="#fafafa" />
+
+    <g id="row-1">
+      <rect x="76" y="63" width="18" height="18" rx="5" fill="#407bff" opacity="0.14" />
+      <rect x="81" y="68" width="8" height="8" rx="2.5" fill="#407bff" opacity="0.65" />
+      <rect x="102" y="66.5" width="52" height="4.5" rx="2.25" fill="#e0e0e0" />
+      <rect x="102" y="74.5" width="76" height="3.5" rx="1.75" fill="#ebebeb" />
+    </g>
+
+    <g id="row-2">
+      <rect x="76" y="89" width="18" height="18" rx="5" fill="#f0f0f0" />
+      <rect x="81" y="94" width="8" height="8" rx="2.5" fill="#e0e0e0" />
+      <rect x="102" y="92.5" width="44" height="4.5" rx="2.25" fill="#e0e0e0" />
+      <rect x="102" y="100.5" width="60" height="3.5" rx="1.75" fill="#ebebeb" />
+    </g>
+
+    <g id="row-3">
+      <rect
+        x="76"
+        y="115"
+        width="112"
+        height="17"
+        rx="5"
+        fill="#f5f5f5"
+        stroke="#e0e0e0"
+        stroke-width="1.2"
+        stroke-dasharray="4 3"
+      />
+      <rect x="85" y="121.8" width="48" height="3.4" rx="1.7" fill="#e0e0e0" />
+    </g>
+  </g>
+
+  <g id="question-badge">
+    <circle cx="62" cy="48" r="16" fill="#407bff" opacity="0.1" />
+    <circle cx="62" cy="48" r="12" fill="#fafafa" stroke="#e6e6e6" stroke-width="1.4" />
+    <path
+      d="M59.2 45.2C59.2 43.4 60.5 42.2 62.2 42.2C63.8 42.2 65 43.3 65 44.8C65 46.2 64.1 46.9 63 47.6C62.3 48 62 48.5 62 49.4"
+      stroke="#407bff"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <circle cx="62" cy="52.8" r="1.2" fill="#407bff" />
+  </g>
+
+  <g id="magnifying-glass">
+    <circle cx="188" cy="108" r="38" fill="#407bff" opacity="0.1" />
+
+    <path
+      d="M209 129L216 136"
+      stroke="#37474f"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M216 136L234 154"
+      stroke="#263238"
+      stroke-width="11"
+      stroke-linecap="round"
+    />
+    <path
+      d="M218.5 138.5L231.5 151.5"
+      stroke="#455a64"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+
+    <circle cx="188" cy="108" r="29" fill="#fafafa" stroke="#407bff" stroke-width="5.5" />
+    <circle cx="188" cy="108" r="23.5" fill="#407bff" opacity="0.08" />
+
+    <path
+      d="M172.5 97.5C175.6 91.5 181.6 88 188.5 88"
+      stroke="#ffffff"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      opacity="0.88"
+    />
+
+    <path
+      d="M180.5 100.5L195.5 115.5M195.5 100.5L180.5 115.5"
+      stroke="#407bff"
+      stroke-width="3"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

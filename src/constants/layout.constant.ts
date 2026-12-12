@@ -1,6 +1,7 @@
-import { HomeFilled, SettingFilled } from '@ant-design/icons'
+import { HomeFilled, IdcardFilled, SettingFilled } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { createElement } from 'react'
+import type { ReactNode } from 'react'
 import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 import { AUTH_SESSION_COPY } from './auth.constant.ts'
 import { ENV } from './env.constant.ts'
@@ -49,6 +50,54 @@ export const MENU_SEARCH_COPY = {
   TOOLTIP_TITLE: 'Tìm kiếm',
   ARIA_LABEL: 'Mở tìm kiếm menu',
 } as const
+
+export interface MenuSearchItem {
+  path: string
+  title: string
+  description: string
+  category: string
+  icon: ReactNode
+  keywords: readonly string[]
+}
+
+export const MENU_SEARCH_DIALOG_CONFIG = {
+  WIDTH_PX: 580,
+  TOP_OFFSET_PX: 72,
+} as const
+
+export const MENU_SEARCH_DIALOG_COPY = {
+  INPUT_PLACEHOLDER: 'Tìm kiếm trang, chức năng...',
+  CLOSE_KEY_LABEL: 'esc',
+  CLOSE_ARIA_LABEL: 'Đóng hộp thoại tìm kiếm',
+  SECTION_LABEL: 'Danh sách trang',
+} as const
+
+export const MENU_SEARCH_ITEMS: readonly MenuSearchItem[] = [
+  {
+    path: ROUTES.HOME,
+    title: ROUTE_TITLES.HOME,
+    description: 'Tổng quan và bảng điều khiển chính',
+    category: 'Trang',
+    icon: createElement(HomeFilled),
+    keywords: ['home', 'dashboard', 'tong quan'],
+  },
+  {
+    path: ROUTES.SETTINGS,
+    title: ROUTE_TITLES.SETTINGS,
+    description: 'Bố cục, giao diện sáng tối và màu chủ đạo',
+    category: 'Trang',
+    icon: createElement(SettingFilled),
+    keywords: ['settings', 'theme', 'giao dien', 'mau sac', 'thong bao'],
+  },
+  {
+    path: ROUTES.ACCOUNT,
+    title: ROUTE_TITLES.ACCOUNT,
+    description: 'Thông tin cá nhân, mật khẩu và bảo mật',
+    category: 'Trang',
+    icon: createElement(IdcardFilled),
+    keywords: ['account', 'profile', 'tai khoan', 'mat khau', 'bao mat'],
+  },
+]
 
 export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
   path: ROUTES.HOME,
