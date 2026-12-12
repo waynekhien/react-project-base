@@ -45,6 +45,15 @@ export const MenuSearchPlacement = {
 export type MenuSearchPlacement =
   (typeof MenuSearchPlacement)[keyof typeof MenuSearchPlacement]
 
+export const LanguageSwitcherPlacement = {
+  HEADER: 'header',
+  SIDER: 'sider',
+  AUTH: 'auth',
+} as const
+
+export type LanguageSwitcherPlacement =
+  (typeof LanguageSwitcherPlacement)[keyof typeof LanguageSwitcherPlacement]
+
 export const MENU_SEARCH_COPY = {
   PLACEHOLDER: 'Tìm kiếm...',
   TOOLTIP_TITLE: 'Tìm kiếm',

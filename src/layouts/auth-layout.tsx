@@ -2,7 +2,9 @@ import { Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import AuthIllustration from '../components/auth/auth-illustration.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
+import LanguageSwitcher from '../components/layout/language-switcher.tsx'
 import { getAuthPageIllustration } from '../constants/auth.constant.ts'
+import { LanguageSwitcherPlacement } from '../constants/layout.constant.ts'
 
 function AuthLayout() {
   const { pathname } = useLocation()
@@ -14,7 +16,11 @@ function AuthLayout() {
         {illustration && <AuthIllustration src={illustration.src} alt={illustration.alt} />}
       </aside>
 
-      <main className="flex min-h-screen items-center justify-center bg-surface px-6 py-8 sm:px-8 md:px-[5%] md:py-10">
+      <main className="relative flex min-h-screen items-center justify-center bg-surface px-6 pt-16 pb-8 sm:px-8 md:px-[5%] md:py-10">
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+          <LanguageSwitcher placement={LanguageSwitcherPlacement.AUTH} />
+        </div>
+
         <div className="w-full max-w-lg md:w-[92%] md:max-w-none lg:w-[82%] xl:w-[70%]">
           <Suspense fallback={<PageLoading />}>
             <Outlet />

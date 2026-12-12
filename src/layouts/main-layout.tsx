@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/common/brand-logo.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
+import LanguageSwitcher from '../components/layout/language-switcher.tsx'
 import MenuSearchDialog from '../components/layout/menu-search-dialog.tsx'
 import MenuSearch from '../components/layout/menu-search.tsx'
 import MenuUserInfo from '../components/layout/menu-user-info.tsx'
@@ -13,6 +14,7 @@ import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.
 import {
   LAYOUT_CONFIG,
   LAYOUT_ROUTE_CONFIG,
+  LanguageSwitcherPlacement,
   MenuSearchPlacement,
   MenuUserInfoPlacement,
   createLayoutToken,
@@ -67,14 +69,28 @@ function MainLayout() {
       avatarProps={{
         render: (_avatarProps, _defaultDom, containerProps) => {
           const isDesktopSide = layoutMode === LayoutMode.SIDE && !containerProps.isMobile
+          const isSiderCollapsed = isDesktopSide && Boolean(containerProps.collapsed)
+
+          if (isDesktopSide) {
+            return (
+              <div className="flex w-full flex-col gap-1.5">
+                <LanguageSwitcher
+                  placement={LanguageSwitcherPlacement.SIDER}
+                  collapsed={isSiderCollapsed}
+                />
+                <MenuUserInfo
+                  placement={MenuUserInfoPlacement.SIDER}
+                  collapsed={isSiderCollapsed}
+                />
+              </div>
+            )
+          }
 
           return (
-            <MenuUserInfo
-              placement={
-                isDesktopSide ? MenuUserInfoPlacement.SIDER : MenuUserInfoPlacement.HEADER
-              }
-              collapsed={isDesktopSide && Boolean(containerProps.collapsed)}
-            />
+            <div className="flex items-center gap-1.5">
+              <LanguageSwitcher placement={LanguageSwitcherPlacement.HEADER} />
+              <MenuUserInfo placement={MenuUserInfoPlacement.HEADER} />
+            </div>
           )
         },
       }}
