@@ -1,6 +1,7 @@
 import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/common/brand-logo.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
@@ -13,10 +14,10 @@ import SidebarBrand from '../components/layout/sidebar-brand.tsx'
 import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.tsx'
 import {
   LAYOUT_CONFIG,
-  LAYOUT_ROUTE_CONFIG,
   LanguageSwitcherPlacement,
   MenuSearchPlacement,
   MenuUserInfoPlacement,
+  createLayoutRouteConfig,
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
@@ -34,6 +35,7 @@ const MENU_SETTINGS: ProLayoutProps['menu'] = {
 }
 
 function MainLayout() {
+  const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -47,6 +49,7 @@ function MainLayout() {
     () => createLayoutToken(colorPrimary, resolvedNavTheme),
     [colorPrimary, resolvedNavTheme],
   )
+  const layoutRouteConfig = useMemo(() => createLayoutRouteConfig(t), [t])
 
   return (
     <ProLayout
@@ -61,7 +64,7 @@ function MainLayout() {
       fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
       token={layoutToken}
       menu={MENU_SETTINGS}
-      route={LAYOUT_ROUTE_CONFIG}
+      route={layoutRouteConfig}
       location={{ pathname: location.pathname }}
       collapsed={sidebarCollapsed}
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}

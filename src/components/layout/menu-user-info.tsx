@@ -2,10 +2,10 @@ import { IdcardFilled, LoadingOutlined, RightSquareFilled } from '@ant-design/ic
 import { Avatar, Dropdown, Tooltip } from 'antd'
 import type { MenuProps } from 'antd'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import {
   MENU_USER_INFO_ACTION_KEYS,
-  MENU_USER_INFO_COPY,
   MenuUserInfoPlacement,
 } from '../../constants/layout.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
@@ -26,6 +26,7 @@ function MenuUserInfo({
   placement = MenuUserInfoPlacement.HEADER,
   collapsed = false,
 }: MenuUserInfoProps) {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const { user, logout, isLoggingOut } = useAuth()
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -97,13 +98,13 @@ function MenuUserInfo({
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.PROFILE,
-      label: MENU_USER_INFO_COPY.PROFILE_LABEL,
+      label: t('userMenu.profile'),
       icon: <IdcardFilled />,
       disabled: isLoggingOut,
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.LOGOUT,
-      label: MENU_USER_INFO_COPY.LOGOUT_LABEL,
+      label: t('userMenu.logout'),
       icon: isLoggingOut ? <LoadingOutlined spin /> : <RightSquareFilled />,
       danger: true,
       disabled: isLoggingOut,
@@ -123,7 +124,7 @@ function MenuUserInfo({
       <button
         type="button"
         disabled={isLoggingOut}
-        aria-label={MENU_USER_INFO_COPY.TRIGGER_ARIA_LABEL}
+        aria-label={t('userMenu.openAriaLabel')}
         aria-expanded={isDropdownOpen}
         className={cn(
           'block cursor-pointer rounded-md border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-wait disabled:opacity-70',
@@ -132,7 +133,7 @@ function MenuUserInfo({
       >
         <Tooltip
           placement={tooltipPlacement}
-          title={MENU_USER_INFO_COPY.TOOLTIP_TITLE}
+          title={t('userMenu.tooltip')}
           open={isTooltipOpen}
           onOpenChange={handleTooltipOpenChange}
         >

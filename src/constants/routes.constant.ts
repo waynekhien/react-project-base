@@ -8,15 +8,17 @@ export const ROUTES = {
   ACCOUNT: '/account',
 } as const
 
-export const ROUTE_TITLES = {
-  HOME: 'Trang chủ',
-  SETTINGS: 'Cài đặt',
-  ACCOUNT: 'Hồ sơ',
-  LOGIN: 'Đăng nhập',
-  REGISTER: 'Đăng ký',
-  FORGOT_PASSWORD: 'Quên mật khẩu',
-  NOT_FOUND: 'Không tìm thấy trang',
+export const ROUTE_TITLE_KEYS = {
+  HOME: 'routes.home',
+  SETTINGS: 'routes.settings',
+  ACCOUNT: 'routes.account',
+  LOGIN: 'routes.login',
+  REGISTER: 'routes.register',
+  FORGOT_PASSWORD: 'routes.forgotPassword',
+  NOT_FOUND: 'routes.notFound',
 } as const
+
+export type RouteTitleKey = (typeof ROUTE_TITLE_KEYS)[keyof typeof ROUTE_TITLE_KEYS]
 
 export interface RouteRedirect {
   from: string

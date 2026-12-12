@@ -1,12 +1,16 @@
 import { HomeFilled, IdcardFilled, SettingFilled } from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
+import type { TFunction } from 'i18next'
 import { createElement } from 'react'
 import type { ReactNode } from 'react'
 import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
-import { AUTH_SESSION_COPY } from './auth.constant.ts'
 import { ENV } from './env.constant.ts'
-import { ROUTES, ROUTE_TITLES } from './routes.constant.ts'
+import type { I18N_NAMESPACES } from './i18n.constant.ts'
+import { ROUTES, ROUTE_TITLE_KEYS } from './routes.constant.ts'
+import type { RouteTitleKey } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
+
+export type CommonTranslator = TFunction<typeof I18N_NAMESPACES.COMMON>
 
 export const LAYOUT_CONFIG = {
   TITLE: ENV.APP_NAME,
@@ -30,13 +34,6 @@ export const MENU_USER_INFO_ACTION_KEYS = {
   LOGOUT: 'logout',
 } as const
 
-export const MENU_USER_INFO_COPY = {
-  TOOLTIP_TITLE: 'Tài khoản',
-  TRIGGER_ARIA_LABEL: 'Mở menu tài khoản',
-  PROFILE_LABEL: ROUTE_TITLES.ACCOUNT,
-  LOGOUT_LABEL: AUTH_SESSION_COPY.LOGOUT_BUTTON,
-} as const
-
 export const MenuSearchPlacement = {
   HEADER: 'header',
   SIDER: 'sider',
@@ -54,19 +51,30 @@ export const LanguageSwitcherPlacement = {
 export type LanguageSwitcherPlacement =
   (typeof LanguageSwitcherPlacement)[keyof typeof LanguageSwitcherPlacement]
 
-export const MENU_SEARCH_COPY = {
-  PLACEHOLDER: 'Tìm kiếm...',
-  TOOLTIP_TITLE: 'Tìm kiếm',
-  ARIA_LABEL: 'Mở tìm kiếm menu',
+export const MenuSearchItemDescriptionKey = {
+  HOME: 'search.items.home.description',
+  SETTINGS: 'search.items.settings.description',
+  ACCOUNT: 'search.items.account.description',
 } as const
 
-export interface MenuSearchItem {
+export type MenuSearchItemDescriptionKey =
+  (typeof MenuSearchItemDescriptionKey)[keyof typeof MenuSearchItemDescriptionKey]
+
+export const MenuSearchItemKeywordsKey = {
+  HOME: 'search.items.home.keywords',
+  SETTINGS: 'search.items.settings.keywords',
+  ACCOUNT: 'search.items.account.keywords',
+} as const
+
+export type MenuSearchItemKeywordsKey =
+  (typeof MenuSearchItemKeywordsKey)[keyof typeof MenuSearchItemKeywordsKey]
+
+export interface MenuSearchItemConfig {
   path: string
-  title: string
-  description: string
-  category: string
+  titleKey: RouteTitleKey
+  descriptionKey: MenuSearchItemDescriptionKey
+  keywordsKey: MenuSearchItemKeywordsKey
   icon: ReactNode
-  keywords: readonly string[]
 }
 
 export const MENU_SEARCH_DIALOG_CONFIG = {
@@ -74,59 +82,51 @@ export const MENU_SEARCH_DIALOG_CONFIG = {
   TOP_OFFSET_PX: 72,
 } as const
 
-export const MENU_SEARCH_DIALOG_COPY = {
-  INPUT_PLACEHOLDER: 'Tìm kiếm trang, chức năng...',
-  CLOSE_KEY_LABEL: 'esc',
-  CLOSE_ARIA_LABEL: 'Đóng hộp thoại tìm kiếm',
-  SECTION_LABEL: 'Danh sách trang',
-} as const
-
-export const MENU_SEARCH_ITEMS: readonly MenuSearchItem[] = [
+export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
   {
     path: ROUTES.HOME,
-    title: ROUTE_TITLES.HOME,
-    description: 'Tổng quan và bảng điều khiển chính',
-    category: 'Trang',
+    titleKey: ROUTE_TITLE_KEYS.HOME,
+    descriptionKey: MenuSearchItemDescriptionKey.HOME,
+    keywordsKey: MenuSearchItemKeywordsKey.HOME,
     icon: createElement(HomeFilled),
-    keywords: ['home', 'dashboard', 'tong quan'],
   },
   {
     path: ROUTES.SETTINGS,
-    title: ROUTE_TITLES.SETTINGS,
-    description: 'Bố cục, giao diện sáng tối và màu chủ đạo',
-    category: 'Trang',
+    titleKey: ROUTE_TITLE_KEYS.SETTINGS,
+    descriptionKey: MenuSearchItemDescriptionKey.SETTINGS,
+    keywordsKey: MenuSearchItemKeywordsKey.SETTINGS,
     icon: createElement(SettingFilled),
-    keywords: ['settings', 'theme', 'giao dien', 'mau sac', 'thong bao'],
   },
   {
     path: ROUTES.ACCOUNT,
-    title: ROUTE_TITLES.ACCOUNT,
-    description: 'Thông tin cá nhân, mật khẩu và bảo mật',
-    category: 'Trang',
+    titleKey: ROUTE_TITLE_KEYS.ACCOUNT,
+    descriptionKey: MenuSearchItemDescriptionKey.ACCOUNT,
+    keywordsKey: MenuSearchItemKeywordsKey.ACCOUNT,
     icon: createElement(IdcardFilled),
-    keywords: ['account', 'profile', 'tai khoan', 'mat khau', 'bao mat'],
   },
 ]
 
-export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
-  path: ROUTES.HOME,
-  routes: [
-    {
-      path: ROUTES.HOME,
-      name: ROUTE_TITLES.HOME,
-      icon: createElement(HomeFilled),
-    },
-    {
-      path: ROUTES.SETTINGS,
-      name: ROUTE_TITLES.SETTINGS,
-      icon: createElement(SettingFilled),
-    },
-    {
-      path: ROUTES.ACCOUNT,
-      name: ROUTE_TITLES.ACCOUNT,
-      hideInMenu: true,
-    },
-  ],
+export function createLayoutRouteConfig(t: CommonTranslator): NonNullable<ProLayoutProps['route']> {
+  return {
+    path: ROUTES.HOME,
+    routes: [
+      {
+        path: ROUTES.HOME,
+        name: t(ROUTE_TITLE_KEYS.HOME),
+        icon: createElement(HomeFilled),
+      },
+      {
+        path: ROUTES.SETTINGS,
+        name: t(ROUTE_TITLE_KEYS.SETTINGS),
+        icon: createElement(SettingFilled),
+      },
+      {
+        path: ROUTES.ACCOUNT,
+        name: t(ROUTE_TITLE_KEYS.ACCOUNT),
+        hideInMenu: true,
+      },
+    ],
+  }
 }
 
 export function createLayoutToken(

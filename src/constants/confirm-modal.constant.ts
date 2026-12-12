@@ -9,6 +9,4 @@ export type ConfirmModalVariant =
 
 export const CONFIRM_MODAL_DEFAULTS = {
   WIDTH_PX: 440,
-  CONFIRM_TEXT: 'Xác nhận',
-  CANCEL_TEXT: 'Hủy',
 } as const

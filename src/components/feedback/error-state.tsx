@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ERROR_STATE_PRESETS, ErrorStateCode } from '../../constants/illustration.constant.ts'
 import { useThemedSvgSrc } from '../../hooks/theme/use-themed-svg-src.ts'
 import { cn } from '../../lib/cn.ts'
@@ -20,16 +21,17 @@ function ErrorState({
   fullScreen = true,
   className,
 }: ErrorStateProps) {
+  const { t } = useTranslation()
   const preset = ERROR_STATE_PRESETS[code]
   const themedSrc = useThemedSvgSrc(preset.illustration.src)
-  const resolvedTitle = title ?? preset.title
-  const resolvedDescription = description ?? preset.description
+  const resolvedTitle = title ?? t(preset.titleKey)
+  const resolvedDescription = description ?? t(preset.descriptionKey)
 
   const content = (
     <div className="flex w-full max-w-xl flex-col items-center">
       <img
         src={themedSrc}
-        alt={preset.illustration.alt}
+        alt={t(preset.illustration.altKey)}
         className="h-auto max-h-[54vh] w-full max-w-80 select-none object-contain sm:max-w-96 md:max-w-md lg:max-w-lg xl:max-w-xl"
       />
 
