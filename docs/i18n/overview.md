@@ -20,7 +20,7 @@ Quy ước trạng thái:
 - [x] [Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Bộ Từ điển JSON (`en` / `vi`)](./phase-1.md)
 - [x] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
 - [x] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
-- [ ] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
+- [x] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
 - [ ] [Phase 5 — Quy tắc `.agents/rules/i18n.md`, Đồng bộ `index.html` & Kiểm chứng End-to-End (FE + BE)](./phase-5.md)
 
 ---
@@ -47,9 +47,9 @@ Quy ước trạng thái:
 - [x] Tạo `src/pages/settings/components/language-selector.tsx` và tích hợp card **Ngôn ngữ** gọn gàng vào `src/pages/settings/settings.tsx` đồng nhất phong cách với `NavThemeSelector` và `LayoutModeSelector`
 
 ### Phase 4 — Đa ngôn ngữ hóa Zod v4, Layout, Feedback & Toàn bộ Pages ([chi tiết](./phase-4.md))
-- [ ] Chuyển toàn bộ Zod v4 schemas trong `src/schemas/auth.schema.ts` sang factory `create*Schema(t)` và cập nhật các form hooks (`useLoginForm`, `useRegisterForm`, `useUpdateProfileForm`, `useChangePasswordForm`, `ForgotPasswordPage`) để thông báo lỗi validate đổi ngôn ngữ tức thì
-- [ ] Chuyển toàn bộ cấu hình tĩnh có chữ sang factory/memo dùng `useTranslation`: `ProLayout` routes, `MenuSearchDialog` (kèm từ khóa song ngữ), `AccountPage` tabs, `USER_GENDER_OPTIONS`, `CONNECTED_ACCOUNT_ITEMS`, `ERROR_STATE_PRESETS`, `ConfirmModal` defaults, `useDocumentTitle`
-- [ ] Thay toàn bộ copy cứng trong `components/`, `layouts/`, `hooks/` và `pages/` (`Auth`, `Account`, `Settings`, `Home`, `NotFound`) bằng `t(...)`
+- [x] Chuyển toàn bộ Zod v4 schemas trong `src/schemas/auth.schema.ts` sang factory `create*Schema(t)` và cập nhật các form hooks (`useLoginForm`, `useRegisterForm`, `useUpdateProfileForm`, `useChangePasswordForm`, `ForgotPasswordPage`) kèm `useRevalidateFormOnLocaleChange` để thông báo lỗi validate đổi ngôn ngữ tức thì
+- [x] Chuyển toàn bộ cấu hình tĩnh có chữ sang factory/key dùng `useTranslation`: `ProLayout` routes, `MenuSearchDialog` (kèm từ khóa song ngữ), `AccountPage` tabs, `USER_GENDER_OPTIONS`, `CONNECTED_ACCOUNT_ITEMS`, `ERROR_STATE_PRESETS`, `ConfirmModal` defaults, `useDocumentTitle`
+- [x] Thay toàn bộ copy cứng trong `components/`, `layouts/`, `hooks/` và `pages/` (`Auth`, `Account`, `Settings`, `Home`, `NotFound`) bằng `t(...)`
 
 ### Phase 5 — Rules, SEO Mặc định & Kiểm chứng End-to-End ([chi tiết](./phase-5.md))
 - [ ] Tạo `.agents/rules/i18n.md` và cập nhật liên kết trong `AGENTS.md`
