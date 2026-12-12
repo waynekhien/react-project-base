@@ -19,7 +19,7 @@ Quy ước trạng thái:
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Bộ Từ điển JSON (`en` / `vi`)](./phase-1.md)
 - [x] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
-- [ ] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
+- [x] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
 - [ ] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
 - [ ] [Phase 5 — Quy tắc `.agents/rules/i18n.md`, Đồng bộ `index.html` & Kiểm chứng End-to-End (FE + BE)](./phase-5.md)
 
@@ -42,9 +42,9 @@ Quy ước trạng thái:
 - [x] Gắn header `Accept-Language: <getCurrentLocale()>` trong request interceptor của cả `httpClient` và `refreshHttpClient` tại `src/lib/http-client.ts`
 
 ### Phase 3 — UI Chuyển đổi Ngôn ngữ ([chi tiết](./phase-3.md))
-- [ ] Tạo component tái sử dụng `src/components/layout/language-switcher.tsx` (`rfce`, 100% semantic tokens) với 3 vị trí (`HEADER`, `SIDER` hỗ trợ mở rộng & thu gọn, `AUTH`)
-- [ ] Tích hợp `LanguageSwitcher` vào `MainLayout` (Header chế độ `Mix`, Sidebar chế độ `Side`, Header mobile) và `AuthLayout` (góc trên-phải cho trang Login / Register / Forgot Password)
-- [ ] Tạo `src/pages/settings/components/language-selector.tsx` và tích hợp card **Ngôn ngữ** gọn gàng vào `src/pages/settings/settings.tsx` đồng nhất phong cách với `NavThemeSelector` và `LayoutModeSelector`
+- [x] Tạo component tái sử dụng `src/components/layout/language-switcher.tsx` (`rfce`, 100% semantic tokens) với 3 vị trí (`HEADER`, `SIDER` hỗ trợ mở rộng & thu gọn, `AUTH`)
+- [x] Tích hợp `LanguageSwitcher` vào `MainLayout` (Header chế độ `Mix`, Sidebar chế độ `Side`, Header mobile) và `AuthLayout` (góc trên-phải cho trang Login / Register / Forgot Password)
+- [x] Tạo `src/pages/settings/components/language-selector.tsx` và tích hợp card **Ngôn ngữ** gọn gàng vào `src/pages/settings/settings.tsx` đồng nhất phong cách với `NavThemeSelector` và `LayoutModeSelector`
 
 ### Phase 4 — Đa ngôn ngữ hóa Zod v4, Layout, Feedback & Toàn bộ Pages ([chi tiết](./phase-4.md))
 - [ ] Chuyển toàn bộ Zod v4 schemas trong `src/schemas/auth.schema.ts` sang factory `create*Schema(t)` và cập nhật các form hooks (`useLoginForm`, `useRegisterForm`, `useUpdateProfileForm`, `useChangePasswordForm`, `ForgotPasswordPage`) để thông báo lỗi validate đổi ngôn ngữ tức thì
