@@ -1,3 +1,5 @@
+import type { AppLocale } from '../constants/i18n.constant.ts'
+
 export const LayoutMode = {
   MIX: 'mix',
   SIDE: 'side',
@@ -31,4 +33,5 @@ export interface LayoutSettings {
   navTheme: NavThemeMode
   colorPrimary: string
   toastPlacement: ToastPlacement
+  locale: AppLocale
 }

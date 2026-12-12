@@ -1,5 +1,6 @@
 import { LayoutMode, NavThemeMode, ToastPlacement } from '../types/layout-settings.type.ts'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
+import { DEFAULT_LOCALE } from './i18n.constant.ts'
 
 export const LAYOUT_SETTINGS_STORAGE_KEY = 'app:layout-settings'
 
@@ -25,6 +26,7 @@ export const DEFAULT_LAYOUT_SETTINGS: LayoutSettings = {
   navTheme: NavThemeMode.LIGHT,
   colorPrimary: DEFAULT_PRIMARY_COLOR,
   toastPlacement: DEFAULT_TOAST_PLACEMENT,
+  locale: DEFAULT_LOCALE,
 }
 
 export interface ColorPresetOption {
