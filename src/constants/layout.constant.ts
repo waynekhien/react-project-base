@@ -69,11 +69,6 @@ export function createLayoutToken(
       colorBgHeader: palette.HEADER_BG,
       colorBgScrollHeader: palette.SURFACE_BG,
       colorHeaderTitle: palette.TEXT_HEADING,
-      colorTextMenu: palette.MENU_TEXT,
-      colorTextMenuActive: palette.MENU_HOVER_TEXT,
-      colorTextMenuSelected: colorPrimary,
-      colorBgMenuItemHover: palette.MENU_HOVER_BG,
-      colorBgMenuItemSelected: selectedMenuBg,
     },
     sider: {
       colorMenuBackground: palette.SURFACE_BG,

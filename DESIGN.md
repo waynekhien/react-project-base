@@ -129,7 +129,6 @@ Feedback states use Ant Design's semantic status tokens (automatically adapted b
 - **Configurable Navigation Modes:**
   - `Mix` *(Default)*: `56px` fixed translucent top header + `240px` fixed left sidebar.
   - `Side`: Full-height `240px` left sidebar with integrated brand header and collapse toggle.
-  - `Top`: Centered horizontal top navigation bar with full-width content area.
 - **Content Grid:** Full-width `PageContainer` with `16px` (`gap-4`) vertical spacing between `ProCard` sections; responsive mobile padding reductions (`12px` horizontal, `16px` vertical) below `768px`.
 
 ### 5.2 Authentication Shell (`AuthLayout`)
@@ -152,7 +151,7 @@ Feedback states use Ant Design's semantic status tokens (automatically adapted b
 ### 5.4 Responsive Breakpoints
 - **Mobile:** `< 768px` (matches `@media (max-width: 767px)` in `src/index.css`; hides auth illustrations, switches ProLayout sider to drawer, tightens container padding).
 - **Tablet:** `768px – 1023px` (`md:` — activates 50/50 Auth split and multi-column selector grids).
-- **Desktop:** `>= 1024px` (`lg:` — spacious `p-12` padding, full `Mix`/`Side`/`Top` navigation modes).
+- **Desktop:** `>= 1024px` (`lg:` — spacious `p-12` padding, full `Mix`/`Side` navigation modes).
 
 ---
 

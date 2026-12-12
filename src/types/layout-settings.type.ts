@@ -1,7 +1,6 @@
 export const LayoutMode = {
   MIX: 'mix',
   SIDE: 'side',
-  TOP: 'top',
 } as const
 
 export type LayoutMode = (typeof LayoutMode)[keyof typeof LayoutMode]

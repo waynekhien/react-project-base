@@ -74,11 +74,7 @@ function MainLayout() {
           )
         },
       }}
-      headerContentRender={(headerProps, defaultDom) => {
-        if (layoutMode === LayoutMode.TOP) {
-          return defaultDom
-        }
-
+      headerContentRender={(headerProps) => {
         if (headerProps.isMobile) {
           return null
         }
@@ -121,10 +117,6 @@ function MainLayout() {
               onToggle={() => dispatch(toggleSidebar())}
             />
           )
-        }
-
-        if (layoutMode === LayoutMode.TOP) {
-          return <SidebarBrand logo={logo} title={LAYOUT_CONFIG.TITLE} className="pr-4" />
         }
 
         return null

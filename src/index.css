@@ -44,8 +44,7 @@
     font-size: 20px;
   }
 
-  .ant-pro-base-menu-inline-item-icon,
-  .ant-pro-base-menu-horizontal-item-icon {
+  .ant-pro-base-menu-inline-item-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -92,15 +91,6 @@
 
   .ant-pro-sider-logo {
     padding-inline: 8px;
-  }
-
-  .ant-pro-top-nav-header-base-menu {
-    justify-content: center;
-  }
-
-  .ant-pro-top-nav-header-main:not(:has(> :nth-child(3)))::after {
-    content: "";
-    flex: 0 1 200px;
   }
 
   @media (max-width: 767px) {

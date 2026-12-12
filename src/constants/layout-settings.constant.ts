@@ -60,11 +60,6 @@ export const LAYOUT_MODE_OPTIONS: LayoutModeOption[] = [
     label: 'Thanh bên (Side)',
     description: 'Menu dọc xuyên suốt từ trên xuống bên trái',
   },
-  {
-    value: LayoutMode.TOP,
-    label: 'Thanh trên (Top)',
-    description: 'Menu nằm ngang trên Header, mở rộng toàn trang',
-  },
 ]
 
 export interface NavThemeOption {

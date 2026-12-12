@@ -27,7 +27,7 @@ function LayoutModeSelector() {
         title="Chỉ áp dụng cho màn hình lớn."
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {LAYOUT_MODE_OPTIONS.map((option) => (
           <button
             key={option.value}
@@ -72,19 +72,6 @@ function LayoutModeSelector() {
                     <div className="flex-1 p-1.5">
                       <div className="h-full w-full rounded-xs border border-subtle bg-surface" />
                     </div>
-                  </div>
-                </div>
-              )}
-
-              {option.value === LayoutMode.TOP && (
-                <div className="flex h-full flex-col">
-                  <div className="flex h-4 items-center gap-1.5 border-b border-default bg-chrome px-1.5">
-                    <span className="h-1.5 w-4 rounded-xs bg-primary" />
-                    <span className="h-1.5 w-4 rounded-xs bg-chrome-muted" />
-                    <span className="h-1.5 w-4 rounded-xs bg-chrome-subtle" />
-                  </div>
-                  <div className="flex-1 p-2">
-                    <div className="mx-auto h-full w-4/5 rounded-xs border border-subtle bg-surface" />
                   </div>
                 </div>
               )}
