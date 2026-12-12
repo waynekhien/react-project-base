@@ -7,6 +7,10 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   html::-webkit-scrollbar,
   *::-webkit-scrollbar {
     width: var(--scrollbar-size);
@@ -157,4 +161,8 @@
       scrollbar-color: var(--scrollbar-hover-thumb) var(--scrollbar-track);
     }
   }
+}
+
+:root body {
+  width: auto;
 }
