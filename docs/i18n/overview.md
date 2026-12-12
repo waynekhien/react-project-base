@@ -18,7 +18,7 @@ Quy ước trạng thái:
 
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Bộ Từ điển JSON (`en` / `vi`)](./phase-1.md)
-- [ ] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
+- [x] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
 - [ ] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
 - [ ] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
 - [ ] [Phase 5 — Quy tắc `.agents/rules/i18n.md`, Đồng bộ `index.html` & Kiểm chứng End-to-End (FE + BE)](./phase-5.md)
@@ -35,11 +35,11 @@ Quy ước trạng thái:
 - [x] Khai báo strict module augmentation `src/types/i18next.d.ts` (`CustomTypeOptions`, `returnNull: false`, không `any`)
 
 ### Phase 2 — State, Lưu trữ, Đồng bộ Đa tab, Providers & Axios Header ([chi tiết](./phase-2.md))
-- [ ] Bổ sung `locale: AppLocale` vào `LayoutSettings`, `DEFAULT_LAYOUT_SETTINGS` (`en`), `layoutSettingsSlice` (`localeChanged`, `layoutSettingsHydrated`), `layout-settings-storage.ts` và `layout-settings.middleware.ts`
-- [ ] Giữ nguyên `locale` đang chọn khi người dùng bấm nút **Reset to defaults** trên `/settings` (tách biệt reset giao diện khỏi lựa chọn ngôn ngữ)
-- [ ] Tạo `src/providers/i18n.tsx` (`I18nProvider`) đồng bộ Redux `locale` → `i18next`, `dayjs`, `<html lang>`, và sự kiện `storage` đa tab; bọc trong `src/main.tsx`
-- [ ] Nâng cấp `src/lib/date.ts` (nạp `dayjs/locale/en` + `dayjs/locale/vi`) và `src/providers/antd.tsx` (chuyển đổi `enUS` / `viVN` theo Redux `locale`)
-- [ ] Gắn header `Accept-Language: <getCurrentLocale()>` trong request interceptor của cả `httpClient` và `refreshHttpClient` tại `src/lib/http-client.ts`
+- [x] Bổ sung `locale: AppLocale` vào `LayoutSettings`, `DEFAULT_LAYOUT_SETTINGS` (`en`), `layoutSettingsSlice` (`localeChanged`, `layoutSettingsHydrated`), `layout-settings-storage.ts` và `layout-settings.middleware.ts`
+- [x] Giữ nguyên `locale` đang chọn khi người dùng bấm nút **Reset to defaults** trên `/settings` (tách biệt reset giao diện khỏi lựa chọn ngôn ngữ)
+- [x] Tạo `src/providers/i18n.tsx` (`I18nProvider`) đồng bộ Redux `locale` → `i18next`, `dayjs`, `<html lang>`, và sự kiện `storage` đa tab; bọc trong `src/main.tsx`
+- [x] Nâng cấp `src/lib/date.ts` (nạp `dayjs/locale/en` + `dayjs/locale/vi`) và `src/providers/antd.tsx` (chuyển đổi `enUS` / `viVN` theo Redux `locale`)
+- [x] Gắn header `Accept-Language: <getCurrentLocale()>` trong request interceptor của cả `httpClient` và `refreshHttpClient` tại `src/lib/http-client.ts`
 
 ### Phase 3 — UI Chuyển đổi Ngôn ngữ ([chi tiết](./phase-3.md))
 - [ ] Tạo component tái sử dụng `src/components/layout/language-switcher.tsx` (`rfce`, 100% semantic tokens) với 3 vị trí (`HEADER`, `SIDER` hỗ trợ mở rộng & thu gọn, `AUTH`)
