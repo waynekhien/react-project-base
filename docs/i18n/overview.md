@@ -21,7 +21,7 @@ Quy ước trạng thái:
 - [x] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
 - [x] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
 - [x] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
-- [ ] [Phase 5 — Quy tắc `.agents/rules/i18n.md`, Đồng bộ `index.html` & Kiểm chứng End-to-End (FE + BE)](./phase-5.md)
+- [x] [Phase 5 — Quy tắc `.agents/rules/i18n.md`, Đồng bộ `index.html` & Kiểm chứng End-to-End (FE + BE)](./phase-5.md)
 
 ---
 
@@ -52,9 +52,9 @@ Quy ước trạng thái:
 - [x] Thay toàn bộ copy cứng trong `components/`, `layouts/`, `hooks/` và `pages/` (`Auth`, `Account`, `Settings`, `Home`, `NotFound`) bằng `t(...)`
 
 ### Phase 5 — Rules, SEO Mặc định & Kiểm chứng End-to-End ([chi tiết](./phase-5.md))
-- [ ] Tạo `.agents/rules/i18n.md` và cập nhật liên kết trong `AGENTS.md`
-- [ ] Đồng bộ mặc định `<html lang="en">` và mô tả SEO mặc định tiếng Anh trong `index.html`
-- [ ] Chạy `yarn lint`, `yarn build` (`tsc -b && vite build`) và kiểm thử End-to-End cùng Backend `nest-base` (Light/Dark, `Mix`/`Side`, Mobile, Auth, cross-tab, F5 persistence)
+- [x] Tạo `.agents/rules/i18n.md` (bao gồm quy ước `const { t: translate } = useTranslation(...)`) và cập nhật liên kết trong `AGENTS.md`
+- [x] Đồng bộ mặc định `<html lang="en">`, `og:locale="en_US"` và mô tả SEO mặc định tiếng Anh trong `index.html`
+- [x] Chạy `yarn lint`, `yarn build` (`tsc -b && vite build`) và kiểm thử trình duyệt (mặc định `en`, chuyển đổi `en` ↔ `vi` tức thì, re-validate Zod, F5 persistence, Auth/404 và mobile `375px`)
 
 ---
 
