@@ -17,7 +17,7 @@ Quy ước trạng thái:
 - [x] Bộ trang & layout chuẩn semantic tokens (`MainLayout`, `AuthLayout`, `HomePage`, `AccountPage`, `SettingsPage`, `LoginPage`, `RegisterPage`, `ForgotPasswordPage`, `NotFoundPage`)
 
 ### Danh sách các Phase triển khai
-- [ ] [Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Bộ Từ điển JSON (`en` / `vi`)](./phase-1.md)
+- [x] [Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Bộ Từ điển JSON (`en` / `vi`)](./phase-1.md)
 - [ ] [Phase 2 — Redux `locale`, `localStorage`, Đồng bộ Đa tab, `I18nProvider`, AntD/Dayjs Locale & Axios `Accept-Language`](./phase-2.md)
 - [ ] [Phase 3 — UI Chuyển đổi Ngôn ngữ (`LanguageSwitcher` cho Header/Sider/Auth & `LanguageSelector` trong Settings)](./phase-3.md)
 - [ ] [Phase 4 — Đa ngôn ngữ hóa Zod v4 Schemas, Layout, Feedback & Toàn bộ Pages (`Auth`, `Account`, `Settings`, `Home`, `404`)](./phase-4.md)
@@ -28,11 +28,11 @@ Quy ước trạng thái:
 ## 2. Chi tiết nhanh các phần việc theo từng Phase
 
 ### Phase 1 — Nền tảng `i18next` + `react-i18next` Strict TypeScript & Từ điển JSON ([chi tiết](./phase-1.md))
-- [ ] Cài đặt `i18next` và `react-i18next`
-- [ ] Tạo `src/constants/i18n.constant.ts` (`AppLocale`, `DEFAULT_LOCALE = 'en'`, `SUPPORTED_LOCALES`, `I18N_NAMESPACES`, `LANGUAGE_OPTIONS`)
-- [ ] Tạo đầy đủ 5 namespace JSON song ngữ (`src/locales/en/*.json` và `src/locales/vi/*.json`): `common`, `auth`, `account`, `settings`, `validation`
-- [ ] Khởi tạo đồng bộ `src/lib/i18n.ts` đọc locale ban đầu trực tiếp từ `loadLayoutSettings().locale` (không nháy ngôn ngữ sai ở lần render đầu)
-- [ ] Khai báo strict module augmentation `src/types/i18next.d.ts` (`CustomTypeOptions`, `returnNull: false`, không `any`)
+- [x] Cài đặt `i18next` và `react-i18next`
+- [x] Tạo `src/constants/i18n.constant.ts` (`AppLocale`, `DEFAULT_LOCALE = 'en'`, `SUPPORTED_LOCALES`, `I18N_NAMESPACES`, `LANGUAGE_OPTIONS`)
+- [x] Tạo đầy đủ 5 namespace JSON song ngữ (`src/locales/en/*.json` và `src/locales/vi/*.json`): `common`, `auth`, `account`, `settings`, `validation` (208 keys khớp 1-1)
+- [x] Khởi tạo đồng bộ `src/lib/i18n.ts` đọc locale ban đầu trực tiếp từ `localStorage` (`LAYOUT_SETTINGS_STORAGE_KEY`, fallback `'en'`) để không nháy ngôn ngữ sai ở lần render đầu
+- [x] Khai báo strict module augmentation `src/types/i18next.d.ts` (`CustomTypeOptions`, `returnNull: false`, không `any`)
 
 ### Phase 2 — State, Lưu trữ, Đồng bộ Đa tab, Providers & Axios Header ([chi tiết](./phase-2.md))
 - [ ] Bổ sung `locale: AppLocale` vào `LayoutSettings`, `DEFAULT_LAYOUT_SETTINGS` (`en`), `layoutSettingsSlice` (`localeChanged`, `layoutSettingsHydrated`), `layout-settings-storage.ts` và `layout-settings.middleware.ts`
