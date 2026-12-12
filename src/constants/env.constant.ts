@@ -1,19 +1,11 @@
+import { stripTrailingSlashes, toNonEmptyText } from '../lib/string.ts'
+
 const DEFAULT_APP_NAME = 'React Project Base'
 const DEFAULT_API_BASE_URL = '/api/v1'
-const TRAILING_SLASHES_PATTERN = /\/+$/
-
-function readEnvString(value: string | undefined, fallback: string): string {
-  const trimmedValue = value?.trim()
-  return trimmedValue ? trimmedValue : fallback
-}
-
-function normalizeBaseUrl(url: string): string {
-  return url.replace(TRAILING_SLASHES_PATTERN, '')
-}
 
 export const ENV = {
-  APP_NAME: readEnvString(import.meta.env.VITE_APP_NAME, DEFAULT_APP_NAME),
-  API_BASE_URL: normalizeBaseUrl(
-    readEnvString(import.meta.env.VITE_API_BASE_URL, DEFAULT_API_BASE_URL),
+  APP_NAME: toNonEmptyText(import.meta.env.VITE_APP_NAME) ?? DEFAULT_APP_NAME,
+  API_BASE_URL: stripTrailingSlashes(
+    toNonEmptyText(import.meta.env.VITE_API_BASE_URL) ?? DEFAULT_API_BASE_URL,
   ),
 } as const

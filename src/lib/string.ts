@@ -1,3 +1,5 @@
+const TRAILING_SLASHES_PATTERN = /\/+$/
+
 // Chuẩn hóa chuỗi bằng cách bỏ khoảng trắng đầu/cuối; trả về null nếu chuỗi rỗng
 export function toNonEmptyText(value: string | null | undefined): string | null {
   if (value === null || value === undefined) {
@@ -6,6 +8,12 @@ export function toNonEmptyText(value: string | null | undefined): string | null 
 
   const trimmedValue = value.trim()
   return trimmedValue.length > 0 ? trimmedValue : null
+}
+
+// Bỏ dấu gạch chéo dư ở cuối đường dẫn/URL; trả về chuỗi rỗng nếu không có giá trị
+export function stripTrailingSlashes(value: string | null | undefined): string {
+  const nonEmptyValue = toNonEmptyText(value)
+  return nonEmptyValue ? nonEmptyValue.replace(TRAILING_SLASHES_PATTERN, '') : ''
 }
 
 // Chuẩn hóa chuỗi tìm kiếm: bỏ dấu tiếng Việt, chuyển chữ thường và gọn khoảng trắng
