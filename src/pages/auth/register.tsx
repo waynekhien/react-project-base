@@ -1,27 +1,29 @@
 import { LockFilled, MailFilled, UserOutlined } from '@ant-design/icons'
 import { Button, Divider, Form, Input } from 'antd'
 import { Controller } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import GithubAuthButton from '../../components/auth/github-auth-button.tsx'
 import GoogleAuthButton from '../../components/auth/google-auth-button.tsx'
-import {
-  AUTH_REGISTER_COPY,
-  AUTH_REGISTER_FIELD_IDS,
-  AUTH_SOCIAL_COPY,
-} from '../../constants/auth.constant.ts'
-import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
+import { AUTH_REGISTER_FIELD_IDS } from '../../constants/auth.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
+import { ROUTES, ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useRegisterForm } from '../../hooks/auth/use-register-form.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
 
 function RegisterPage() {
-  useDocumentTitle(ROUTE_TITLES.REGISTER)
+  const { t: tCommon } = useTranslation()
+  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const pageTitle = tCommon(ROUTE_TITLE_KEYS.REGISTER)
+
+  useDocumentTitle(pageTitle)
 
   const { control, isSubmitting, onSubmit } = useRegisterForm()
 
   return (
     <section className="w-full">
-      <AuthFormHeader title={ROUTE_TITLES.REGISTER} subtitle={AUTH_REGISTER_COPY.SUBTITLE} />
+      <AuthFormHeader title={pageTitle} subtitle={t('register.subtitle')} />
 
       <form noValidate onSubmit={onSubmit}>
         <Form component={false} layout="vertical" size="large">
@@ -30,7 +32,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={AUTH_REGISTER_COPY.NAME_LABEL}
+                label={t('fields.nameLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.NAME}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -40,7 +42,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.NAME}
                   autoComplete="name"
                   prefix={<UserOutlined className="text-foreground-subtle" />}
-                  placeholder={AUTH_REGISTER_COPY.NAME_PLACEHOLDER}
+                  placeholder={t('fields.namePlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -52,7 +54,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={AUTH_REGISTER_COPY.EMAIL_LABEL}
+                label={t('fields.emailLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.EMAIL}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -64,7 +66,7 @@ function RegisterPage() {
                   inputMode="email"
                   autoComplete="email"
                   prefix={<MailFilled className="text-foreground-subtle" />}
-                  placeholder={AUTH_REGISTER_COPY.EMAIL_PLACEHOLDER}
+                  placeholder={t('fields.emailPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -76,7 +78,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={AUTH_REGISTER_COPY.PASSWORD_LABEL}
+                label={t('fields.passwordLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -86,7 +88,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.PASSWORD}
                   autoComplete="new-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={AUTH_REGISTER_COPY.PASSWORD_PLACEHOLDER}
+                  placeholder={t('fields.passwordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -98,7 +100,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={AUTH_REGISTER_COPY.CONFIRM_PASSWORD_LABEL}
+                label={t('fields.confirmPasswordLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.CONFIRM_PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -108,7 +110,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.CONFIRM_PASSWORD}
                   autoComplete="new-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={AUTH_REGISTER_COPY.CONFIRM_PASSWORD_PLACEHOLDER}
+                  placeholder={t('fields.confirmPasswordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -122,32 +124,24 @@ function RegisterPage() {
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {AUTH_REGISTER_COPY.SUBMIT_BUTTON}
+            {t('register.submitButton')}
           </Button>
         </Form>
       </form>
 
       <Divider plain className="my-5">
-        <span className="text-xs font-medium text-foreground-muted">
-          {AUTH_SOCIAL_COPY.DIVIDER_TEXT}
-        </span>
+        <span className="text-xs font-medium text-foreground-muted">{t('social.divider')}</span>
       </Divider>
 
       <div className="flex flex-col gap-3">
-        <GoogleAuthButton
-          label={AUTH_SOCIAL_COPY.GOOGLE_REGISTER_BUTTON}
-          disabled={isSubmitting}
-        />
-        <GithubAuthButton
-          label={AUTH_SOCIAL_COPY.GITHUB_REGISTER_BUTTON}
-          disabled={isSubmitting}
-        />
+        <GoogleAuthButton label={t('social.googleRegister')} disabled={isSubmitting} />
+        <GithubAuthButton label={t('social.githubRegister')} disabled={isSubmitting} />
       </div>
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
-        {AUTH_REGISTER_COPY.LOGIN_PROMPT}{' '}
+        {t('register.loginPrompt')}{' '}
         <Link to={ROUTES.LOGIN} className="font-semibold text-primary hover:underline">
-          {AUTH_REGISTER_COPY.LOGIN_LINK}
+          {t('register.loginLink')}
         </Link>
       </p>
     </section>

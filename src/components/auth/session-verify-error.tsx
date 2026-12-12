@@ -1,6 +1,7 @@
 import { LogoutOutlined, ReloadOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
-import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import {
   getApiErrorMessage,
   parseApiError,
@@ -28,6 +29,7 @@ function SessionVerifyError({
   onRetry,
   onLogout,
 }: SessionVerifyErrorProps) {
+  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
   const errorCode =
     error !== null
       ? resolveErrorStateCode(error)
@@ -40,12 +42,12 @@ function SessionVerifyError({
       : fallbackStatusCode !== null
         ? fallbackMessage
         : null
-  const subtitle = structuredServerMessage ?? AUTH_SESSION_COPY.VERIFY_FAILED_SUBTITLE
+  const subtitle = structuredServerMessage ?? t('session.verifyFailedSubtitle')
 
   return (
     <ErrorState
       code={errorCode}
-      title={AUTH_SESSION_COPY.VERIFY_FAILED_TITLE}
+      title={t('session.verifyFailedTitle')}
       description={subtitle}
       actions={
         <>
@@ -58,7 +60,7 @@ function SessionVerifyError({
             disabled={isLoggingOut}
             onClick={onRetry}
           >
-            {AUTH_SESSION_COPY.RETRY_BUTTON}
+            {t('session.retryButton')}
           </Button>
           <Button
             htmlType="button"
@@ -68,7 +70,7 @@ function SessionVerifyError({
             disabled={isRetrying}
             onClick={onLogout}
           >
-            {AUTH_SESSION_COPY.LOGOUT_BUTTON}
+            {t('session.logoutButton')}
           </Button>
         </>
       }

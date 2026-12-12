@@ -1,17 +1,19 @@
 import { App } from 'antd'
 import { useCallback } from 'react'
-import { AUTH_SOCIAL_COPY } from '../../constants/auth.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 
 export interface UseGoogleAuthResult {
   handleGoogleAuthClick: () => void
 }
 
 export function useGoogleAuth(): UseGoogleAuthResult {
+  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
   const { message } = App.useApp()
 
   const handleGoogleAuthClick = useCallback(() => {
-    message.info(AUTH_SOCIAL_COPY.GOOGLE_IN_DEVELOPMENT_MESSAGE)
-  }, [message])
+    message.info(t('social.inDevelopment'))
+  }, [message, t])
 
   return { handleGoogleAuthClick }
 }

@@ -3,9 +3,10 @@ import type { QueryObserverResult } from '@tanstack/react-query'
 import { App } from 'antd'
 import axios from 'axios'
 import { useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { HTTP_STATUS } from '../../constants/api.constant.ts'
-import { AUTH_SESSION_COPY } from '../../constants/auth.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
 import { getApiErrorMessage } from '../../lib/api-error.ts'
 import { handleBootstrapRefreshError } from '../../lib/auth-bootstrap.ts'
@@ -47,6 +48,7 @@ export interface UseAuthResult {
 
 // Hook dùng chung quản lý phiên hiện tại, thông tin tài khoản, phân quyền và đăng xuất
 export function useAuth(): UseAuthResult {
+  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
   const { message } = App.useApp()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -60,15 +62,15 @@ export function useAuth(): UseAuthResult {
   const meQuery = useQuery(authMeQueryOptions(isAuthenticated))
   const { mutate: submitLogout, isPending: isLogoutPending } = useLogoutMutation({
     onSuccess: () => {
-      message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
+      message.success(t('session.logoutSuccess'))
     },
     onError: (error) => {
       if (isUnauthorizedLogoutError(error)) {
-        message.success(AUTH_SESSION_COPY.LOGOUT_SUCCESS_MESSAGE)
+        message.success(t('session.logoutSuccess'))
         return
       }
 
-      message.warning(AUTH_SESSION_COPY.LOGOUT_LOCAL_FALLBACK_MESSAGE)
+      message.warning(t('session.logoutLocalFallback'))
     },
     onSettled: () => {
       void navigate(ROUTES.LOGIN, { replace: true })
@@ -76,7 +78,7 @@ export function useAuth(): UseAuthResult {
   })
   const { mutate: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation({
     onSuccess: () => {
-      message.success(AUTH_SESSION_COPY.LOGOUT_ALL_SUCCESS_MESSAGE)
+      message.success(t('session.logoutAllSuccess'))
       void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {
