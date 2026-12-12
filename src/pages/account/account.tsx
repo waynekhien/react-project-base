@@ -2,13 +2,11 @@ import { IdcardFilled, LockFilled, SaveFilled } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components'
 import type { PageContainerProps } from '@ant-design/pro-components'
 import { App, Button } from 'antd'
-import { useState } from 'react'
-import {
-  ACCOUNT_FORM_IDS,
-  ACCOUNT_PAGE_COPY,
-  AccountTabKey,
-} from '../../constants/account.constant.ts'
-import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ACCOUNT_FORM_IDS, AccountTabKey } from '../../constants/account.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
+import { ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useUpdateProfileForm } from '../../hooks/account/use-update-profile-form.ts'
 import { useAuth } from '../../hooks/auth/use-auth.ts'
 import AccountChangePasswordCard from './components/account-change-password-card.tsx'
@@ -17,35 +15,40 @@ import AccountPersonalInfoCard from './components/account-personal-info-card.tsx
 import AccountProfilePhotoCard from './components/account-profile-photo-card.tsx'
 import AccountSessionSecurityCard from './components/account-session-security-card.tsx'
 
-const ACCOUNT_TAB_LIST: NonNullable<PageContainerProps['tabList']> = [
-  {
-    key: AccountTabKey.ACCOUNT,
-    tab: ACCOUNT_PAGE_COPY.TAB_ACCOUNT,
-    icon: <IdcardFilled />,
-  },
-  {
-    key: AccountTabKey.SECURITY,
-    tab: ACCOUNT_PAGE_COPY.TAB_SECURITY,
-    icon: <LockFilled />,
-  },
-]
-
 function isAccountTabKey(value: string): value is AccountTabKey {
   return value === AccountTabKey.ACCOUNT || value === AccountTabKey.SECURITY
 }
 
 function AccountPage() {
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { message } = App.useApp()
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState<AccountTabKey>(AccountTabKey.ACCOUNT)
   const { control, isDirty, isSubmitting, onSubmit, onReset } = useUpdateProfileForm(user)
+
+  const accountTabList = useMemo<NonNullable<PageContainerProps['tabList']>>(
+    () => [
+      {
+        key: AccountTabKey.ACCOUNT,
+        tab: translate('tabs.account'),
+        icon: <IdcardFilled />,
+      },
+      {
+        key: AccountTabKey.SECURITY,
+        tab: translate('tabs.security'),
+        icon: <LockFilled />,
+      },
+    ],
+    [translate],
+  )
 
   if (!user) {
     return null
   }
 
   function notifyInDevelopment(): void {
-    message.info(ACCOUNT_PAGE_COPY.IN_DEVELOPMENT_MESSAGE)
+    message.info(translate('actions.inDevelopment'))
   }
 
   function handleTabChange(nextKey: string): void {
@@ -56,7 +59,7 @@ function AccountPage() {
 
   return (
     <PageContainer
-      title={ROUTE_TITLES.ACCOUNT}
+      title={translateCommon(ROUTE_TITLE_KEYS.ACCOUNT)}
       extra={
         activeTab === AccountTabKey.ACCOUNT ? (
           <div className="flex items-center gap-2">
@@ -65,7 +68,7 @@ function AccountPage() {
               disabled={!isDirty || isSubmitting}
               onClick={onReset}
             >
-              {ACCOUNT_PAGE_COPY.CANCEL_BUTTON}
+              {translate('actions.cancel')}
             </Button>
             <Button
               type="primary"
@@ -75,12 +78,12 @@ function AccountPage() {
               loading={isSubmitting}
               disabled={!isDirty || isSubmitting}
             >
-              {ACCOUNT_PAGE_COPY.SAVE_BUTTON}
+              {translate('actions.save')}
             </Button>
           </div>
         ) : null
       }
-      tabList={ACCOUNT_TAB_LIST}
+      tabList={accountTabList}
       tabActiveKey={activeTab}
       onTabChange={handleTabChange}
     >

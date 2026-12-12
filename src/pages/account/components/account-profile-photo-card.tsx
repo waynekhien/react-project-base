@@ -1,7 +1,8 @@
 import { DeleteFilled, UploadOutlined } from '@ant-design/icons'
 import { ProCard } from '@ant-design/pro-components'
 import { Avatar, Button } from 'antd'
-import { ACCOUNT_PROFILE_PHOTO_COPY } from '../../../constants/account.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { getAvatarInitials } from '../../../lib/avatar.ts'
 import type { UserProfile } from '../../../types/auth.type.ts'
 
@@ -13,16 +14,15 @@ interface AccountProfilePhotoCardProps {
 }
 
 function AccountProfilePhotoCard({ user, onActionClick }: AccountProfilePhotoCardProps) {
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const avatarText = getAvatarInitials(user.name) || getAvatarInitials(user.email)
 
   return (
     <ProCard variant="outlined" className="shadow-sm">
       <div>
-        <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {ACCOUNT_PROFILE_PHOTO_COPY.TITLE}
-        </h2>
+        <h2 className="m-0 text-base font-semibold leading-6 text-heading">{translate('photo.title')}</h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {ACCOUNT_PROFILE_PHOTO_COPY.SUBTITLE}
+          {translate('photo.subtitle')}
         </p>
       </div>
 
@@ -41,10 +41,10 @@ function AccountProfilePhotoCard({ user, onActionClick }: AccountProfilePhotoCar
             icon={<UploadOutlined />}
             onClick={onActionClick}
           >
-            {ACCOUNT_PROFILE_PHOTO_COPY.UPLOAD_BUTTON}
+            {translate('photo.upload')}
           </Button>
           <Button htmlType="button" icon={<DeleteFilled />} onClick={onActionClick}>
-            {ACCOUNT_PROFILE_PHOTO_COPY.REMOVE_BUTTON}
+            {translate('photo.remove')}
           </Button>
         </div>
       </div>

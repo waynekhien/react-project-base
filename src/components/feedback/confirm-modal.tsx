@@ -2,6 +2,7 @@ import { ExclamationCircleFilled, InfoCircleFilled } from '@ant-design/icons'
 import { Modal, theme } from 'antd'
 import type { GlobalToken } from 'antd'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   CONFIRM_MODAL_DEFAULTS,
   ConfirmModalVariant,
@@ -56,17 +57,20 @@ function ConfirmModal({
   subtitle,
   variant = ConfirmModalVariant.WARNING,
   icon,
-  confirmText = CONFIRM_MODAL_DEFAULTS.CONFIRM_TEXT,
-  cancelText = CONFIRM_MODAL_DEFAULTS.CANCEL_TEXT,
+  confirmText,
+  cancelText,
   confirmIcon,
   confirmLoading = false,
   width = CONFIRM_MODAL_DEFAULTS.WIDTH_PX,
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  const { t: translate } = useTranslation()
   const { token } = theme.useToken()
   const iconStyle = getVariantIconStyle(variant, token)
   const isDanger = variant === ConfirmModalVariant.DANGER
+  const resolvedConfirmText = confirmText ?? translate('confirmModal.defaultConfirm')
+  const resolvedCancelText = cancelText ?? translate('confirmModal.defaultCancel')
   const resolvedIcon =
     icon ??
     (variant === ConfirmModalVariant.INFO ? <InfoCircleFilled /> : <ExclamationCircleFilled />)
@@ -95,8 +99,8 @@ function ConfirmModal({
           <span className="text-base font-semibold leading-6 text-heading">{title}</span>
         </div>
       }
-      okText={confirmText}
-      cancelText={cancelText}
+      okText={resolvedConfirmText}
+      cancelText={resolvedCancelText}
       okButtonProps={{
         danger: isDanger,
         icon: confirmIcon,

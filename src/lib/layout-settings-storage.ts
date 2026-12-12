@@ -5,6 +5,7 @@ import {
 import { LayoutMode, NavThemeMode, ToastPlacement } from '../types/layout-settings.type.ts'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
 import { isValidHexColor, normalizeHexColor } from './color.ts'
+import { isAppLocale } from './locale.ts'
 
 const LAYOUT_MODE_VALUES: readonly string[] = Object.values(LayoutMode)
 const NAV_THEME_MODE_VALUES: readonly string[] = Object.values(NavThemeMode)
@@ -51,15 +52,11 @@ export function parseLayoutSettings(rawData: unknown): LayoutSettings {
     toastPlacement: isToastPlacement(rawData.toastPlacement)
       ? rawData.toastPlacement
       : DEFAULT_LAYOUT_SETTINGS.toastPlacement,
+    locale: isAppLocale(rawData.locale) ? rawData.locale : DEFAULT_LAYOUT_SETTINGS.locale,
   }
 }
 
-export function loadLayoutSettings(): LayoutSettings {
-  if (typeof window === 'undefined') {
-    return { ...DEFAULT_LAYOUT_SETTINGS }
-  }
-
-  const storedValue = window.localStorage.getItem(LAYOUT_SETTINGS_STORAGE_KEY)
+export function parseLayoutSettingsJson(storedValue: string | null): LayoutSettings {
   if (storedValue === null) {
     return { ...DEFAULT_LAYOUT_SETTINGS }
   }
@@ -71,6 +68,14 @@ export function loadLayoutSettings(): LayoutSettings {
     console.error('[layout-settings] Failed to parse saved layout settings:', error)
     throw new Error('Failed to parse saved layout settings from localStorage', { cause: error })
   }
+}
+
+export function loadLayoutSettings(): LayoutSettings {
+  if (typeof window === 'undefined') {
+    return { ...DEFAULT_LAYOUT_SETTINGS }
+  }
+
+  return parseLayoutSettingsJson(window.localStorage.getItem(LAYOUT_SETTINGS_STORAGE_KEY))
 }
 
 export function saveLayoutSettings(settings: LayoutSettings): void {

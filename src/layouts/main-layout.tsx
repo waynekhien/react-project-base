@@ -1,9 +1,11 @@
 import { ProLayout } from '@ant-design/pro-components'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import { Suspense, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/common/brand-logo.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
+import LanguageSwitcher from '../components/layout/language-switcher.tsx'
 import MenuSearchDialog from '../components/layout/menu-search-dialog.tsx'
 import MenuSearch from '../components/layout/menu-search.tsx'
 import MenuUserInfo from '../components/layout/menu-user-info.tsx'
@@ -12,9 +14,10 @@ import SidebarBrand from '../components/layout/sidebar-brand.tsx'
 import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.tsx'
 import {
   LAYOUT_CONFIG,
-  LAYOUT_ROUTE_CONFIG,
+  LanguageSwitcherPlacement,
   MenuSearchPlacement,
   MenuUserInfoPlacement,
+  createLayoutRouteConfig,
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
@@ -32,6 +35,7 @@ const MENU_SETTINGS: ProLayoutProps['menu'] = {
 }
 
 function MainLayout() {
+  const { t: translate } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -45,6 +49,7 @@ function MainLayout() {
     () => createLayoutToken(colorPrimary, resolvedNavTheme),
     [colorPrimary, resolvedNavTheme],
   )
+  const layoutRouteConfig = useMemo(() => createLayoutRouteConfig(translate), [translate])
 
   return (
     <ProLayout
@@ -59,7 +64,7 @@ function MainLayout() {
       fixSiderbar={LAYOUT_CONFIG.FIX_SIDERBAR}
       token={layoutToken}
       menu={MENU_SETTINGS}
-      route={LAYOUT_ROUTE_CONFIG}
+      route={layoutRouteConfig}
       location={{ pathname: location.pathname }}
       collapsed={sidebarCollapsed}
       onCollapse={(nextCollapsed) => dispatch(setSidebarCollapsed(nextCollapsed))}
@@ -67,14 +72,28 @@ function MainLayout() {
       avatarProps={{
         render: (_avatarProps, _defaultDom, containerProps) => {
           const isDesktopSide = layoutMode === LayoutMode.SIDE && !containerProps.isMobile
+          const isSiderCollapsed = isDesktopSide && Boolean(containerProps.collapsed)
+
+          if (isDesktopSide) {
+            return (
+              <div className="flex w-full flex-col gap-1.5">
+                <LanguageSwitcher
+                  placement={LanguageSwitcherPlacement.SIDER}
+                  collapsed={isSiderCollapsed}
+                />
+                <MenuUserInfo
+                  placement={MenuUserInfoPlacement.SIDER}
+                  collapsed={isSiderCollapsed}
+                />
+              </div>
+            )
+          }
 
           return (
-            <MenuUserInfo
-              placement={
-                isDesktopSide ? MenuUserInfoPlacement.SIDER : MenuUserInfoPlacement.HEADER
-              }
-              collapsed={isDesktopSide && Boolean(containerProps.collapsed)}
-            />
+            <div className="flex items-center gap-1.5">
+              <LanguageSwitcher placement={LanguageSwitcherPlacement.HEADER} />
+              <MenuUserInfo placement={MenuUserInfoPlacement.HEADER} />
+            </div>
           )
         },
       }}

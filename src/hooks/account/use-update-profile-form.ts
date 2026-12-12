@@ -4,16 +4,19 @@ import type { BaseSyntheticEvent } from 'react'
 import { useCallback, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import {
   DEFAULT_UPDATE_PROFILE_VALUES,
   UPDATE_PROFILE_FORM_FIELDS,
 } from '../../constants/account.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { applyServerFormErrors } from '../../lib/apply-server-form-errors.ts'
 import { toNonEmptyText } from '../../lib/string.ts'
-import { updateProfileSchema } from '../../schemas/auth.schema.ts'
+import { createUpdateProfileSchema } from '../../schemas/auth.schema.ts'
 import type { UpdateProfileFormValues } from '../../schemas/auth.schema.ts'
 import { useUpdateProfileMutation } from '../../services/auth/auth.mutations.ts'
 import type { UpdateProfilePayload, UserProfile } from '../../types/auth.type.ts'
+import { useRevalidateFormOnLocaleChange } from '../common/use-revalidate-form-on-locale-change.ts'
 
 function toUpdateProfileFormValues(user: UserProfile): UpdateProfileFormValues {
   return {
@@ -50,21 +53,26 @@ export interface UseUpdateProfileFormResult {
 export function useUpdateProfileForm(
   user: UserProfile | undefined,
 ): UseUpdateProfileFormResult {
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
   const { message } = App.useApp()
   const { mutate: submitUpdateProfile, isPending } = useUpdateProfileMutation()
+  const updateProfileSchema = useMemo(() => createUpdateProfileSchema(translateValidation), [translateValidation])
 
   const profileFormValues = useMemo<UpdateProfileFormValues | undefined>(
     () => (user ? toUpdateProfileFormValues(user) : undefined),
     [user],
   )
 
-  const { control, handleSubmit, reset, formState, setError } = useForm<UpdateProfileFormValues>({
-    resolver: zodResolver(updateProfileSchema),
-    defaultValues: DEFAULT_UPDATE_PROFILE_VALUES,
-    values: profileFormValues,
-  })
-  const { isDirty, isSubmitting: isFormSubmitting } = formState
+  const { control, handleSubmit, reset, formState, setError, trigger } =
+    useForm<UpdateProfileFormValues>({
+      resolver: zodResolver(updateProfileSchema),
+      defaultValues: DEFAULT_UPDATE_PROFILE_VALUES,
+      values: profileFormValues,
+    })
+  const { isDirty, isSubmitting: isFormSubmitting, errors } = formState
   const isSubmitting = isFormSubmitting || isPending
+
+  useRevalidateFormOnLocaleChange(errors, trigger, UPDATE_PROFILE_FORM_FIELDS)
 
   const submitHandler = useCallback(
     (values: UpdateProfileFormValues) => {

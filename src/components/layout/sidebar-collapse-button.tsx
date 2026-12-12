@@ -1,6 +1,7 @@
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
 import type { MouseEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface SidebarCollapseButtonProps {
   collapsed: boolean
@@ -8,7 +9,8 @@ interface SidebarCollapseButtonProps {
 }
 
 function SidebarCollapseButton({ collapsed, onToggle }: SidebarCollapseButtonProps) {
-  const actionLabel = collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'
+  const { t: translate } = useTranslation()
+  const actionLabel = collapsed ? translate('sidebar.expand') : translate('sidebar.collapse')
 
   function handleClick(event: MouseEvent<HTMLElement>) {
     event.stopPropagation()

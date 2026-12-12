@@ -1,0 +1,86 @@
+{
+  "actions": {
+    "resetDefaults": "Reset to defaults",
+    "resetSuccess": "Appearance settings have been restored to defaults."
+  },
+  "appearance": {
+    "title": "Appearance & Colors",
+    "subtitle": "Customize light/dark mode and accent color across the entire application."
+  },
+  "navTheme": {
+    "title": "Display mode",
+    "subtitle": "Switch between light mode, dark mode, or sync automatically with your device.",
+    "options": {
+      "light": {
+        "label": "Light",
+        "description": "Crisp light surface ideal for daytime"
+      },
+      "realDark": {
+        "label": "Dark",
+        "description": "Comfortable dark surface for extended sessions"
+      },
+      "system": {
+        "label": "System",
+        "description": "Follows your device preference automatically"
+      }
+    }
+  },
+  "primaryColor": {
+    "title": "Accent color",
+    "subtitle": "Applied to buttons, links, and active navigation items.",
+    "activeLabel": "Active color",
+    "customLabel": "Custom",
+    "selectAriaLabel": "Select accent color {{color}}",
+    "presets": {
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "purple": "Purple",
+      "cyan": "Cyan",
+      "green": "Green",
+      "orange": "Orange",
+      "red": "Red",
+      "pink": "Pink"
+    }
+  },
+  "layoutMode": {
+    "title": "Layout structure",
+    "subtitle": "Choose the navigation structure that best matches your workflow.",
+    "desktopOnlyBadge": "Applies on large screens",
+    "options": {
+      "mix": {
+        "label": "Combined (Mix)",
+        "description": "Top header bar paired with left vertical menu"
+      },
+      "side": {
+        "label": "Sidebar (Side)",
+        "description": "Full-height vertical menu on the left side"
+      }
+    }
+  },
+  "language": {
+    "title": "Language",
+    "subtitle": "Choose the display language for the interface and server responses.",
+    "options": {
+      "en": {
+        "description": "Default international interface"
+      },
+      "vi": {
+        "description": "Vietnamese interface"
+      }
+    }
+  },
+  "toastPlacement": {
+    "title": "Notification position",
+    "subtitle": "Choose which corner of the screen displays quick toast notifications.",
+    "previewButton": "Preview",
+    "previewMessage": "Notification displays at: {{placement}}",
+    "options": {
+      "topLeft": "Top left",
+      "top": "Top center",
+      "topRight": "Top right",
+      "bottomLeft": "Bottom left",
+      "bottom": "Bottom center",
+      "bottomRight": "Bottom right"
+    }
+  }
+}

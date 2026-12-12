@@ -2,11 +2,11 @@ import { SearchOutlined } from '@ant-design/icons'
 import { Input, Modal } from 'antd'
 import type { InputRef } from 'antd'
 import { useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import {
   MENU_SEARCH_DIALOG_CONFIG,
-  MENU_SEARCH_DIALOG_COPY,
-  MENU_SEARCH_ITEMS,
+  MENU_SEARCH_ITEM_CONFIGS,
 } from '../../constants/layout.constant.ts'
 import { cn } from '../../lib/cn.ts'
 import { filterBySearchQuery } from '../../lib/string.ts'
@@ -18,20 +18,34 @@ interface MenuSearchDialogProps {
 }
 
 function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
+  const { t: translate } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const inputRef = useRef<InputRef>(null)
   const [keyword, setKeyword] = useState('')
 
+  const searchItems = useMemo(
+    () =>
+      MENU_SEARCH_ITEM_CONFIGS.map((item) => ({
+        path: item.path,
+        icon: item.icon,
+        title: translate(item.titleKey),
+        description: translate(item.descriptionKey),
+        category: translate('search.categoryPage'),
+        keywords: translate(item.keywordsKey).split(','),
+      })),
+    [translate],
+  )
+
   const filteredItems = useMemo(
     () =>
-      filterBySearchQuery(MENU_SEARCH_ITEMS, keyword, (item) => [
+      filterBySearchQuery(searchItems, keyword, (item) => [
         item.title,
         item.description,
         item.category,
         ...item.keywords,
       ]),
-    [keyword],
+    [keyword, searchItems],
   )
 
   function handleAfterOpenChange(isOpen: boolean): void {
@@ -74,8 +88,8 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
           variant="borderless"
           allowClear
           value={keyword}
-          placeholder={MENU_SEARCH_DIALOG_COPY.INPUT_PLACEHOLDER}
-          aria-label={MENU_SEARCH_DIALOG_COPY.INPUT_PLACEHOLDER}
+          placeholder={translate('search.dialogPlaceholder')}
+          aria-label={translate('search.dialogPlaceholder')}
           prefix={<SearchOutlined className="mr-1 text-lg text-foreground-subtle" />}
           className="outline-0 outline-none focus-within:outline-none"
           onChange={(event) => setKeyword(event.target.value)}
@@ -83,11 +97,11 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
 
         <button
           type="button"
-          aria-label={MENU_SEARCH_DIALOG_COPY.CLOSE_ARIA_LABEL}
+          aria-label={translate('search.closeAriaLabel')}
           onClick={handleClose}
           className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 font-mono text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
         >
-          {MENU_SEARCH_DIALOG_COPY.CLOSE_KEY_LABEL}
+          {translate('search.closeKey')}
         </button>
       </div>
 
@@ -97,7 +111,7 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
         ) : (
           <div className="space-y-1">
             <div className="px-2.5 pt-0.5 pb-1.5 text-[11px] font-semibold tracking-wider text-foreground-subtle uppercase">
-              {MENU_SEARCH_DIALOG_COPY.SECTION_LABEL}
+              {translate('search.sectionPages')}
             </div>
 
             {filteredItems.map((item) => (

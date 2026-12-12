@@ -1,15 +1,17 @@
 import { ArrowLeftOutlined, MailFilled } from '@ant-design/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Form, Input } from 'antd'
+import { useMemo } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import type { Path } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import {
-  AUTH_FORGOT_PASSWORD_COPY,
-  AUTH_FORGOT_PASSWORD_FIELD_IDS,
-} from '../../constants/auth.constant.ts'
-import { ROUTES, ROUTE_TITLES } from '../../constants/routes.constant.ts'
+import { AUTH_FORGOT_PASSWORD_FIELD_IDS } from '../../constants/auth.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
+import { ROUTES, ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
-import { forgotPasswordSchema } from '../../schemas/auth.schema.ts'
+import { useRevalidateFormOnLocaleChange } from '../../hooks/common/use-revalidate-form-on-locale-change.ts'
+import { createForgotPasswordSchema } from '../../schemas/auth.schema.ts'
 import type { ForgotPasswordFormValues } from '../../schemas/auth.schema.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
 
@@ -17,14 +19,28 @@ const DEFAULT_FORGOT_PASSWORD_VALUES: ForgotPasswordFormValues = {
   email: '',
 }
 
-function ForgotPasswordPage() {
-  useDocumentTitle(ROUTE_TITLES.FORGOT_PASSWORD)
+const FORGOT_PASSWORD_FIELDS: readonly Path<ForgotPasswordFormValues>[] = ['email']
 
-  const { control, handleSubmit, formState } = useForm<ForgotPasswordFormValues>({
+function ForgotPasswordPage() {
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const pageTitle = translateCommon(ROUTE_TITLE_KEYS.FORGOT_PASSWORD)
+
+  useDocumentTitle(pageTitle)
+
+  const forgotPasswordSchema = useMemo(
+    () => createForgotPasswordSchema(translateValidation),
+    [translateValidation],
+  )
+
+  const { control, handleSubmit, formState, trigger } = useForm<ForgotPasswordFormValues>({
     resolver: zodResolver(forgotPasswordSchema),
     defaultValues: DEFAULT_FORGOT_PASSWORD_VALUES,
   })
-  const { isSubmitting } = formState
+  const { isSubmitting, errors } = formState
+
+  useRevalidateFormOnLocaleChange(errors, trigger, FORGOT_PASSWORD_FIELDS)
 
   function handleForgotPasswordSubmit(): void {
     // Tích hợp gọi API quên mật khẩu ở bước tiếp theo
@@ -32,10 +48,7 @@ function ForgotPasswordPage() {
 
   return (
     <section className="w-full">
-      <AuthFormHeader
-        title={ROUTE_TITLES.FORGOT_PASSWORD}
-        subtitle={AUTH_FORGOT_PASSWORD_COPY.SUBTITLE}
-      />
+      <AuthFormHeader title={pageTitle} subtitle={translate('forgotPassword.subtitle')} />
 
       <form noValidate onSubmit={handleSubmit(handleForgotPasswordSubmit)}>
         <Form component={false} layout="vertical" size="large">
@@ -44,7 +57,7 @@ function ForgotPasswordPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={AUTH_FORGOT_PASSWORD_COPY.EMAIL_LABEL}
+                label={translate('fields.emailLabel')}
                 htmlFor={AUTH_FORGOT_PASSWORD_FIELD_IDS.EMAIL}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -56,7 +69,7 @@ function ForgotPasswordPage() {
                   inputMode="email"
                   autoComplete="email"
                   prefix={<MailFilled className="text-foreground-subtle" />}
-                  placeholder={AUTH_FORGOT_PASSWORD_COPY.EMAIL_PLACEHOLDER}
+                  placeholder={translate('fields.emailPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -70,7 +83,7 @@ function ForgotPasswordPage() {
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {AUTH_FORGOT_PASSWORD_COPY.SUBMIT_BUTTON}
+            {translate('forgotPassword.submitButton')}
           </Button>
         </Form>
       </form>
@@ -81,7 +94,7 @@ function ForgotPasswordPage() {
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeftOutlined />
-          <span>{AUTH_FORGOT_PASSWORD_COPY.BACK_TO_LOGIN_LINK}</span>
+          <span>{translate('forgotPassword.backToLoginLink')}</span>
         </Link>
       </div>
     </section>

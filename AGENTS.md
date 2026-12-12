@@ -197,7 +197,8 @@ const basePath = isChildren ? postPath : postPath.slice(0, -1)
 - Tên React component bên trong file vẫn đặt theo `PascalCase` (ví dụ `function UserCard()` trong `user-card.tsx`), custom hook đặt theo `camelCase` bắt đầu bằng `use` (ví dụ `useAuth` trong `use-auth.ts`).
 - **File đặt đúng thư mục đúng chức năng** (tạo mới khi dự án cần, không để lẫn lộn):
   - `src/styles/`: CSS toàn cục và cấu hình semantic design tokens (`tokens.css`).
-  - `src/providers/`: toàn bộ các Provider bọc ứng dụng (ví dụ `antd.tsx`, `react-query.tsx`, `redux.tsx`, `router.tsx`). **Không viết cấu hình Provider trực tiếp trong `src/main.tsx` hay `src/app.tsx`** — mỗi Provider tách thành 1 file riêng theo `kebab-case` (`rfce`, `export default`) trong `src/providers/` rồi bọc ở entry point.
+  - `src/providers/`: toàn bộ các Provider bọc ứng dụng (ví dụ `antd.tsx`, `i18n.tsx`, `react-query.tsx`, `redux.tsx`, `router.tsx`). **Không viết cấu hình Provider trực tiếp trong `src/main.tsx` hay `src/app.tsx`** — mỗi Provider tách thành 1 file riêng theo `kebab-case` (`rfce`, `export default`) trong `src/providers/` rồi bọc ở entry point.
+  - `src/locales/`: bộ từ điển đa ngôn ngữ JSON (`en/*.json`, `vi/*.json`) đồng bộ 1-1 theo từng namespace.
   - `src/store/`: cấu hình Redux Toolkit (`index.ts`, `hooks.ts`, `slices/*.slice.ts`).
   - `src/layouts/`: các khung bố cục dùng chung (ví dụ `cms-layout.tsx`, `auth-layout.tsx`).
   - `src/pages/`: các trang (route-level views), **tổ chức theo thư mục từng phân hệ/route và đặt tên file khớp đường dẫn (không thêm hậu tố `-page`)**. Trang chính và các trang con liên quan đặt chung trong cùng thư mục của phân hệ đó:
@@ -264,4 +265,5 @@ export default AntdProvider
 - **Redux Toolkit + React-Redux (Global Client/UI State):** [.agents/rules/redux.md](./.agents/rules/redux.md)
 - **React Hook Form + Zod v4 + Ant Design (Form & Validation):** [.agents/rules/react-hook-form-zod.md](./.agents/rules/react-hook-form-zod.md)
 - **Date & Time Handling (Constants & Centralized Dayjs):** [.agents/rules/date-time.md](./.agents/rules/date-time.md) — *Bắt buộc cấu hình mọi định dạng thời gian tại `src/constants/date.constant.ts` và chỉ dùng helper từ `src/lib/date.ts`, cấm import/khởi tạo `dayjs` trực tiếp ở các file khác.*
+- **Internationalization (i18n — `i18next` + `react-i18next`):** [.agents/rules/i18n.md](./.agents/rules/i18n.md) — *Bắt buộc đưa toàn bộ chuỗi hiển thị vào `src/locales/{en,vi}/`, dùng alias tường minh `const { t: translate } = useTranslation(...)` (cấm viết tắt `t`), dùng Zod schema factory và đồng bộ `Accept-Language`.*
 

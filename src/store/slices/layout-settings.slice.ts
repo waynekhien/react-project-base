@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import type { AppLocale } from '../../constants/i18n.constant.ts'
 import { DEFAULT_LAYOUT_SETTINGS } from '../../constants/layout-settings.constant.ts'
 import { isValidHexColor, normalizeHexColor } from '../../lib/color.ts'
 import type {
@@ -31,7 +32,14 @@ const layoutSettingsSlice = createSlice({
     toastPlacementChanged: (state, action: PayloadAction<ToastPlacement>) => {
       state.toastPlacement = action.payload
     },
-    layoutSettingsReset: () => ({ ...DEFAULT_LAYOUT_SETTINGS }),
+    localeChanged: (state, action: PayloadAction<AppLocale>) => {
+      state.locale = action.payload
+    },
+    layoutSettingsHydrated: (_state, action: PayloadAction<LayoutSettings>) => action.payload,
+    layoutSettingsReset: (state) => ({
+      ...DEFAULT_LAYOUT_SETTINGS,
+      locale: state.locale,
+    }),
   },
 })
 
@@ -40,6 +48,8 @@ export const {
   navThemeChanged,
   colorPrimaryChanged,
   toastPlacementChanged,
+  localeChanged,
+  layoutSettingsHydrated,
   layoutSettingsReset,
 } = layoutSettingsSlice.actions
 

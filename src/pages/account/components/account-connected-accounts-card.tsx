@@ -1,10 +1,9 @@
 import { ProCard } from '@ant-design/pro-components'
 import { Button } from 'antd'
+import { useTranslation } from 'react-i18next'
 import SocialProviderIcon from '../../../components/common/social-provider-icon.tsx'
-import {
-  ACCOUNT_CONNECTED_COPY,
-  CONNECTED_ACCOUNT_ITEMS,
-} from '../../../constants/account.constant.ts'
+import { CONNECTED_ACCOUNT_ITEMS } from '../../../constants/account.constant.ts'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { cn } from '../../../lib/cn.ts'
 
 interface AccountConnectedAccountsCardProps {
@@ -16,14 +15,16 @@ function AccountConnectedAccountsCard({
   onActionClick,
   className,
 }: AccountConnectedAccountsCardProps) {
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+
   return (
     <ProCard variant="outlined" className={cn('shadow-sm', className)}>
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {ACCOUNT_CONNECTED_COPY.TITLE}
+          {translate('connected.title')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {ACCOUNT_CONNECTED_COPY.SUBTITLE}
+          {translate('connected.subtitle')}
         </p>
       </div>
 
@@ -46,13 +47,13 @@ function AccountConnectedAccountsCard({
                   {provider.name}
                 </p>
                 <p className="m-0 truncate text-xs leading-4 text-foreground-muted">
-                  {provider.statusText}
+                  {translate('connected.notConnected')}
                 </p>
               </div>
             </div>
 
             <Button htmlType="button" size="small" onClick={onActionClick}>
-              {ACCOUNT_CONNECTED_COPY.CONNECT_BUTTON}
+              {translate('connected.connect')}
             </Button>
           </div>
         ))}

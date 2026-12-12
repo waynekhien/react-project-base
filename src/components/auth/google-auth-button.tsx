@@ -1,4 +1,6 @@
-import { AUTH_SOCIAL_COPY, AUTH_SOCIAL_ICONS } from '../../constants/auth.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { AUTH_SOCIAL_ICONS } from '../../constants/auth.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { useGoogleAuth } from '../../hooks/auth/use-google-auth.ts'
 import SocialAuthButton from './social-auth-button.tsx'
 
@@ -10,17 +12,18 @@ interface GoogleAuthButtonProps {
 }
 
 function GoogleAuthButton({
-  label = AUTH_SOCIAL_COPY.GOOGLE_LOGIN_BUTTON,
+  label,
   disabled = false,
   onClick,
   className,
 }: GoogleAuthButtonProps) {
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const { handleGoogleAuthClick } = useGoogleAuth()
 
   return (
     <SocialAuthButton
       iconSrc={AUTH_SOCIAL_ICONS.GOOGLE}
-      label={label}
+      label={label ?? translate('social.googleLogin')}
       disabled={disabled}
       onClick={onClick ?? handleGoogleAuthClick}
       className={className}

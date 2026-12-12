@@ -1,14 +1,14 @@
 import { CheckOutlined } from '@ant-design/icons'
-import {
-  NAV_THEME_OPTIONS,
-  SETTINGS_PAGE_COPY,
-} from '../../../constants/layout-settings.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
+import { NAV_THEME_OPTIONS } from '../../../constants/layout-settings.constant.ts'
 import { cn } from '../../../lib/cn.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { navThemeChanged } from '../../../store/slices/layout-settings.slice.ts'
 import NavThemePreview from './nav-theme-preview.tsx'
 
 function NavThemeSelector() {
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const navTheme = useAppSelector((state) => state.layoutSettings.navTheme)
 
@@ -16,10 +16,10 @@ function NavThemeSelector() {
     <div className="flex flex-col gap-3.5">
       <div>
         <h3 className="m-0 text-sm font-semibold leading-5 text-heading">
-          {SETTINGS_PAGE_COPY.NAV_THEME_TITLE}
+          {translate('navTheme.title')}
         </h3>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {SETTINGS_PAGE_COPY.NAV_THEME_SUBTITLE}
+          {translate('navTheme.subtitle')}
         </p>
       </div>
 
@@ -50,10 +50,10 @@ function NavThemeSelector() {
 
               <div className="min-w-0">
                 <span className="block text-sm font-semibold leading-5 text-heading">
-                  {option.label}
+                  {translate(option.labelKey)}
                 </span>
                 <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-                  {option.description}
+                  {translate(option.descriptionKey)}
                 </p>
               </div>
             </div>

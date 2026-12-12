@@ -1,0 +1,56 @@
+{
+  "tabs": {
+    "account": "Tài khoản",
+    "security": "Bảo mật"
+  },
+  "actions": {
+    "cancel": "Hủy",
+    "save": "Lưu thay đổi",
+    "inDevelopment": "Chức năng đang trong quá trình phát triển"
+  },
+  "photo": {
+    "title": "Ảnh đại diện",
+    "subtitle": "JPG, PNG hoặc GIF, tối đa 2 MB.",
+    "upload": "Tải lên",
+    "remove": "Xóa"
+  },
+  "connected": {
+    "title": "Tài khoản liên kết",
+    "subtitle": "Kết nối tài khoản bên thứ ba để đăng nhập nhanh hơn.",
+    "notConnected": "Chưa liên kết",
+    "connect": "Liên kết"
+  },
+  "personalInfo": {
+    "title": "Thông tin cá nhân",
+    "subtitle": "Thông tin hiển thị trên toàn hệ thống và hồ sơ của bạn.",
+    "nameLabel": "Họ và tên",
+    "namePlaceholder": "Nguyễn Văn A",
+    "emailLabel": "Địa chỉ email",
+    "phoneLabel": "Số điện thoại",
+    "phonePlaceholder": "0912 345 678",
+    "genderLabel": "Giới tính",
+    "genderPlaceholder": "Chọn giới tính",
+    "dateOfBirthLabel": "Ngày sinh",
+    "dateOfBirthPlaceholder": "Chọn ngày sinh",
+    "descriptionLabel": "Giới thiệu",
+    "descriptionPlaceholder": "Viết vài dòng giới thiệu ngắn về bản thân..."
+  },
+  "security": {
+    "changePasswordTitle": "Đổi mật khẩu",
+    "changePasswordSubtitle": "Sử dụng mật khẩu mạnh để bảo vệ tài khoản của bạn.",
+    "currentPasswordLabel": "Mật khẩu hiện tại",
+    "currentPasswordPlaceholder": "Nhập mật khẩu hiện tại",
+    "newPasswordLabel": "Mật khẩu mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "confirmPasswordLabel": "Xác nhận mật khẩu mới",
+    "confirmPasswordPlaceholder": "Nhập lại mật khẩu mới",
+    "passwordNotice": "Sau khi đổi mật khẩu, toàn bộ các thiết bị đang đăng nhập sẽ được đăng xuất để đảm bảo an toàn.",
+    "changePasswordButton": "Cập nhật mật khẩu",
+    "changePasswordSuccess": "Đổi mật khẩu thành công. Vui lòng đăng nhập lại.",
+    "sessionsTitle": "Quản lý phiên đăng nhập",
+    "sessionsSubtitle": "Kiểm soát và thu hồi quyền truy cập trên các thiết bị khác.",
+    "logoutAllButton": "Đăng xuất mọi thiết bị",
+    "logoutAllConfirmTitle": "Đăng xuất khỏi mọi thiết bị?",
+    "logoutAllConfirmSubtitle": "Bạn sẽ bị đăng xuất khỏi tất cả thiết bị, bao gồm cả thiết bị hiện tại."
+  }
+}

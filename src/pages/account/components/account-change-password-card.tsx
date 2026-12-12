@@ -2,25 +2,26 @@ import { LockFilled } from '@ant-design/icons'
 import { ProCard } from '@ant-design/pro-components'
 import { Button, Form, Input } from 'antd'
 import { Controller } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import {
   ACCOUNT_CHANGE_PASSWORD_FIELD_IDS,
   ACCOUNT_FORM_IDS,
-  ACCOUNT_PAGE_COPY,
-  ACCOUNT_SECURITY_COPY,
 } from '../../../constants/account.constant.ts'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { useChangePasswordForm } from '../../../hooks/account/use-change-password-form.ts'
 
 function AccountChangePasswordCard() {
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { control, isDirty, isSubmitting, onSubmit, onReset } = useChangePasswordForm()
 
   return (
     <ProCard variant="outlined" className="h-full shadow-sm">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {ACCOUNT_SECURITY_COPY.CHANGE_PASSWORD_TITLE}
+          {translate('security.changePasswordTitle')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {ACCOUNT_SECURITY_COPY.CHANGE_PASSWORD_SUBTITLE}
+          {translate('security.changePasswordSubtitle')}
         </p>
       </div>
 
@@ -36,7 +37,7 @@ function AccountChangePasswordCard() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={ACCOUNT_SECURITY_COPY.CURRENT_PASSWORD_LABEL}
+                label={translate('security.currentPasswordLabel')}
                 htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -46,7 +47,7 @@ function AccountChangePasswordCard() {
                   id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
                   autoComplete="current-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={ACCOUNT_SECURITY_COPY.CURRENT_PASSWORD_PLACEHOLDER}
+                  placeholder={translate('security.currentPasswordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -59,7 +60,7 @@ function AccountChangePasswordCard() {
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_SECURITY_COPY.NEW_PASSWORD_LABEL}
+                  label={translate('security.newPasswordLabel')}
                   htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.NEW_PASSWORD}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -69,7 +70,7 @@ function AccountChangePasswordCard() {
                     id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.NEW_PASSWORD}
                     autoComplete="new-password"
                     prefix={<LockFilled className="text-foreground-subtle" />}
-                    placeholder={ACCOUNT_SECURITY_COPY.NEW_PASSWORD_PLACEHOLDER}
+                    placeholder={translate('security.newPasswordPlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -81,7 +82,7 @@ function AccountChangePasswordCard() {
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_SECURITY_COPY.CONFIRM_PASSWORD_LABEL}
+                  label={translate('security.confirmPasswordLabel')}
                   htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CONFIRM_NEW_PASSWORD}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -91,7 +92,7 @@ function AccountChangePasswordCard() {
                     id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CONFIRM_NEW_PASSWORD}
                     autoComplete="new-password"
                     prefix={<LockFilled className="text-foreground-subtle" />}
-                    placeholder={ACCOUNT_SECURITY_COPY.CONFIRM_PASSWORD_PLACEHOLDER}
+                    placeholder={translate('security.confirmPasswordPlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -100,7 +101,7 @@ function AccountChangePasswordCard() {
           </div>
 
           <p className="mt-1 mb-5 text-xs leading-4 text-foreground-muted">
-            {ACCOUNT_SECURITY_COPY.PASSWORD_NOTICE}
+            {translate('security.passwordNotice')}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -111,14 +112,14 @@ function AccountChangePasswordCard() {
               loading={isSubmitting}
               disabled={isSubmitting}
             >
-              {ACCOUNT_SECURITY_COPY.CHANGE_PASSWORD_BUTTON}
+              {translate('security.changePasswordButton')}
             </Button>
             <Button
               htmlType="button"
               disabled={!isDirty || isSubmitting}
               onClick={onReset}
             >
-              {ACCOUNT_PAGE_COPY.CANCEL_BUTTON}
+              {translate('actions.cancel')}
             </Button>
           </div>
         </Form>

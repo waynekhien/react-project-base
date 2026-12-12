@@ -1,5 +1,6 @@
 import { LayoutMode, NavThemeMode, ToastPlacement } from '../types/layout-settings.type.ts'
 import type { LayoutSettings } from '../types/layout-settings.type.ts'
+import { DEFAULT_LOCALE } from './i18n.constant.ts'
 
 export const LAYOUT_SETTINGS_STORAGE_KEY = 'app:layout-settings'
 
@@ -25,100 +26,139 @@ export const DEFAULT_LAYOUT_SETTINGS: LayoutSettings = {
   navTheme: NavThemeMode.LIGHT,
   colorPrimary: DEFAULT_PRIMARY_COLOR,
   toastPlacement: DEFAULT_TOAST_PLACEMENT,
+  locale: DEFAULT_LOCALE,
 }
 
+export const PrimaryColorLabelKey = {
+  BLUE: 'primaryColor.presets.blue',
+  INDIGO: 'primaryColor.presets.indigo',
+  PURPLE: 'primaryColor.presets.purple',
+  CYAN: 'primaryColor.presets.cyan',
+  GREEN: 'primaryColor.presets.green',
+  ORANGE: 'primaryColor.presets.orange',
+  RED: 'primaryColor.presets.red',
+  PINK: 'primaryColor.presets.pink',
+} as const
+
+export type PrimaryColorLabelKey =
+  (typeof PrimaryColorLabelKey)[keyof typeof PrimaryColorLabelKey]
+
 export interface ColorPresetOption {
-  label: string
+  labelKey: PrimaryColorLabelKey
   value: PrimaryColorPreset
 }
 
-export const PRIMARY_COLOR_PRESETS: ColorPresetOption[] = [
-  { label: 'Xanh dương', value: PRIMARY_COLORS.BLUE },
-  { label: 'Chàm', value: PRIMARY_COLORS.INDIGO },
-  { label: 'Tím', value: PRIMARY_COLORS.PURPLE },
-  { label: 'Xanh ngọc', value: PRIMARY_COLORS.CYAN },
-  { label: 'Xanh lá', value: PRIMARY_COLORS.GREEN },
-  { label: 'Cam', value: PRIMARY_COLORS.ORANGE },
-  { label: 'Đỏ', value: PRIMARY_COLORS.RED },
-  { label: 'Hồng', value: PRIMARY_COLORS.PINK },
+export const PRIMARY_COLOR_PRESETS: readonly ColorPresetOption[] = [
+  { labelKey: PrimaryColorLabelKey.BLUE, value: PRIMARY_COLORS.BLUE },
+  { labelKey: PrimaryColorLabelKey.INDIGO, value: PRIMARY_COLORS.INDIGO },
+  { labelKey: PrimaryColorLabelKey.PURPLE, value: PRIMARY_COLORS.PURPLE },
+  { labelKey: PrimaryColorLabelKey.CYAN, value: PRIMARY_COLORS.CYAN },
+  { labelKey: PrimaryColorLabelKey.GREEN, value: PRIMARY_COLORS.GREEN },
+  { labelKey: PrimaryColorLabelKey.ORANGE, value: PRIMARY_COLORS.ORANGE },
+  { labelKey: PrimaryColorLabelKey.RED, value: PRIMARY_COLORS.RED },
+  { labelKey: PrimaryColorLabelKey.PINK, value: PRIMARY_COLORS.PINK },
 ]
+
+export const LayoutModeLabelKey = {
+  MIX: 'layoutMode.options.mix.label',
+  SIDE: 'layoutMode.options.side.label',
+} as const
+
+export type LayoutModeLabelKey = (typeof LayoutModeLabelKey)[keyof typeof LayoutModeLabelKey]
+
+export const LayoutModeDescriptionKey = {
+  MIX: 'layoutMode.options.mix.description',
+  SIDE: 'layoutMode.options.side.description',
+} as const
+
+export type LayoutModeDescriptionKey =
+  (typeof LayoutModeDescriptionKey)[keyof typeof LayoutModeDescriptionKey]
 
 export interface LayoutModeOption {
   value: LayoutMode
-  label: string
-  description: string
+  labelKey: LayoutModeLabelKey
+  descriptionKey: LayoutModeDescriptionKey
 }
 
-export const LAYOUT_MODE_OPTIONS: LayoutModeOption[] = [
+export const LAYOUT_MODE_OPTIONS: readonly LayoutModeOption[] = [
   {
     value: LayoutMode.MIX,
-    label: 'Kết hợp (Mix)',
-    description: 'Thanh đầu trang cùng menu dọc bên trái',
+    labelKey: LayoutModeLabelKey.MIX,
+    descriptionKey: LayoutModeDescriptionKey.MIX,
   },
   {
     value: LayoutMode.SIDE,
-    label: 'Thanh bên (Side)',
-    description: 'Menu dọc toàn chiều cao ở cạnh trái',
+    labelKey: LayoutModeLabelKey.SIDE,
+    descriptionKey: LayoutModeDescriptionKey.SIDE,
   },
 ]
+
+export const NavThemeLabelKey = {
+  LIGHT: 'navTheme.options.light.label',
+  REAL_DARK: 'navTheme.options.realDark.label',
+  SYSTEM: 'navTheme.options.system.label',
+} as const
+
+export type NavThemeLabelKey = (typeof NavThemeLabelKey)[keyof typeof NavThemeLabelKey]
+
+export const NavThemeDescriptionKey = {
+  LIGHT: 'navTheme.options.light.description',
+  REAL_DARK: 'navTheme.options.realDark.description',
+  SYSTEM: 'navTheme.options.system.description',
+} as const
+
+export type NavThemeDescriptionKey =
+  (typeof NavThemeDescriptionKey)[keyof typeof NavThemeDescriptionKey]
 
 export interface NavThemeOption {
   value: NavThemeMode
-  label: string
-  description: string
+  labelKey: NavThemeLabelKey
+  descriptionKey: NavThemeDescriptionKey
 }
 
-export const NAV_THEME_OPTIONS: NavThemeOption[] = [
+export const NAV_THEME_OPTIONS: readonly NavThemeOption[] = [
   {
     value: NavThemeMode.LIGHT,
-    label: 'Sáng',
-    description: 'Nền sáng rõ nét cho ban ngày',
+    labelKey: NavThemeLabelKey.LIGHT,
+    descriptionKey: NavThemeDescriptionKey.LIGHT,
   },
   {
     value: NavThemeMode.REAL_DARK,
-    label: 'Tối',
-    description: 'Nền tối dịu mắt khi làm việc lâu',
+    labelKey: NavThemeLabelKey.REAL_DARK,
+    descriptionKey: NavThemeDescriptionKey.REAL_DARK,
   },
   {
     value: NavThemeMode.SYSTEM,
-    label: 'Hệ thống',
-    description: 'Tự động theo cài đặt thiết bị',
+    labelKey: NavThemeLabelKey.SYSTEM,
+    descriptionKey: NavThemeDescriptionKey.SYSTEM,
   },
 ]
 
+export const ToastPlacementLabelKey = {
+  TOP_LEFT: 'toastPlacement.options.topLeft',
+  TOP: 'toastPlacement.options.top',
+  TOP_RIGHT: 'toastPlacement.options.topRight',
+  BOTTOM_LEFT: 'toastPlacement.options.bottomLeft',
+  BOTTOM: 'toastPlacement.options.bottom',
+  BOTTOM_RIGHT: 'toastPlacement.options.bottomRight',
+} as const
+
+export type ToastPlacementLabelKey =
+  (typeof ToastPlacementLabelKey)[keyof typeof ToastPlacementLabelKey]
+
 export interface ToastPlacementOption {
   value: ToastPlacement
-  label: string
+  labelKey: ToastPlacementLabelKey
 }
 
-export const TOAST_PLACEMENT_OPTIONS: ToastPlacementOption[] = [
-  { value: ToastPlacement.TOP_LEFT, label: 'Trên trái' },
-  { value: ToastPlacement.TOP, label: 'Trên giữa' },
-  { value: ToastPlacement.TOP_RIGHT, label: 'Trên phải' },
-  { value: ToastPlacement.BOTTOM_LEFT, label: 'Dưới trái' },
-  { value: ToastPlacement.BOTTOM, label: 'Dưới giữa' },
-  { value: ToastPlacement.BOTTOM_RIGHT, label: 'Dưới phải' },
+export const TOAST_PLACEMENT_OPTIONS: readonly ToastPlacementOption[] = [
+  { value: ToastPlacement.TOP_LEFT, labelKey: ToastPlacementLabelKey.TOP_LEFT },
+  { value: ToastPlacement.TOP, labelKey: ToastPlacementLabelKey.TOP },
+  { value: ToastPlacement.TOP_RIGHT, labelKey: ToastPlacementLabelKey.TOP_RIGHT },
+  { value: ToastPlacement.BOTTOM_LEFT, labelKey: ToastPlacementLabelKey.BOTTOM_LEFT },
+  { value: ToastPlacement.BOTTOM, labelKey: ToastPlacementLabelKey.BOTTOM },
+  { value: ToastPlacement.BOTTOM_RIGHT, labelKey: ToastPlacementLabelKey.BOTTOM_RIGHT },
 ]
-
-export const SETTINGS_PAGE_COPY = {
-  RESET_BUTTON: 'Khôi phục mặc định',
-  APPEARANCE_TITLE: 'Giao diện & Màu sắc',
-  APPEARANCE_SUBTITLE: 'Tùy chỉnh chủ đề sáng tối và màu nhấn cho toàn bộ ứng dụng.',
-  NAV_THEME_TITLE: 'Chế độ hiển thị',
-  NAV_THEME_SUBTITLE: 'Chuyển đổi giữa nền sáng, nền tối hoặc đồng bộ theo thiết bị.',
-  PRIMARY_COLOR_TITLE: 'Màu chủ đạo',
-  PRIMARY_COLOR_SUBTITLE: 'Áp dụng cho nút bấm, liên kết và mục đang chọn.',
-  PRIMARY_COLOR_ACTIVE_LABEL: 'Màu đang dùng',
-  PRIMARY_COLOR_CUSTOM_LABEL: 'Tùy chỉnh',
-  PRIMARY_COLOR_ARIA_PREFIX: 'Chọn màu chủ đạo',
-  LAYOUT_MODE_TITLE: 'Kiểu bố cục',
-  LAYOUT_MODE_SUBTITLE: 'Chọn cấu trúc thanh điều hướng phù hợp với thói quen làm việc.',
-  LAYOUT_MODE_DESKTOP_BADGE: 'Áp dụng màn hình lớn',
-  TOAST_PLACEMENT_TITLE: 'Vị trí thông báo',
-  TOAST_PLACEMENT_SUBTITLE: 'Chọn góc màn hình hiển thị các thông báo nhanh trên toàn ứng dụng.',
-  TOAST_PLACEMENT_PREVIEW_BUTTON: 'Xem thử',
-  TOAST_PLACEMENT_PREVIEW_PREFIX: 'Thông báo hiển thị ở vị trí:',
-} as const
 
 export const TOAST_MESSAGE_OFFSET_TOP = 24
 
@@ -132,5 +172,3 @@ export const TOAST_MESSAGE_PLACEMENT_CLASSES: Record<ToastPlacement, string> = {
 }
 
 export const TOAST_PLACEMENT_PREVIEW_KEY = 'toast-placement-preview'
-
-export const LAYOUT_SETTINGS_RESET_MESSAGE = 'Đã khôi phục cấu hình giao diện mặc định.'

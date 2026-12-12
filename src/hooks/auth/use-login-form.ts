@@ -1,25 +1,28 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { App } from 'antd'
 import type { BaseSyntheticEvent } from 'react'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Control, Path } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import {
   DEFAULT_LOGIN_VALUES,
   LOGIN_ERROR_CODE_FIELD_MAP,
   LOGIN_FORM_FIELDS,
 } from '../../constants/auth.constant.ts'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
 import {
   SERVER_FORM_ERROR_TYPE,
   applyServerFormErrors,
 } from '../../lib/apply-server-form-errors.ts'
 import { toNonEmptyText } from '../../lib/string.ts'
-import { loginSchema } from '../../schemas/auth.schema.ts'
+import { createLoginSchema } from '../../schemas/auth.schema.ts'
 import type { LoginFormValues } from '../../schemas/auth.schema.ts'
 import { useLoginMutation } from '../../services/auth/auth.mutations.ts'
 import type { LoginPayload } from '../../types/auth.type.ts'
+import { useRevalidateFormOnLocaleChange } from '../common/use-revalidate-form-on-locale-change.ts'
 
 const CHANGE_EVENT_TYPE = 'change'
 
@@ -38,14 +41,24 @@ export interface UseLoginFormResult {
 
 // Hook quản lý form và xử lý submit đăng nhập
 export function useLoginForm(): UseLoginFormResult {
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
   const { message } = App.useApp()
   const navigate = useNavigate()
+  const loginSchema = useMemo(() => createLoginSchema(translateValidation), [translateValidation])
 
-  const { control, handleSubmit, formState, setError, clearErrors, getFieldState, subscribe } =
-    useForm<LoginFormValues>({
-      resolver: zodResolver(loginSchema),
-      defaultValues: DEFAULT_LOGIN_VALUES,
-    })
+  const {
+    control,
+    handleSubmit,
+    formState,
+    setError,
+    clearErrors,
+    getFieldState,
+    subscribe,
+    trigger,
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: DEFAULT_LOGIN_VALUES,
+  })
 
   const { mutate: submitLogin, isPending } = useLoginMutation({
     onSuccess: (response) => {
@@ -67,8 +80,10 @@ export function useLoginForm(): UseLoginFormResult {
     },
   })
 
-  const { isSubmitting: isFormSubmitting } = formState
+  const { isSubmitting: isFormSubmitting, errors } = formState
   const isSubmitting = isFormSubmitting || isPending
+
+  useRevalidateFormOnLocaleChange(errors, trigger, LOGIN_FORM_FIELDS)
 
   useEffect(
     () =>

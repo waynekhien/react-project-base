@@ -1,4 +1,5 @@
 export const HTTP_HEADER = {
+  ACCEPT_LANGUAGE: 'Accept-Language',
   AUTHORIZATION: 'Authorization',
   CONTENT_TYPE: 'Content-Type',
   REQUESTED_WITH: 'X-Requested-With',

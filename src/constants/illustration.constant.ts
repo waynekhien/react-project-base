@@ -10,92 +10,110 @@ export const ErrorStateCode = {
 
 export type ErrorStateCode = (typeof ErrorStateCode)[keyof typeof ErrorStateCode]
 
+export const IllustrationAltKey = {
+  APP_DEVELOPMENT: 'illustrations.appDevelopment',
+  SESSION_SECURITY: 'illustrations.sessionSecurity',
+  EMPTY_SEARCH: 'illustrations.emptySearch',
+  ERROR_400: 'illustrations.error400',
+  ERROR_401: 'illustrations.error401',
+  ERROR_403: 'illustrations.error403',
+  ERROR_404: 'illustrations.error404',
+  ERROR_500: 'illustrations.error500',
+} as const
+
+export type IllustrationAltKey = (typeof IllustrationAltKey)[keyof typeof IllustrationAltKey]
+
+export const ErrorStateTitleKey = {
+  BAD_REQUEST: 'errors.400.title',
+  UNAUTHORIZED: 'errors.401.title',
+  FORBIDDEN: 'errors.403.title',
+  NOT_FOUND: 'errors.404.title',
+  INTERNAL_SERVER_ERROR: 'errors.500.title',
+} as const
+
+export type ErrorStateTitleKey = (typeof ErrorStateTitleKey)[keyof typeof ErrorStateTitleKey]
+
+export const ErrorStateDescriptionKey = {
+  BAD_REQUEST: 'errors.400.description',
+  UNAUTHORIZED: 'errors.401.description',
+  FORBIDDEN: 'errors.403.description',
+  NOT_FOUND: 'errors.404.description',
+  INTERNAL_SERVER_ERROR: 'errors.500.description',
+} as const
+
+export type ErrorStateDescriptionKey =
+  (typeof ErrorStateDescriptionKey)[keyof typeof ErrorStateDescriptionKey]
+
 export interface IllustrationAsset {
   src: string
-  alt: string
+  altKey: IllustrationAltKey
 }
 
 export interface ErrorStatePreset {
   illustration: IllustrationAsset
-  title: string
-  description: string
+  titleKey: ErrorStateTitleKey
+  descriptionKey: ErrorStateDescriptionKey
 }
 
 export const APP_ILLUSTRATIONS = {
   APP_DEVELOPMENT: {
     src: '/image/app-development.svg',
-    alt: 'Minh họa tính năng đang phát triển',
+    altKey: IllustrationAltKey.APP_DEVELOPMENT,
   },
   SESSION_SECURITY: {
     src: '/image/session-security.svg',
-    alt: 'Minh họa bảo mật phiên đăng nhập đa thiết bị',
+    altKey: IllustrationAltKey.SESSION_SECURITY,
   },
   EMPTY_SEARCH: {
     src: '/image/empty-search.svg',
-    alt: 'Minh họa không tìm thấy kết quả tìm kiếm',
+    altKey: IllustrationAltKey.EMPTY_SEARCH,
   },
   ERROR_400: {
     src: '/image/400-bad-request.svg',
-    alt: 'Minh họa lỗi yêu cầu không hợp lệ (400)',
+    altKey: IllustrationAltKey.ERROR_400,
   },
   ERROR_401: {
     src: '/image/401-unauthorize.svg',
-    alt: 'Minh họa lỗi chưa xác thực (401)',
+    altKey: IllustrationAltKey.ERROR_401,
   },
   ERROR_403: {
     src: '/image/403-forbidden.svg',
-    alt: 'Minh họa lỗi không có quyền truy cập (403)',
+    altKey: IllustrationAltKey.ERROR_403,
   },
   ERROR_404: {
     src: '/image/404-error.svg',
-    alt: 'Minh họa lỗi không tìm thấy trang (404)',
+    altKey: IllustrationAltKey.ERROR_404,
   },
   ERROR_500: {
     src: '/image/500-server-error.svg',
-    alt: 'Minh họa lỗi máy chủ (500)',
+    altKey: IllustrationAltKey.ERROR_500,
   },
 } as const
 
 export const ERROR_STATE_PRESETS: Readonly<Record<ErrorStateCode, ErrorStatePreset>> = {
   [ErrorStateCode.BAD_REQUEST]: {
     illustration: APP_ILLUSTRATIONS.ERROR_400,
-    title: 'Yêu cầu không hợp lệ',
-    description:
-      'Dữ liệu hoặc đường dẫn bạn gửi lên không đúng định dạng. Vui lòng kiểm tra lại và thử lại.',
+    titleKey: ErrorStateTitleKey.BAD_REQUEST,
+    descriptionKey: ErrorStateDescriptionKey.BAD_REQUEST,
   },
   [ErrorStateCode.UNAUTHORIZED]: {
     illustration: APP_ILLUSTRATIONS.ERROR_401,
-    title: 'Chưa xác thực phiên đăng nhập',
-    description:
-      'Phiên đăng nhập của bạn không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại để tiếp tục.',
+    titleKey: ErrorStateTitleKey.UNAUTHORIZED,
+    descriptionKey: ErrorStateDescriptionKey.UNAUTHORIZED,
   },
   [ErrorStateCode.FORBIDDEN]: {
     illustration: APP_ILLUSTRATIONS.ERROR_403,
-    title: 'Không có quyền truy cập',
-    description: 'Tài khoản của bạn không có quyền xem hoặc thực hiện thao tác trên nội dung này.',
+    titleKey: ErrorStateTitleKey.FORBIDDEN,
+    descriptionKey: ErrorStateDescriptionKey.FORBIDDEN,
   },
   [ErrorStateCode.NOT_FOUND]: {
     illustration: APP_ILLUSTRATIONS.ERROR_404,
-    title: 'Không tìm thấy trang',
-    description: 'Trang hoặc tài nguyên bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển.',
+    titleKey: ErrorStateTitleKey.NOT_FOUND,
+    descriptionKey: ErrorStateDescriptionKey.NOT_FOUND,
   },
   [ErrorStateCode.INTERNAL_SERVER_ERROR]: {
     illustration: APP_ILLUSTRATIONS.ERROR_500,
-    title: 'Đã xảy ra lỗi hệ thống',
-    description:
-      'Máy chủ đang gặp sự cố hoặc không thể xử lý yêu cầu lúc này. Vui lòng thử lại sau.',
+    titleKey: ErrorStateTitleKey.INTERNAL_SERVER_ERROR,
+    descriptionKey: ErrorStateDescriptionKey.INTERNAL_SERVER_ERROR,
   },
 }
-
-export const ERROR_STATE_ACTION_COPY = {
-  BACK_HOME: 'Về trang chủ',
-} as const
-
-export const PAGE_IN_DEVELOPMENT_COPY = {
-  TITLE: 'Tính năng đang phát triển',
-  DESCRIPTION: 'Nội dung của trang này đang được hoàn thiện và sẽ sớm ra mắt.',
-} as const
-
-export const EMPTY_SEARCH_COPY = {
-  TITLE: 'Không tìm thấy kết quả phù hợp',
-} as const

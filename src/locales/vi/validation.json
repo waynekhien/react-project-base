@@ -1,0 +1,23 @@
+{
+  "emailRequired": "Vui lòng nhập email",
+  "emailInvalid": "Email không đúng định dạng",
+  "emailMaxLength": "Email tối đa {{max}} ký tự",
+  "nameRequired": "Vui lòng nhập họ và tên",
+  "nameMaxLength": "Họ và tên tối đa {{max}} ký tự",
+  "passwordRequired": "Vui lòng nhập mật khẩu",
+  "passwordMinLength": "Mật khẩu tối thiểu {{min}} ký tự",
+  "passwordMaxLength": "Mật khẩu tối đa {{max}} ký tự",
+  "passwordMaxBytes": "Mật khẩu tối đa {{maxBytes}} bytes UTF-8",
+  "passwordStrength": "Mật khẩu phải gồm chữ hoa, chữ thường, chữ số và không có khoảng trắng đầu/cuối",
+  "currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại",
+  "newPasswordRequired": "Vui lòng nhập mật khẩu mới",
+  "newPasswordMustDiffer": "Mật khẩu mới phải khác mật khẩu hiện tại",
+  "confirmPasswordRequired": "Vui lòng xác nhận mật khẩu",
+  "confirmPasswordMismatch": "Mật khẩu xác nhận không khớp",
+  "phoneMaxLength": "Số điện thoại tối đa {{max}} ký tự",
+  "phoneInvalid": "Số điện thoại không hợp lệ (7–20 chữ số, có thể bắt đầu bằng +)",
+  "descriptionMaxLength": "Giới thiệu tối đa {{max}} ký tự",
+  "dateOfBirthInvalid": "Ngày sinh không hợp lệ",
+  "dateOfBirthMin": "Ngày sinh phải từ năm {{minYear}} trở đi",
+  "dateOfBirthFuture": "Ngày sinh không được lớn hơn ngày hiện tại"
+}
