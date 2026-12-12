@@ -1,0 +1,105 @@
+{
+  "routes": {
+    "home": "Home",
+    "settings": "Settings",
+    "account": "Profile",
+    "login": "Sign in",
+    "register": "Sign up",
+    "forgotPassword": "Forgot password",
+    "notFound": "Page not found"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "retry": "Try again",
+    "backHome": "Back to home",
+    "close": "Close"
+  },
+  "feedback": {
+    "inDevelopment": "This feature is currently under development",
+    "pageInDevelopmentTitle": "Feature in development",
+    "pageInDevelopmentDescription": "This page is being built and will be available soon.",
+    "emptySearchTitle": "No matching results found"
+  },
+  "confirmModal": {
+    "defaultConfirm": "Confirm",
+    "defaultCancel": "Cancel"
+  },
+  "sidebar": {
+    "expand": "Expand navigation sidebar",
+    "collapse": "Collapse navigation sidebar"
+  },
+  "userMenu": {
+    "tooltip": "Account",
+    "openAriaLabel": "Open account menu",
+    "profile": "Profile",
+    "logout": "Sign out"
+  },
+  "search": {
+    "placeholder": "Search...",
+    "tooltip": "Search",
+    "openAriaLabel": "Open menu search",
+    "dialogPlaceholder": "Search pages, features...",
+    "closeKey": "esc",
+    "closeAriaLabel": "Close search dialog",
+    "sectionPages": "Pages",
+    "categoryPage": "Page",
+    "items": {
+      "home": {
+        "description": "Overview and main dashboard",
+        "keywords": "home,dashboard,overview,trang chu,tong quan"
+      },
+      "settings": {
+        "description": "Layout, appearance, theme colors, and language",
+        "keywords": "settings,theme,appearance,colors,notifications,language,cai dat,giao dien,mau sac,thong bao,ngon ngu"
+      },
+      "account": {
+        "description": "Personal info, password, and security",
+        "keywords": "account,profile,password,security,ho so,tai khoan,mat khau,bao mat"
+      }
+    }
+  },
+  "languageSwitcher": {
+    "tooltip": "Language",
+    "ariaLabel": "Switch language",
+    "label": "Language"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female",
+    "other": "Other"
+  },
+  "illustrations": {
+    "appDevelopment": "Feature in development illustration",
+    "sessionSecurity": "Multi-device session security illustration",
+    "emptySearch": "No search results illustration",
+    "error400": "Bad request error (400) illustration",
+    "error401": "Unauthorized error (401) illustration",
+    "error403": "Access forbidden error (403) illustration",
+    "error404": "Page not found error (404) illustration",
+    "error500": "Server error (500) illustration"
+  },
+  "errors": {
+    "400": {
+      "title": "Invalid request",
+      "description": "The request data or URL format is invalid. Please review and try again."
+    },
+    "401": {
+      "title": "Authentication required",
+      "description": "Your session is invalid or has expired. Please sign in again to continue."
+    },
+    "403": {
+      "title": "Access denied",
+      "description": "Your account does not have permission to view or perform actions on this content."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page or resource you are looking for does not exist or has been moved."
+    },
+    "500": {
+      "title": "System error occurred",
+      "description": "The server encountered an issue and could not process your request right now. Please try again later."
+    }
+  }
+}

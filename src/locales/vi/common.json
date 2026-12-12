@@ -1,0 +1,105 @@
+{
+  "routes": {
+    "home": "Trang chủ",
+    "settings": "Cài đặt",
+    "account": "Hồ sơ",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "forgotPassword": "Quên mật khẩu",
+    "notFound": "Không tìm thấy trang"
+  },
+  "actions": {
+    "confirm": "Xác nhận",
+    "cancel": "Hủy",
+    "saveChanges": "Lưu thay đổi",
+    "retry": "Thử lại",
+    "backHome": "Về trang chủ",
+    "close": "Đóng"
+  },
+  "feedback": {
+    "inDevelopment": "Chức năng đang trong quá trình phát triển",
+    "pageInDevelopmentTitle": "Tính năng đang phát triển",
+    "pageInDevelopmentDescription": "Nội dung của trang này đang được hoàn thiện và sẽ sớm ra mắt.",
+    "emptySearchTitle": "Không tìm thấy kết quả phù hợp"
+  },
+  "confirmModal": {
+    "defaultConfirm": "Xác nhận",
+    "defaultCancel": "Hủy"
+  },
+  "sidebar": {
+    "expand": "Mở rộng thanh điều hướng",
+    "collapse": "Thu gọn thanh điều hướng"
+  },
+  "userMenu": {
+    "tooltip": "Tài khoản",
+    "openAriaLabel": "Mở menu tài khoản",
+    "profile": "Hồ sơ",
+    "logout": "Đăng xuất"
+  },
+  "search": {
+    "placeholder": "Tìm kiếm...",
+    "tooltip": "Tìm kiếm",
+    "openAriaLabel": "Mở tìm kiếm menu",
+    "dialogPlaceholder": "Tìm kiếm trang, chức năng...",
+    "closeKey": "esc",
+    "closeAriaLabel": "Đóng hộp thoại tìm kiếm",
+    "sectionPages": "Danh sách trang",
+    "categoryPage": "Trang",
+    "items": {
+      "home": {
+        "description": "Tổng quan và bảng điều khiển chính",
+        "keywords": "home,dashboard,overview,trang chu,tong quan"
+      },
+      "settings": {
+        "description": "Bố cục, giao diện sáng tối, màu chủ đạo và ngôn ngữ",
+        "keywords": "settings,theme,appearance,colors,notifications,language,cai dat,giao dien,mau sac,thong bao,ngon ngu"
+      },
+      "account": {
+        "description": "Thông tin cá nhân, mật khẩu và bảo mật",
+        "keywords": "account,profile,password,security,ho so,tai khoan,mat khau,bao mat"
+      }
+    }
+  },
+  "languageSwitcher": {
+    "tooltip": "Ngôn ngữ",
+    "ariaLabel": "Chuyển đổi ngôn ngữ",
+    "label": "Ngôn ngữ"
+  },
+  "gender": {
+    "male": "Nam",
+    "female": "Nữ",
+    "other": "Khác"
+  },
+  "illustrations": {
+    "appDevelopment": "Minh họa tính năng đang phát triển",
+    "sessionSecurity": "Minh họa bảo mật phiên đăng nhập đa thiết bị",
+    "emptySearch": "Minh họa không tìm thấy kết quả tìm kiếm",
+    "error400": "Minh họa lỗi yêu cầu không hợp lệ (400)",
+    "error401": "Minh họa lỗi chưa xác thực (401)",
+    "error403": "Minh họa lỗi không có quyền truy cập (403)",
+    "error404": "Minh họa lỗi không tìm thấy trang (404)",
+    "error500": "Minh họa lỗi máy chủ (500)"
+  },
+  "errors": {
+    "400": {
+      "title": "Yêu cầu không hợp lệ",
+      "description": "Dữ liệu hoặc đường dẫn bạn gửi lên không đúng định dạng. Vui lòng kiểm tra lại và thử lại."
+    },
+    "401": {
+      "title": "Chưa xác thực phiên đăng nhập",
+      "description": "Phiên đăng nhập của bạn không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại để tiếp tục."
+    },
+    "403": {
+      "title": "Không có quyền truy cập",
+      "description": "Tài khoản của bạn không có quyền xem hoặc thực hiện thao tác trên nội dung này."
+    },
+    "404": {
+      "title": "Không tìm thấy trang",
+      "description": "Trang hoặc tài nguyên bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển."
+    },
+    "500": {
+      "title": "Đã xảy ra lỗi hệ thống",
+      "description": "Máy chủ đang gặp sự cố hoặc không thể xử lý yêu cầu lúc này. Vui lòng thử lại sau."
+    }
+  }
+}

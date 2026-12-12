@@ -1,0 +1,56 @@
+{
+  "tabs": {
+    "account": "Account",
+    "security": "Security"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "inDevelopment": "This feature is currently under development"
+  },
+  "photo": {
+    "title": "Profile photo",
+    "subtitle": "JPG, PNG or GIF, up to 2 MB.",
+    "upload": "Upload",
+    "remove": "Remove"
+  },
+  "connected": {
+    "title": "Connected accounts",
+    "subtitle": "Link third-party accounts for faster sign-in.",
+    "notConnected": "Not connected",
+    "connect": "Connect"
+  },
+  "personalInfo": {
+    "title": "Personal information",
+    "subtitle": "Information displayed across the system and on your profile.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "John Doe",
+    "emailLabel": "Email address",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+84 912 345 678",
+    "genderLabel": "Gender",
+    "genderPlaceholder": "Select gender",
+    "dateOfBirthLabel": "Date of birth",
+    "dateOfBirthPlaceholder": "Select date of birth",
+    "descriptionLabel": "Bio",
+    "descriptionPlaceholder": "Write a short bio about yourself..."
+  },
+  "security": {
+    "changePasswordTitle": "Change password",
+    "changePasswordSubtitle": "Use a strong password to keep your account secure.",
+    "currentPasswordLabel": "Current password",
+    "currentPasswordPlaceholder": "Enter current password",
+    "newPasswordLabel": "New password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPasswordLabel": "Confirm new password",
+    "confirmPasswordPlaceholder": "Re-enter new password",
+    "passwordNotice": "After changing your password, all signed-in devices will be signed out for security.",
+    "changePasswordButton": "Update password",
+    "changePasswordSuccess": "Password changed successfully. Please sign in again.",
+    "sessionsTitle": "Session management",
+    "sessionsSubtitle": "Monitor and revoke access on other signed-in devices.",
+    "logoutAllButton": "Sign out all devices",
+    "logoutAllConfirmTitle": "Sign out from all devices?",
+    "logoutAllConfirmSubtitle": "You will be signed out from every device, including this one."
+  }
+}

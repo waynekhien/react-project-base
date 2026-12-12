@@ -1,0 +1,86 @@
+{
+  "actions": {
+    "resetDefaults": "Khôi phục mặc định",
+    "resetSuccess": "Đã khôi phục cấu hình giao diện mặc định."
+  },
+  "appearance": {
+    "title": "Giao diện & Màu sắc",
+    "subtitle": "Tùy chỉnh chủ đề sáng tối và màu nhấn cho toàn bộ ứng dụng."
+  },
+  "navTheme": {
+    "title": "Chế độ hiển thị",
+    "subtitle": "Chuyển đổi giữa nền sáng, nền tối hoặc đồng bộ theo thiết bị.",
+    "options": {
+      "light": {
+        "label": "Sáng",
+        "description": "Nền sáng rõ nét cho ban ngày"
+      },
+      "realDark": {
+        "label": "Tối",
+        "description": "Nền tối dịu mắt khi làm việc lâu"
+      },
+      "system": {
+        "label": "Hệ thống",
+        "description": "Tự động theo cài đặt thiết bị"
+      }
+    }
+  },
+  "primaryColor": {
+    "title": "Màu chủ đạo",
+    "subtitle": "Áp dụng cho nút bấm, liên kết và mục đang chọn.",
+    "activeLabel": "Màu đang dùng",
+    "customLabel": "Tùy chỉnh",
+    "selectAriaLabel": "Chọn màu chủ đạo {{color}}",
+    "presets": {
+      "blue": "Xanh dương",
+      "indigo": "Chàm",
+      "purple": "Tím",
+      "cyan": "Xanh ngọc",
+      "green": "Xanh lá",
+      "orange": "Cam",
+      "red": "Đỏ",
+      "pink": "Hồng"
+    }
+  },
+  "layoutMode": {
+    "title": "Kiểu bố cục",
+    "subtitle": "Chọn cấu trúc thanh điều hướng phù hợp với thói quen làm việc.",
+    "desktopOnlyBadge": "Áp dụng màn hình lớn",
+    "options": {
+      "mix": {
+        "label": "Kết hợp (Mix)",
+        "description": "Thanh đầu trang cùng menu dọc bên trái"
+      },
+      "side": {
+        "label": "Thanh bên (Side)",
+        "description": "Menu dọc toàn chiều cao ở cạnh trái"
+      }
+    }
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "subtitle": "Chọn ngôn ngữ hiển thị cho giao diện và phản hồi từ hệ thống.",
+    "options": {
+      "en": {
+        "description": "Ngôn ngữ quốc tế mặc định"
+      },
+      "vi": {
+        "description": "Giao diện tiếng Việt"
+      }
+    }
+  },
+  "toastPlacement": {
+    "title": "Vị trí thông báo",
+    "subtitle": "Chọn góc màn hình hiển thị các thông báo nhanh trên toàn ứng dụng.",
+    "previewButton": "Xem thử",
+    "previewMessage": "Thông báo hiển thị ở vị trí: {{placement}}",
+    "options": {
+      "topLeft": "Trên trái",
+      "top": "Trên giữa",
+      "topRight": "Trên phải",
+      "bottomLeft": "Dưới trái",
+      "bottom": "Dưới giữa",
+      "bottomRight": "Dưới phải"
+    }
+  }
+}

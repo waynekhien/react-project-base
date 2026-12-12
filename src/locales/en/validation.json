@@ -1,0 +1,23 @@
+{
+  "emailRequired": "Please enter your email",
+  "emailInvalid": "Invalid email address",
+  "emailMaxLength": "Email must be at most {{max}} characters",
+  "nameRequired": "Please enter your full name",
+  "nameMaxLength": "Full name must be at most {{max}} characters",
+  "passwordRequired": "Please enter a password",
+  "passwordMinLength": "Password must be at least {{min}} characters",
+  "passwordMaxLength": "Password must be at most {{max}} characters",
+  "passwordMaxBytes": "Password must be at most {{maxBytes}} UTF-8 bytes",
+  "passwordStrength": "Password must include uppercase, lowercase, and numbers, with no leading or trailing spaces",
+  "currentPasswordRequired": "Please enter your current password",
+  "newPasswordRequired": "Please enter a new password",
+  "newPasswordMustDiffer": "New password must be different from the current password",
+  "confirmPasswordRequired": "Please confirm your password",
+  "confirmPasswordMismatch": "Passwords do not match",
+  "phoneMaxLength": "Phone number must be at most {{max}} characters",
+  "phoneInvalid": "Invalid phone number (7–20 digits, optional leading +)",
+  "descriptionMaxLength": "Bio must be at most {{max}} characters",
+  "dateOfBirthInvalid": "Invalid date of birth",
+  "dateOfBirthMin": "Date of birth must be from year {{minYear}} onward",
+  "dateOfBirthFuture": "Date of birth cannot be in the future"
+}
