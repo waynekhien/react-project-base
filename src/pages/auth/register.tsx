@@ -13,9 +13,9 @@ import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
 
 function RegisterPage() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
-  const pageTitle = tCommon(ROUTE_TITLE_KEYS.REGISTER)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
+  const pageTitle = translateCommon(ROUTE_TITLE_KEYS.REGISTER)
 
   useDocumentTitle(pageTitle)
 
@@ -23,7 +23,7 @@ function RegisterPage() {
 
   return (
     <section className="w-full">
-      <AuthFormHeader title={pageTitle} subtitle={t('register.subtitle')} />
+      <AuthFormHeader title={pageTitle} subtitle={translate('register.subtitle')} />
 
       <form noValidate onSubmit={onSubmit}>
         <Form component={false} layout="vertical" size="large">
@@ -32,7 +32,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.nameLabel')}
+                label={translate('fields.nameLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.NAME}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -42,7 +42,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.NAME}
                   autoComplete="name"
                   prefix={<UserOutlined className="text-foreground-subtle" />}
-                  placeholder={t('fields.namePlaceholder')}
+                  placeholder={translate('fields.namePlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -54,7 +54,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.emailLabel')}
+                label={translate('fields.emailLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.EMAIL}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -66,7 +66,7 @@ function RegisterPage() {
                   inputMode="email"
                   autoComplete="email"
                   prefix={<MailFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.emailPlaceholder')}
+                  placeholder={translate('fields.emailPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -78,7 +78,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.passwordLabel')}
+                label={translate('fields.passwordLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -88,7 +88,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.PASSWORD}
                   autoComplete="new-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.passwordPlaceholder')}
+                  placeholder={translate('fields.passwordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -100,7 +100,7 @@ function RegisterPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.confirmPasswordLabel')}
+                label={translate('fields.confirmPasswordLabel')}
                 htmlFor={AUTH_REGISTER_FIELD_IDS.CONFIRM_PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -110,7 +110,7 @@ function RegisterPage() {
                   id={AUTH_REGISTER_FIELD_IDS.CONFIRM_PASSWORD}
                   autoComplete="new-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.confirmPasswordPlaceholder')}
+                  placeholder={translate('fields.confirmPasswordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -124,24 +124,24 @@ function RegisterPage() {
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {t('register.submitButton')}
+            {translate('register.submitButton')}
           </Button>
         </Form>
       </form>
 
       <Divider plain className="my-5">
-        <span className="text-xs font-medium text-foreground-muted">{t('social.divider')}</span>
+        <span className="text-xs font-medium text-foreground-muted">{translate('social.divider')}</span>
       </Divider>
 
       <div className="flex flex-col gap-3">
-        <GoogleAuthButton label={t('social.googleRegister')} disabled={isSubmitting} />
-        <GithubAuthButton label={t('social.githubRegister')} disabled={isSubmitting} />
+        <GoogleAuthButton label={translate('social.googleRegister')} disabled={isSubmitting} />
+        <GithubAuthButton label={translate('social.githubRegister')} disabled={isSubmitting} />
       </div>
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
-        {t('register.loginPrompt')}{' '}
+        {translate('register.loginPrompt')}{' '}
         <Link to={ROUTES.LOGIN} className="font-semibold text-primary hover:underline">
-          {t('register.loginLink')}
+          {translate('register.loginLink')}
         </Link>
       </p>
     </section>

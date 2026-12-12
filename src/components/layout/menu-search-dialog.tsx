@@ -18,7 +18,7 @@ interface MenuSearchDialogProps {
 }
 
 function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const inputRef = useRef<InputRef>(null)
@@ -29,12 +29,12 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
       MENU_SEARCH_ITEM_CONFIGS.map((item) => ({
         path: item.path,
         icon: item.icon,
-        title: t(item.titleKey),
-        description: t(item.descriptionKey),
-        category: t('search.categoryPage'),
-        keywords: t(item.keywordsKey).split(','),
+        title: translate(item.titleKey),
+        description: translate(item.descriptionKey),
+        category: translate('search.categoryPage'),
+        keywords: translate(item.keywordsKey).split(','),
       })),
-    [t],
+    [translate],
   )
 
   const filteredItems = useMemo(
@@ -88,8 +88,8 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
           variant="borderless"
           allowClear
           value={keyword}
-          placeholder={t('search.dialogPlaceholder')}
-          aria-label={t('search.dialogPlaceholder')}
+          placeholder={translate('search.dialogPlaceholder')}
+          aria-label={translate('search.dialogPlaceholder')}
           prefix={<SearchOutlined className="mr-1 text-lg text-foreground-subtle" />}
           className="outline-0 outline-none focus-within:outline-none"
           onChange={(event) => setKeyword(event.target.value)}
@@ -97,11 +97,11 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
 
         <button
           type="button"
-          aria-label={t('search.closeAriaLabel')}
+          aria-label={translate('search.closeAriaLabel')}
           onClick={handleClose}
           className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 font-mono text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
         >
-          {t('search.closeKey')}
+          {translate('search.closeKey')}
         </button>
       </div>
 
@@ -111,7 +111,7 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
         ) : (
           <div className="space-y-1">
             <div className="px-2.5 pt-0.5 pb-1.5 text-[11px] font-semibold tracking-wider text-foreground-subtle uppercase">
-              {t('search.sectionPages')}
+              {translate('search.sectionPages')}
             </div>
 
             {filteredItems.map((item) => (

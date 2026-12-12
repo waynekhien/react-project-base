@@ -8,7 +8,7 @@ import { layoutModeChanged } from '../../../store/slices/layout-settings.slice.t
 import { LayoutMode } from '../../../types/layout-settings.type.ts'
 
 function LayoutModeSelector() {
-  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
 
@@ -17,16 +17,16 @@ function LayoutModeSelector() {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-            {t('layoutMode.title')}
+            {translate('layoutMode.title')}
           </h2>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {t('layoutMode.subtitle')}
+            {translate('layoutMode.subtitle')}
           </p>
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-default bg-surface-subtle px-2 py-1 text-[11px] font-medium leading-none text-foreground-muted">
           <DesktopOutlined />
-          {t('layoutMode.desktopOnlyBadge')}
+          {translate('layoutMode.desktopOnlyBadge')}
         </span>
       </div>
 
@@ -96,10 +96,10 @@ function LayoutModeSelector() {
 
               <div className="min-w-0">
                 <span className="block text-sm font-semibold leading-5 text-heading">
-                  {t(option.labelKey)}
+                  {translate(option.labelKey)}
                 </span>
                 <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-                  {t(option.descriptionKey)}
+                  {translate(option.descriptionKey)}
                 </p>
               </div>
             </div>

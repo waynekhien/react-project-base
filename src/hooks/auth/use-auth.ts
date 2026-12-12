@@ -48,7 +48,7 @@ export interface UseAuthResult {
 
 // Hook dùng chung quản lý phiên hiện tại, thông tin tài khoản, phân quyền và đăng xuất
 export function useAuth(): UseAuthResult {
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const { message } = App.useApp()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -62,15 +62,15 @@ export function useAuth(): UseAuthResult {
   const meQuery = useQuery(authMeQueryOptions(isAuthenticated))
   const { mutate: submitLogout, isPending: isLogoutPending } = useLogoutMutation({
     onSuccess: () => {
-      message.success(t('session.logoutSuccess'))
+      message.success(translate('session.logoutSuccess'))
     },
     onError: (error) => {
       if (isUnauthorizedLogoutError(error)) {
-        message.success(t('session.logoutSuccess'))
+        message.success(translate('session.logoutSuccess'))
         return
       }
 
-      message.warning(t('session.logoutLocalFallback'))
+      message.warning(translate('session.logoutLocalFallback'))
     },
     onSettled: () => {
       void navigate(ROUTES.LOGIN, { replace: true })
@@ -78,7 +78,7 @@ export function useAuth(): UseAuthResult {
   })
   const { mutate: submitLogoutAll, isPending: isLogoutAllPending } = useLogoutAllMutation({
     onSuccess: () => {
-      message.success(t('session.logoutAllSuccess'))
+      message.success(translate('session.logoutAllSuccess'))
       void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {

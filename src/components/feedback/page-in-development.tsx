@@ -10,10 +10,10 @@ interface PageInDevelopmentProps {
 }
 
 function PageInDevelopment({ title, description, className }: PageInDevelopmentProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const themedSrc = useThemedSvgSrc(APP_ILLUSTRATIONS.APP_DEVELOPMENT.src)
-  const resolvedTitle = title ?? t('feedback.pageInDevelopmentTitle')
-  const resolvedDescription = description ?? t('feedback.pageInDevelopmentDescription')
+  const resolvedTitle = title ?? translate('feedback.pageInDevelopmentTitle')
+  const resolvedDescription = description ?? translate('feedback.pageInDevelopmentDescription')
 
   return (
     <section
@@ -24,7 +24,7 @@ function PageInDevelopment({ title, description, className }: PageInDevelopmentP
     >
       <img
         src={themedSrc}
-        alt={t(APP_ILLUSTRATIONS.APP_DEVELOPMENT.altKey)}
+        alt={translate(APP_ILLUSTRATIONS.APP_DEVELOPMENT.altKey)}
         className="h-auto max-h-[56vh] w-full max-w-80 select-none object-contain sm:max-w-96 md:max-w-md lg:max-w-lg xl:max-w-xl"
       />
       <h2 className="mt-4 text-lg font-semibold leading-7 text-heading">{resolvedTitle}</h2>

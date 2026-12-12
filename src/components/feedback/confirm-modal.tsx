@@ -65,12 +65,12 @@ function ConfirmModal({
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const { token } = theme.useToken()
   const iconStyle = getVariantIconStyle(variant, token)
   const isDanger = variant === ConfirmModalVariant.DANGER
-  const resolvedConfirmText = confirmText ?? t('confirmModal.defaultConfirm')
-  const resolvedCancelText = cancelText ?? t('confirmModal.defaultCancel')
+  const resolvedConfirmText = confirmText ?? translate('confirmModal.defaultConfirm')
+  const resolvedCancelText = cancelText ?? translate('confirmModal.defaultCancel')
   const resolvedIcon =
     icon ??
     (variant === ConfirmModalVariant.INFO ? <InfoCircleFilled /> : <ExclamationCircleFilled />)

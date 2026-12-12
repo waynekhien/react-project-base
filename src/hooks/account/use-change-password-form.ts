@@ -43,13 +43,13 @@ export interface UseChangePasswordFormResult {
 
 // Hook quản lý form và xử lý submit đổi mật khẩu tài khoản hiện tại
 export function useChangePasswordForm(): UseChangePasswordFormResult {
-  const { t: tValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
-  const { t: tAccount } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const { t: translateAccount } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { message } = App.useApp()
   const navigate = useNavigate()
   const changePasswordSchema = useMemo(
-    () => createChangePasswordSchema(tValidation),
-    [tValidation],
+    () => createChangePasswordSchema(translateValidation),
+    [translateValidation],
   )
 
   const { control, handleSubmit, reset, formState, setError, trigger } =
@@ -60,7 +60,7 @@ export function useChangePasswordForm(): UseChangePasswordFormResult {
 
   const { mutate: submitChangePassword, isPending } = useChangePasswordMutation({
     onSuccess: () => {
-      message.success(tAccount('security.changePasswordSuccess'))
+      message.success(translateAccount('security.changePasswordSuccess'))
       void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {

@@ -22,16 +22,16 @@ const DEFAULT_FORGOT_PASSWORD_VALUES: ForgotPasswordFormValues = {
 const FORGOT_PASSWORD_FIELDS: readonly Path<ForgotPasswordFormValues>[] = ['email']
 
 function ForgotPasswordPage() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
-  const { t: tValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
-  const pageTitle = tCommon(ROUTE_TITLE_KEYS.FORGOT_PASSWORD)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const pageTitle = translateCommon(ROUTE_TITLE_KEYS.FORGOT_PASSWORD)
 
   useDocumentTitle(pageTitle)
 
   const forgotPasswordSchema = useMemo(
-    () => createForgotPasswordSchema(tValidation),
-    [tValidation],
+    () => createForgotPasswordSchema(translateValidation),
+    [translateValidation],
   )
 
   const { control, handleSubmit, formState, trigger } = useForm<ForgotPasswordFormValues>({
@@ -48,7 +48,7 @@ function ForgotPasswordPage() {
 
   return (
     <section className="w-full">
-      <AuthFormHeader title={pageTitle} subtitle={t('forgotPassword.subtitle')} />
+      <AuthFormHeader title={pageTitle} subtitle={translate('forgotPassword.subtitle')} />
 
       <form noValidate onSubmit={handleSubmit(handleForgotPasswordSubmit)}>
         <Form component={false} layout="vertical" size="large">
@@ -57,7 +57,7 @@ function ForgotPasswordPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.emailLabel')}
+                label={translate('fields.emailLabel')}
                 htmlFor={AUTH_FORGOT_PASSWORD_FIELD_IDS.EMAIL}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -69,7 +69,7 @@ function ForgotPasswordPage() {
                   inputMode="email"
                   autoComplete="email"
                   prefix={<MailFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.emailPlaceholder')}
+                  placeholder={translate('fields.emailPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -83,7 +83,7 @@ function ForgotPasswordPage() {
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {t('forgotPassword.submitButton')}
+            {translate('forgotPassword.submitButton')}
           </Button>
         </Form>
       </form>
@@ -94,7 +94,7 @@ function ForgotPasswordPage() {
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
         >
           <ArrowLeftOutlined />
-          <span>{t('forgotPassword.backToLoginLink')}</span>
+          <span>{translate('forgotPassword.backToLoginLink')}</span>
         </Link>
       </div>
     </section>

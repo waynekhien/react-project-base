@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { localeChanged } from '../../../store/slices/layout-settings.slice.ts'
 
 function LanguageSelector() {
-  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const locale = useAppSelector((state) => state.layoutSettings.locale)
 
@@ -14,10 +14,10 @@ function LanguageSelector() {
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {t('language.title')}
+          {translate('language.title')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('language.subtitle')}
+          {translate('language.subtitle')}
         </p>
       </div>
 
@@ -53,7 +53,7 @@ function LanguageSelector() {
                 </span>
               </div>
               <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-                {t(option.descriptionKey)}
+                {translate(option.descriptionKey)}
               </p>
             </div>
           </button>

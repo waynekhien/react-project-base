@@ -11,17 +11,17 @@ import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { useChangePasswordForm } from '../../../hooks/account/use-change-password-form.ts'
 
 function AccountChangePasswordCard() {
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { control, isDirty, isSubmitting, onSubmit, onReset } = useChangePasswordForm()
 
   return (
     <ProCard variant="outlined" className="h-full shadow-sm">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {t('security.changePasswordTitle')}
+          {translate('security.changePasswordTitle')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('security.changePasswordSubtitle')}
+          {translate('security.changePasswordSubtitle')}
         </p>
       </div>
 
@@ -37,7 +37,7 @@ function AccountChangePasswordCard() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('security.currentPasswordLabel')}
+                label={translate('security.currentPasswordLabel')}
                 htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -47,7 +47,7 @@ function AccountChangePasswordCard() {
                   id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
                   autoComplete="current-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={t('security.currentPasswordPlaceholder')}
+                  placeholder={translate('security.currentPasswordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -60,7 +60,7 @@ function AccountChangePasswordCard() {
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('security.newPasswordLabel')}
+                  label={translate('security.newPasswordLabel')}
                   htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.NEW_PASSWORD}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -70,7 +70,7 @@ function AccountChangePasswordCard() {
                     id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.NEW_PASSWORD}
                     autoComplete="new-password"
                     prefix={<LockFilled className="text-foreground-subtle" />}
-                    placeholder={t('security.newPasswordPlaceholder')}
+                    placeholder={translate('security.newPasswordPlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -82,7 +82,7 @@ function AccountChangePasswordCard() {
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('security.confirmPasswordLabel')}
+                  label={translate('security.confirmPasswordLabel')}
                   htmlFor={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CONFIRM_NEW_PASSWORD}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -92,7 +92,7 @@ function AccountChangePasswordCard() {
                     id={ACCOUNT_CHANGE_PASSWORD_FIELD_IDS.CONFIRM_NEW_PASSWORD}
                     autoComplete="new-password"
                     prefix={<LockFilled className="text-foreground-subtle" />}
-                    placeholder={t('security.confirmPasswordPlaceholder')}
+                    placeholder={translate('security.confirmPasswordPlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -101,7 +101,7 @@ function AccountChangePasswordCard() {
           </div>
 
           <p className="mt-1 mb-5 text-xs leading-4 text-foreground-muted">
-            {t('security.passwordNotice')}
+            {translate('security.passwordNotice')}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -112,14 +112,14 @@ function AccountChangePasswordCard() {
               loading={isSubmitting}
               disabled={isSubmitting}
             >
-              {t('security.changePasswordButton')}
+              {translate('security.changePasswordButton')}
             </Button>
             <Button
               htmlType="button"
               disabled={!isDirty || isSubmitting}
               onClick={onReset}
             >
-              {t('actions.cancel')}
+              {translate('actions.cancel')}
             </Button>
           </div>
         </Form>

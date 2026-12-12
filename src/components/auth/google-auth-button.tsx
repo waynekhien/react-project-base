@@ -17,13 +17,13 @@ function GoogleAuthButton({
   onClick,
   className,
 }: GoogleAuthButtonProps) {
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const { handleGoogleAuthClick } = useGoogleAuth()
 
   return (
     <SocialAuthButton
       iconSrc={AUTH_SOCIAL_ICONS.GOOGLE}
-      label={label ?? t('social.googleLogin')}
+      label={label ?? translate('social.googleLogin')}
       disabled={disabled}
       onClick={onClick ?? handleGoogleAuthClick}
       className={className}

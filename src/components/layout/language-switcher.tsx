@@ -19,7 +19,7 @@ function LanguageSwitcher({
   placement = LanguageSwitcherPlacement.HEADER,
   collapsed = false,
 }: LanguageSwitcherProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const dispatch = useAppDispatch()
   const locale = useAppSelector((state) => state.layoutSettings.locale)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -119,7 +119,7 @@ function LanguageSwitcher({
     >
       <button
         type="button"
-        aria-label={t('languageSwitcher.ariaLabel')}
+        aria-label={translate('languageSwitcher.ariaLabel')}
         aria-expanded={isDropdownOpen}
         className={cn(
           'cursor-pointer p-0 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/50',
@@ -142,8 +142,8 @@ function LanguageSwitcher({
             placement={tooltipPlacement}
             title={
               isCollapsedSider
-                ? `${t('languageSwitcher.tooltip')}: ${activeOption.nativeLabel}`
-                : t('languageSwitcher.tooltip')
+                ? `${translate('languageSwitcher.tooltip')}: ${activeOption.nativeLabel}`
+                : translate('languageSwitcher.tooltip')
             }
             open={isTooltipOpen}
             onOpenChange={handleTooltipOpenChange}

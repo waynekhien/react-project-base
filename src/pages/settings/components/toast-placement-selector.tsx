@@ -12,7 +12,7 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { toastPlacementChanged } from '../../../store/slices/layout-settings.slice.ts'
 
 function ToastPlacementSelector() {
-  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const { message } = App.useApp()
   const { token } = theme.useToken()
   const dispatch = useAppDispatch()
@@ -28,20 +28,20 @@ function ToastPlacementSelector() {
   function showPreviewToast(placementLabel: string): void {
     message.info({
       key: TOAST_PLACEMENT_PREVIEW_KEY,
-      content: t('toastPlacement.previewMessage', { placement: placementLabel }),
+      content: translate('toastPlacement.previewMessage', { placement: placementLabel }),
     })
   }
 
   function handleSelectPlacement(option: ToastPlacementOption): void {
     dispatch(toastPlacementChanged(option.value))
-    showPreviewToast(t(option.labelKey))
+    showPreviewToast(translate(option.labelKey))
   }
 
   function handlePreviewCurrentPlacement(): void {
     if (!currentOption) {
       return
     }
-    showPreviewToast(t(currentOption.labelKey))
+    showPreviewToast(translate(currentOption.labelKey))
   }
 
   return (
@@ -49,10 +49,10 @@ function ToastPlacementSelector() {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-            {t('toastPlacement.title')}
+            {translate('toastPlacement.title')}
           </h2>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {t('toastPlacement.subtitle')}
+            {translate('toastPlacement.subtitle')}
           </p>
         </div>
 
@@ -63,7 +63,7 @@ function ToastPlacementSelector() {
           icon={<BellFilled />}
           onClick={handlePreviewCurrentPlacement}
         >
-          {t('toastPlacement.previewButton')}
+          {translate('toastPlacement.previewButton')}
         </Button>
       </div>
 
@@ -108,7 +108,7 @@ function ToastPlacementSelector() {
                     <CheckOutlined />
                   </span>
                 )}
-                <span className="truncate">{t(option.labelKey)}</span>
+                <span className="truncate">{translate(option.labelKey)}</span>
               </button>
             ))}
           </div>

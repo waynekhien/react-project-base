@@ -44,27 +44,27 @@ function AccountPersonalInfoCard({
   isSubmitting,
   onSubmit,
 }: AccountPersonalInfoCardProps) {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
 
   const genderSelectOptions = useMemo<ResolvedGenderSelectOption[]>(
     () =>
       USER_GENDER_OPTIONS.map((option) => ({
-        label: tCommon(option.labelKey),
+        label: translateCommon(option.labelKey),
         value: option.value,
         iconSrc: option.iconSrc,
       })),
-    [tCommon],
+    [translateCommon],
   )
 
   return (
     <ProCard variant="outlined" className="h-full shadow-sm">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {t('personalInfo.title')}
+          {translate('personalInfo.title')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('personalInfo.subtitle')}
+          {translate('personalInfo.subtitle')}
         </p>
       </div>
 
@@ -76,7 +76,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('personalInfo.nameLabel')}
+                  label={translate('personalInfo.nameLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.NAME}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -86,7 +86,7 @@ function AccountPersonalInfoCard({
                     id={ACCOUNT_PROFILE_FIELD_IDS.NAME}
                     autoComplete="name"
                     maxLength={AUTH_FIELD_LIMITS.NAME_MAX_LENGTH}
-                    placeholder={t('personalInfo.namePlaceholder')}
+                    placeholder={translate('personalInfo.namePlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -94,7 +94,7 @@ function AccountPersonalInfoCard({
             />
 
             <Form.Item
-              label={t('personalInfo.emailLabel')}
+              label={translate('personalInfo.emailLabel')}
               htmlFor={ACCOUNT_PROFILE_FIELD_IDS.EMAIL}
             >
               <Input id={ACCOUNT_PROFILE_FIELD_IDS.EMAIL} value={user.email} disabled />
@@ -107,7 +107,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('personalInfo.phoneLabel')}
+                  label={translate('personalInfo.phoneLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.PHONE}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -119,7 +119,7 @@ function AccountPersonalInfoCard({
                     inputMode="tel"
                     autoComplete="tel"
                     maxLength={AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH}
-                    placeholder={t('personalInfo.phonePlaceholder')}
+                    placeholder={translate('personalInfo.phonePlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -131,7 +131,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('personalInfo.genderLabel')}
+                  label={translate('personalInfo.genderLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -139,7 +139,7 @@ function AccountPersonalInfoCard({
                   <Select<UserGender | undefined, ResolvedGenderSelectOption>
                     id={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
                     allowClear
-                    placeholder={t('personalInfo.genderPlaceholder')}
+                    placeholder={translate('personalInfo.genderPlaceholder')}
                     options={genderSelectOptions}
                     optionRender={(option) => (
                       <GenderOptionLabel
@@ -176,7 +176,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={t('personalInfo.dateOfBirthLabel')}
+                  label={translate('personalInfo.dateOfBirthLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DATE_OF_BIRTH}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -187,7 +187,7 @@ function AccountPersonalInfoCard({
                     className="w-full"
                     allowClear
                     format={DATE_FORMATS.DISPLAY_DATE}
-                    placeholder={t('personalInfo.dateOfBirthPlaceholder')}
+                    placeholder={translate('personalInfo.dateOfBirthPlaceholder')}
                     disabledDate={isDateOutsideBirthRange}
                     value={parseApiDateToDayjs(field.value)}
                     onBlur={field.onBlur}
@@ -204,7 +204,7 @@ function AccountPersonalInfoCard({
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('personalInfo.descriptionLabel')}
+                label={translate('personalInfo.descriptionLabel')}
                 htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -216,7 +216,7 @@ function AccountPersonalInfoCard({
                   rows={DESCRIPTION_TEXTAREA_ROWS}
                   maxLength={AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH}
                   showCount
-                  placeholder={t('personalInfo.descriptionPlaceholder')}
+                  placeholder={translate('personalInfo.descriptionPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>

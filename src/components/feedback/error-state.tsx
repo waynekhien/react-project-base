@@ -21,17 +21,17 @@ function ErrorState({
   fullScreen = true,
   className,
 }: ErrorStateProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const preset = ERROR_STATE_PRESETS[code]
   const themedSrc = useThemedSvgSrc(preset.illustration.src)
-  const resolvedTitle = title ?? t(preset.titleKey)
-  const resolvedDescription = description ?? t(preset.descriptionKey)
+  const resolvedTitle = title ?? translate(preset.titleKey)
+  const resolvedDescription = description ?? translate(preset.descriptionKey)
 
   const content = (
     <div className="flex w-full max-w-xl flex-col items-center">
       <img
         src={themedSrc}
-        alt={t(preset.illustration.altKey)}
+        alt={translate(preset.illustration.altKey)}
         className="h-auto max-h-[54vh] w-full max-w-80 select-none object-contain sm:max-w-96 md:max-w-md lg:max-w-lg xl:max-w-xl"
       />
 

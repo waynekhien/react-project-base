@@ -8,7 +8,7 @@ import { navThemeChanged } from '../../../store/slices/layout-settings.slice.ts'
 import NavThemePreview from './nav-theme-preview.tsx'
 
 function NavThemeSelector() {
-  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const navTheme = useAppSelector((state) => state.layoutSettings.navTheme)
 
@@ -16,10 +16,10 @@ function NavThemeSelector() {
     <div className="flex flex-col gap-3.5">
       <div>
         <h3 className="m-0 text-sm font-semibold leading-5 text-heading">
-          {t('navTheme.title')}
+          {translate('navTheme.title')}
         </h3>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('navTheme.subtitle')}
+          {translate('navTheme.subtitle')}
         </p>
       </div>
 
@@ -50,10 +50,10 @@ function NavThemeSelector() {
 
               <div className="min-w-0">
                 <span className="block text-sm font-semibold leading-5 text-heading">
-                  {t(option.labelKey)}
+                  {translate(option.labelKey)}
                 </span>
                 <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-                  {t(option.descriptionKey)}
+                  {translate(option.descriptionKey)}
                 </p>
               </div>
             </div>

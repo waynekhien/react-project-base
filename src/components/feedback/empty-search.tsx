@@ -10,9 +10,9 @@ interface EmptySearchProps {
 }
 
 function EmptySearch({ title, description, className }: EmptySearchProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const themedIllustrationSrc = useThemedSvgSrc(APP_ILLUSTRATIONS.EMPTY_SEARCH.src)
-  const resolvedTitle = title ?? t('feedback.emptySearchTitle')
+  const resolvedTitle = title ?? translate('feedback.emptySearchTitle')
 
   return (
     <div
@@ -23,7 +23,7 @@ function EmptySearch({ title, description, className }: EmptySearchProps) {
     >
       <img
         src={themedIllustrationSrc}
-        alt={t(APP_ILLUSTRATIONS.EMPTY_SEARCH.altKey)}
+        alt={translate(APP_ILLUSTRATIONS.EMPTY_SEARCH.altKey)}
         className="mb-3 h-auto w-full max-w-52 select-none object-contain"
       />
       <p className="m-0 text-sm font-semibold text-heading">{resolvedTitle}</p>

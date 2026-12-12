@@ -17,14 +17,14 @@ function GithubAuthButton({
   onClick,
   className,
 }: GithubAuthButtonProps) {
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const { handleGithubAuthClick } = useGithubAuth()
 
   return (
     <SocialAuthButton
       iconSrc={AUTH_SOCIAL_ICONS.GITHUB}
       isMonochromeIcon
-      label={label ?? t('social.githubLogin')}
+      label={label ?? translate('social.githubLogin')}
       disabled={disabled}
       onClick={onClick ?? handleGithubAuthClick}
       className={className}

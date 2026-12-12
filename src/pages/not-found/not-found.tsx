@@ -8,9 +8,9 @@ import { ROUTES, ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 
 function NotFoundPage() {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
 
-  useDocumentTitle(t(ROUTE_TITLE_KEYS.NOT_FOUND))
+  useDocumentTitle(translate(ROUTE_TITLE_KEYS.NOT_FOUND))
 
   return (
     <ErrorState
@@ -18,7 +18,7 @@ function NotFoundPage() {
       actions={
         <Link to={ROUTES.HOME}>
           <Button type="primary" size="large" icon={<HomeFilled />}>
-            {t('actions.backHome')}
+            {translate('actions.backHome')}
           </Button>
         </Link>
       }

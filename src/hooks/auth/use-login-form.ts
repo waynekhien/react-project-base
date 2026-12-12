@@ -41,10 +41,10 @@ export interface UseLoginFormResult {
 
 // Hook quản lý form và xử lý submit đăng nhập
 export function useLoginForm(): UseLoginFormResult {
-  const { t: tValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
   const { message } = App.useApp()
   const navigate = useNavigate()
-  const loginSchema = useMemo(() => createLoginSchema(tValidation), [tValidation])
+  const loginSchema = useMemo(() => createLoginSchema(translateValidation), [translateValidation])
 
   const {
     control,

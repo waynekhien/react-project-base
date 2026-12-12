@@ -44,11 +44,11 @@ export interface UseRegisterFormResult {
 
 // Hook quản lý form và xử lý submit đăng ký tài khoản
 export function useRegisterForm(): UseRegisterFormResult {
-  const { t: tValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
   const { message } = App.useApp()
   const navigate = useNavigate()
   const { mutate: submitRegister, isPending } = useRegisterMutation()
-  const registerSchema = useMemo(() => createRegisterSchema(tValidation), [tValidation])
+  const registerSchema = useMemo(() => createRegisterSchema(translateValidation), [translateValidation])
 
   const { control, handleSubmit, formState, setError, trigger } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),

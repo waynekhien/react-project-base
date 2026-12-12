@@ -26,7 +26,7 @@ function MenuUserInfo({
   placement = MenuUserInfoPlacement.HEADER,
   collapsed = false,
 }: MenuUserInfoProps) {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const navigate = useNavigate()
   const { user, logout, isLoggingOut } = useAuth()
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -98,13 +98,13 @@ function MenuUserInfo({
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.PROFILE,
-      label: t('userMenu.profile'),
+      label: translate('userMenu.profile'),
       icon: <IdcardFilled />,
       disabled: isLoggingOut,
     },
     {
       key: MENU_USER_INFO_ACTION_KEYS.LOGOUT,
-      label: t('userMenu.logout'),
+      label: translate('userMenu.logout'),
       icon: isLoggingOut ? <LoadingOutlined spin /> : <RightSquareFilled />,
       danger: true,
       disabled: isLoggingOut,
@@ -124,7 +124,7 @@ function MenuUserInfo({
       <button
         type="button"
         disabled={isLoggingOut}
-        aria-label={t('userMenu.openAriaLabel')}
+        aria-label={translate('userMenu.openAriaLabel')}
         aria-expanded={isDropdownOpen}
         className={cn(
           'block cursor-pointer rounded-md border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-wait disabled:opacity-70',
@@ -133,7 +133,7 @@ function MenuUserInfo({
       >
         <Tooltip
           placement={tooltipPlacement}
-          title={t('userMenu.tooltip')}
+          title={translate('userMenu.tooltip')}
           open={isTooltipOpen}
           onOpenChange={handleTooltipOpenChange}
         >

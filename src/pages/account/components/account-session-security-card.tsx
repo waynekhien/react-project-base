@@ -11,8 +11,8 @@ import { useAuth } from '../../../hooks/auth/use-auth.ts'
 import { useThemedSvgSrc } from '../../../hooks/theme/use-themed-svg-src.ts'
 
 function AccountSessionSecurityCard() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { logoutAll, isLoggingOut } = useAuth()
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
   const themedIllustrationSrc = useThemedSvgSrc(APP_ILLUSTRATIONS.SESSION_SECURITY.src)
@@ -26,17 +26,17 @@ function AccountSessionSecurityCard() {
       >
         <div>
           <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-            {t('security.sessionsTitle')}
+            {translate('security.sessionsTitle')}
           </h2>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {t('security.sessionsSubtitle')}
+            {translate('security.sessionsSubtitle')}
           </p>
         </div>
 
         <div className="my-auto flex items-center justify-center py-3">
           <img
             src={themedIllustrationSrc}
-            alt={tCommon(APP_ILLUSTRATIONS.SESSION_SECURITY.altKey)}
+            alt={translateCommon(APP_ILLUSTRATIONS.SESSION_SECURITY.altKey)}
             className="h-auto w-full max-w-96 select-none object-contain"
           />
         </div>
@@ -49,15 +49,15 @@ function AccountSessionSecurityCard() {
             disabled={isLoggingOut}
             onClick={() => setIsConfirmOpen(true)}
           >
-            {t('security.logoutAllButton')}
+            {translate('security.logoutAllButton')}
           </Button>
         </div>
       </ProCard>
 
       <ConfirmModal
         open={isConfirmOpen}
-        title={t('security.logoutAllConfirmTitle')}
-        subtitle={t('security.logoutAllConfirmSubtitle')}
+        title={translate('security.logoutAllConfirmTitle')}
+        subtitle={translate('security.logoutAllConfirmSubtitle')}
         variant={ConfirmModalVariant.DANGER}
         confirmLoading={isLoggingOut}
         onConfirm={logoutAll}

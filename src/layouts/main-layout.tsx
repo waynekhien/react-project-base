@@ -35,7 +35,7 @@ const MENU_SETTINGS: ProLayoutProps['menu'] = {
 }
 
 function MainLayout() {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -49,7 +49,7 @@ function MainLayout() {
     () => createLayoutToken(colorPrimary, resolvedNavTheme),
     [colorPrimary, resolvedNavTheme],
   )
-  const layoutRouteConfig = useMemo(() => createLayoutRouteConfig(t), [t])
+  const layoutRouteConfig = useMemo(() => createLayoutRouteConfig(translate), [translate])
 
   return (
     <ProLayout

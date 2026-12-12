@@ -14,8 +14,8 @@ import PrimaryColorSelector from './components/primary-color-selector.tsx'
 import ToastPlacementSelector from './components/toast-placement-selector.tsx'
 
 function SettingsPage() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const { message } = App.useApp()
   const dispatch = useAppDispatch()
   const layoutSettings = useAppSelector((state) => state.layoutSettings)
@@ -24,12 +24,12 @@ function SettingsPage() {
 
   function handleResetSettings(): void {
     dispatch(layoutSettingsReset())
-    message.success(t('actions.resetSuccess'))
+    message.success(translate('actions.resetSuccess'))
   }
 
   return (
     <PageContainer
-      title={tCommon(ROUTE_TITLE_KEYS.SETTINGS)}
+      title={translateCommon(ROUTE_TITLE_KEYS.SETTINGS)}
       extra={
         <Button
           type="primary"
@@ -38,7 +38,7 @@ function SettingsPage() {
           disabled={isDefault}
           onClick={handleResetSettings}
         >
-          {t('actions.resetDefaults')}
+          {translate('actions.resetDefaults')}
         </Button>
       }
     >
@@ -46,10 +46,10 @@ function SettingsPage() {
         <ProCard variant="outlined" className="shadow-sm">
           <div>
             <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-              {t('appearance.title')}
+              {translate('appearance.title')}
             </h2>
             <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-              {t('appearance.subtitle')}
+              {translate('appearance.subtitle')}
             </p>
           </div>
 

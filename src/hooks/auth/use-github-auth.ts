@@ -8,12 +8,12 @@ export interface UseGithubAuthResult {
 }
 
 export function useGithubAuth(): UseGithubAuthResult {
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const { message } = App.useApp()
 
   const handleGithubAuthClick = useCallback(() => {
-    message.info(t('social.inDevelopment'))
-  }, [message, t])
+    message.info(translate('social.inDevelopment'))
+  }, [message, translate])
 
   return { handleGithubAuthClick }
 }

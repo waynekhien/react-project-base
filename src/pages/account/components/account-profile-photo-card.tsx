@@ -14,15 +14,15 @@ interface AccountProfilePhotoCardProps {
 }
 
 function AccountProfilePhotoCard({ user, onActionClick }: AccountProfilePhotoCardProps) {
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const avatarText = getAvatarInitials(user.name) || getAvatarInitials(user.email)
 
   return (
     <ProCard variant="outlined" className="shadow-sm">
       <div>
-        <h2 className="m-0 text-base font-semibold leading-6 text-heading">{t('photo.title')}</h2>
+        <h2 className="m-0 text-base font-semibold leading-6 text-heading">{translate('photo.title')}</h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('photo.subtitle')}
+          {translate('photo.subtitle')}
         </p>
       </div>
 
@@ -41,10 +41,10 @@ function AccountProfilePhotoCard({ user, onActionClick }: AccountProfilePhotoCar
             icon={<UploadOutlined />}
             onClick={onActionClick}
           >
-            {t('photo.upload')}
+            {translate('photo.upload')}
           </Button>
           <Button htmlType="button" icon={<DeleteFilled />} onClick={onActionClick}>
-            {t('photo.remove')}
+            {translate('photo.remove')}
           </Button>
         </div>
       </div>

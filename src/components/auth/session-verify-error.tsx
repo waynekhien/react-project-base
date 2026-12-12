@@ -29,7 +29,7 @@ function SessionVerifyError({
   onRetry,
   onLogout,
 }: SessionVerifyErrorProps) {
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
   const errorCode =
     error !== null
       ? resolveErrorStateCode(error)
@@ -42,12 +42,12 @@ function SessionVerifyError({
       : fallbackStatusCode !== null
         ? fallbackMessage
         : null
-  const subtitle = structuredServerMessage ?? t('session.verifyFailedSubtitle')
+  const subtitle = structuredServerMessage ?? translate('session.verifyFailedSubtitle')
 
   return (
     <ErrorState
       code={errorCode}
-      title={t('session.verifyFailedTitle')}
+      title={translate('session.verifyFailedTitle')}
       description={subtitle}
       actions={
         <>
@@ -60,7 +60,7 @@ function SessionVerifyError({
             disabled={isLoggingOut}
             onClick={onRetry}
           >
-            {t('session.retryButton')}
+            {translate('session.retryButton')}
           </Button>
           <Button
             htmlType="button"
@@ -70,7 +70,7 @@ function SessionVerifyError({
             disabled={isRetrying}
             onClick={onLogout}
           >
-            {t('session.logoutButton')}
+            {translate('session.logoutButton')}
           </Button>
         </>
       }

@@ -106,23 +106,23 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
   },
 ]
 
-export function createLayoutRouteConfig(t: CommonTranslator): NonNullable<ProLayoutProps['route']> {
+export function createLayoutRouteConfig(translate: CommonTranslator): NonNullable<ProLayoutProps['route']> {
   return {
     path: ROUTES.HOME,
     routes: [
       {
         path: ROUTES.HOME,
-        name: t(ROUTE_TITLE_KEYS.HOME),
+        name: translate(ROUTE_TITLE_KEYS.HOME),
         icon: createElement(HomeFilled),
       },
       {
         path: ROUTES.SETTINGS,
-        name: t(ROUTE_TITLE_KEYS.SETTINGS),
+        name: translate(ROUTE_TITLE_KEYS.SETTINGS),
         icon: createElement(SettingFilled),
       },
       {
         path: ROUTES.ACCOUNT,
-        name: t(ROUTE_TITLE_KEYS.ACCOUNT),
+        name: translate(ROUTE_TITLE_KEYS.ACCOUNT),
         hideInMenu: true,
       },
     ],

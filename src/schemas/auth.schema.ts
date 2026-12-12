@@ -13,34 +13,34 @@ function isWithinPasswordByteLimit(value: string): boolean {
   return utf8Encoder.encode(value).length <= AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES
 }
 
-function createEmailSchema(t: ValidationTranslator) {
+function createEmailSchema(translate: ValidationTranslator) {
   return z
     .string()
     .trim()
-    .min(1, t('emailRequired'))
+    .min(1, translate('emailRequired'))
     .max(
       AUTH_FIELD_LIMITS.EMAIL_MAX_LENGTH,
-      t('emailMaxLength', { max: AUTH_FIELD_LIMITS.EMAIL_MAX_LENGTH }),
+      translate('emailMaxLength', { max: AUTH_FIELD_LIMITS.EMAIL_MAX_LENGTH }),
     )
-    .pipe(z.email(t('emailInvalid')))
+    .pipe(z.email(translate('emailInvalid')))
 }
 
-function createStrongPasswordSchema(t: ValidationTranslator) {
+function createStrongPasswordSchema(translate: ValidationTranslator) {
   return z
     .string()
-    .min(1, t('passwordRequired'))
+    .min(1, translate('passwordRequired'))
     .min(
       AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH,
-      t('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
+      translate('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
     )
     .refine(
       isWithinPasswordByteLimit,
-      t('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
+      translate('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
     )
-    .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, t('passwordStrength'))
+    .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, translate('passwordStrength'))
 }
 
-function createDateOfBirthSchema(t: ValidationTranslator) {
+function createDateOfBirthSchema(translate: ValidationTranslator) {
   return z
     .string()
     .trim()
@@ -49,7 +49,7 @@ function createDateOfBirthSchema(t: ValidationTranslator) {
       if (!parsedDate) {
         ctx.addIssue({
           code: 'custom',
-          message: t('dateOfBirthInvalid'),
+          message: translate('dateOfBirthInvalid'),
         })
         return
       }
@@ -57,7 +57,7 @@ function createDateOfBirthSchema(t: ValidationTranslator) {
       if (parsedDate.year < AUTH_FIELD_LIMITS.DATE_OF_BIRTH_MIN_YEAR) {
         ctx.addIssue({
           code: 'custom',
-          message: t('dateOfBirthMin', { minYear: AUTH_FIELD_LIMITS.DATE_OF_BIRTH_MIN_YEAR }),
+          message: translate('dateOfBirthMin', { minYear: AUTH_FIELD_LIMITS.DATE_OF_BIRTH_MIN_YEAR }),
         })
         return
       }
@@ -65,62 +65,62 @@ function createDateOfBirthSchema(t: ValidationTranslator) {
       if (isCalendarDateInFuture(parsedDate)) {
         ctx.addIssue({
           code: 'custom',
-          message: t('dateOfBirthFuture'),
+          message: translate('dateOfBirthFuture'),
         })
       }
     })
     .nullable()
 }
 
-export function createLoginSchema(t: ValidationTranslator) {
+export function createLoginSchema(translate: ValidationTranslator) {
   return z.object({
-    email: createEmailSchema(t),
+    email: createEmailSchema(translate),
     password: z
       .string()
-      .min(1, t('passwordRequired'))
+      .min(1, translate('passwordRequired'))
       .max(
         AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH,
-        t('passwordMaxLength', { max: AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH }),
+        translate('passwordMaxLength', { max: AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH }),
       ),
   })
 }
 
-export function createForgotPasswordSchema(t: ValidationTranslator) {
+export function createForgotPasswordSchema(translate: ValidationTranslator) {
   return z.object({
-    email: createEmailSchema(t),
+    email: createEmailSchema(translate),
   })
 }
 
-export function createRegisterSchema(t: ValidationTranslator) {
+export function createRegisterSchema(translate: ValidationTranslator) {
   return z
     .object({
       name: z
         .string()
         .trim()
-        .min(1, t('nameRequired'))
+        .min(1, translate('nameRequired'))
         .max(
           AUTH_FIELD_LIMITS.NAME_MAX_LENGTH,
-          t('nameMaxLength', { max: AUTH_FIELD_LIMITS.NAME_MAX_LENGTH }),
+          translate('nameMaxLength', { max: AUTH_FIELD_LIMITS.NAME_MAX_LENGTH }),
         ),
-      email: createEmailSchema(t),
-      password: createStrongPasswordSchema(t),
-      confirmPassword: z.string().min(1, t('confirmPasswordRequired')),
+      email: createEmailSchema(translate),
+      password: createStrongPasswordSchema(translate),
+      confirmPassword: z.string().min(1, translate('confirmPasswordRequired')),
     })
     .refine((data) => data.password === data.confirmPassword, {
-      message: t('confirmPasswordMismatch'),
+      message: translate('confirmPasswordMismatch'),
       path: ['confirmPassword'],
     })
 }
 
-export function createUpdateProfileSchema(t: ValidationTranslator) {
+export function createUpdateProfileSchema(translate: ValidationTranslator) {
   return z.object({
     name: z
       .string()
       .trim()
-      .min(1, t('nameRequired'))
+      .min(1, translate('nameRequired'))
       .max(
         AUTH_FIELD_LIMITS.NAME_MAX_LENGTH,
-        t('nameMaxLength', { max: AUTH_FIELD_LIMITS.NAME_MAX_LENGTH }),
+        translate('nameMaxLength', { max: AUTH_FIELD_LIMITS.NAME_MAX_LENGTH }),
       ),
     gender: z.enum(UserGender).nullable(),
     phone: z
@@ -128,51 +128,51 @@ export function createUpdateProfileSchema(t: ValidationTranslator) {
       .trim()
       .max(
         AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH,
-        t('phoneMaxLength', { max: AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH }),
+        translate('phoneMaxLength', { max: AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH }),
       )
       .refine((value) => value.length === 0 || AUTH_PATTERNS.PHONE.test(value), {
-        message: t('phoneInvalid'),
+        message: translate('phoneInvalid'),
       }),
-    dateOfBirth: createDateOfBirthSchema(t),
+    dateOfBirth: createDateOfBirthSchema(translate),
     description: z
       .string()
       .max(
         AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH,
-        t('descriptionMaxLength', { max: AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH }),
+        translate('descriptionMaxLength', { max: AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH }),
       ),
   })
 }
 
-export function createChangePasswordSchema(t: ValidationTranslator) {
+export function createChangePasswordSchema(translate: ValidationTranslator) {
   return z
     .object({
       currentPassword: z
         .string()
-        .min(1, t('currentPasswordRequired'))
+        .min(1, translate('currentPasswordRequired'))
         .max(
           AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH,
-          t('passwordMaxLength', { max: AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH }),
+          translate('passwordMaxLength', { max: AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH }),
         ),
       newPassword: z
         .string()
-        .min(1, t('newPasswordRequired'))
+        .min(1, translate('newPasswordRequired'))
         .min(
           AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH,
-          t('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
+          translate('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
         )
         .refine(
           isWithinPasswordByteLimit,
-          t('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
+          translate('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
         )
-        .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, t('passwordStrength')),
-      confirmNewPassword: z.string().min(1, t('confirmPasswordRequired')),
+        .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, translate('passwordStrength')),
+      confirmNewPassword: z.string().min(1, translate('confirmPasswordRequired')),
     })
     .refine((data) => data.newPassword !== data.currentPassword, {
-      message: t('newPasswordMustDiffer'),
+      message: translate('newPasswordMustDiffer'),
       path: ['newPassword'],
     })
     .refine((data) => data.newPassword === data.confirmNewPassword, {
-      message: t('confirmPasswordMismatch'),
+      message: translate('confirmPasswordMismatch'),
       path: ['confirmNewPassword'],
     })
 }

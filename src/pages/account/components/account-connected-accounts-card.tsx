@@ -15,16 +15,16 @@ function AccountConnectedAccountsCard({
   onActionClick,
   className,
 }: AccountConnectedAccountsCardProps) {
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
 
   return (
     <ProCard variant="outlined" className={cn('shadow-sm', className)}>
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {t('connected.title')}
+          {translate('connected.title')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {t('connected.subtitle')}
+          {translate('connected.subtitle')}
         </p>
       </div>
 
@@ -47,13 +47,13 @@ function AccountConnectedAccountsCard({
                   {provider.name}
                 </p>
                 <p className="m-0 truncate text-xs leading-4 text-foreground-muted">
-                  {t('connected.notConnected')}
+                  {translate('connected.notConnected')}
                 </p>
               </div>
             </div>
 
             <Button htmlType="button" size="small" onClick={onActionClick}>
-              {t('connected.connect')}
+              {translate('connected.connect')}
             </Button>
           </div>
         ))}

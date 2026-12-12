@@ -20,8 +20,8 @@ function isAccountTabKey(value: string): value is AccountTabKey {
 }
 
 function AccountPage() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { message } = App.useApp()
   const { user } = useAuth()
   const [activeTab, setActiveTab] = useState<AccountTabKey>(AccountTabKey.ACCOUNT)
@@ -31,16 +31,16 @@ function AccountPage() {
     () => [
       {
         key: AccountTabKey.ACCOUNT,
-        tab: t('tabs.account'),
+        tab: translate('tabs.account'),
         icon: <IdcardFilled />,
       },
       {
         key: AccountTabKey.SECURITY,
-        tab: t('tabs.security'),
+        tab: translate('tabs.security'),
         icon: <LockFilled />,
       },
     ],
-    [t],
+    [translate],
   )
 
   if (!user) {
@@ -48,7 +48,7 @@ function AccountPage() {
   }
 
   function notifyInDevelopment(): void {
-    message.info(t('actions.inDevelopment'))
+    message.info(translate('actions.inDevelopment'))
   }
 
   function handleTabChange(nextKey: string): void {
@@ -59,7 +59,7 @@ function AccountPage() {
 
   return (
     <PageContainer
-      title={tCommon(ROUTE_TITLE_KEYS.ACCOUNT)}
+      title={translateCommon(ROUTE_TITLE_KEYS.ACCOUNT)}
       extra={
         activeTab === AccountTabKey.ACCOUNT ? (
           <div className="flex items-center gap-2">
@@ -68,7 +68,7 @@ function AccountPage() {
               disabled={!isDirty || isSubmitting}
               onClick={onReset}
             >
-              {t('actions.cancel')}
+              {translate('actions.cancel')}
             </Button>
             <Button
               type="primary"
@@ -78,7 +78,7 @@ function AccountPage() {
               loading={isSubmitting}
               disabled={!isDirty || isSubmitting}
             >
-              {t('actions.save')}
+              {translate('actions.save')}
             </Button>
           </div>
         ) : null

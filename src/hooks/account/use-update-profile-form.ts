@@ -53,10 +53,10 @@ export interface UseUpdateProfileFormResult {
 export function useUpdateProfileForm(
   user: UserProfile | undefined,
 ): UseUpdateProfileFormResult {
-  const { t: tValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
+  const { t: translateValidation } = useTranslation(I18N_NAMESPACES.VALIDATION)
   const { message } = App.useApp()
   const { mutate: submitUpdateProfile, isPending } = useUpdateProfileMutation()
-  const updateProfileSchema = useMemo(() => createUpdateProfileSchema(tValidation), [tValidation])
+  const updateProfileSchema = useMemo(() => createUpdateProfileSchema(translateValidation), [translateValidation])
 
   const profileFormValues = useMemo<UpdateProfileFormValues | undefined>(
     () => (user ? toUpdateProfileFormValues(user) : undefined),

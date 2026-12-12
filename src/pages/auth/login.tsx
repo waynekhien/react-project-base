@@ -13,9 +13,9 @@ import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
 
 function LoginPage() {
-  const { t: tCommon } = useTranslation()
-  const { t } = useTranslation(I18N_NAMESPACES.AUTH)
-  const pageTitle = tCommon(ROUTE_TITLE_KEYS.LOGIN)
+  const { t: translateCommon } = useTranslation()
+  const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
+  const pageTitle = translateCommon(ROUTE_TITLE_KEYS.LOGIN)
 
   useDocumentTitle(pageTitle)
 
@@ -23,7 +23,7 @@ function LoginPage() {
 
   return (
     <section className="w-full">
-      <AuthFormHeader title={pageTitle} subtitle={t('login.subtitle')} />
+      <AuthFormHeader title={pageTitle} subtitle={translate('login.subtitle')} />
 
       <form noValidate onSubmit={onSubmit}>
         <Form component={false} layout="vertical" size="large">
@@ -32,7 +32,7 @@ function LoginPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.emailLabel')}
+                label={translate('fields.emailLabel')}
                 htmlFor={AUTH_LOGIN_FIELD_IDS.EMAIL}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -44,7 +44,7 @@ function LoginPage() {
                   inputMode="email"
                   autoComplete="email"
                   prefix={<MailFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.emailPlaceholder')}
+                  placeholder={translate('fields.emailPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -56,7 +56,7 @@ function LoginPage() {
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={t('fields.passwordLabel')}
+                label={translate('fields.passwordLabel')}
                 htmlFor={AUTH_LOGIN_FIELD_IDS.PASSWORD}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -67,7 +67,7 @@ function LoginPage() {
                   id={AUTH_LOGIN_FIELD_IDS.PASSWORD}
                   autoComplete="current-password"
                   prefix={<LockFilled className="text-foreground-subtle" />}
-                  placeholder={t('fields.passwordPlaceholder')}
+                  placeholder={translate('fields.passwordPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
@@ -79,7 +79,7 @@ function LoginPage() {
               to={ROUTES.FORGOT_PASSWORD}
               className="text-sm font-medium text-primary hover:underline"
             >
-              {t('login.forgotPasswordLink')}
+              {translate('login.forgotPasswordLink')}
             </Link>
           </div>
 
@@ -90,24 +90,24 @@ function LoginPage() {
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {t('login.submitButton')}
+            {translate('login.submitButton')}
           </Button>
         </Form>
       </form>
 
       <Divider plain className="my-5">
-        <span className="text-xs font-medium text-foreground-muted">{t('social.divider')}</span>
+        <span className="text-xs font-medium text-foreground-muted">{translate('social.divider')}</span>
       </Divider>
 
       <div className="flex flex-col gap-3">
-        <GoogleAuthButton label={t('social.googleLogin')} disabled={isSubmitting} />
-        <GithubAuthButton label={t('social.githubLogin')} disabled={isSubmitting} />
+        <GoogleAuthButton label={translate('social.googleLogin')} disabled={isSubmitting} />
+        <GithubAuthButton label={translate('social.githubLogin')} disabled={isSubmitting} />
       </div>
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
-        {t('login.registerPrompt')}{' '}
+        {translate('login.registerPrompt')}{' '}
         <Link to={ROUTES.REGISTER} className="font-semibold text-primary hover:underline">
-          {t('login.registerLink')}
+          {translate('login.registerLink')}
         </Link>
       </p>
     </section>

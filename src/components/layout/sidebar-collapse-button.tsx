@@ -9,8 +9,8 @@ interface SidebarCollapseButtonProps {
 }
 
 function SidebarCollapseButton({ collapsed, onToggle }: SidebarCollapseButtonProps) {
-  const { t } = useTranslation()
-  const actionLabel = collapsed ? t('sidebar.expand') : t('sidebar.collapse')
+  const { t: translate } = useTranslation()
+  const actionLabel = collapsed ? translate('sidebar.expand') : translate('sidebar.collapse')
 
   function handleClick(event: MouseEvent<HTMLElement>) {
     event.stopPropagation()

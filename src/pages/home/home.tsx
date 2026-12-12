@@ -4,10 +4,10 @@ import PageInDevelopment from '../../components/feedback/page-in-development.tsx
 import { ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 
 function HomePage() {
-  const { t } = useTranslation()
+  const { t: translate } = useTranslation()
 
   return (
-    <PageContainer title={t(ROUTE_TITLE_KEYS.HOME)}>
+    <PageContainer title={translate(ROUTE_TITLE_KEYS.HOME)}>
       <PageInDevelopment />
     </PageContainer>
   )
