@@ -4,6 +4,7 @@ import { Suspense, useMemo } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/common/brand-logo.tsx'
 import PageLoading from '../components/feedback/page-loading.tsx'
+import MenuSearch from '../components/layout/menu-search.tsx'
 import MenuUserInfo from '../components/layout/menu-user-info.tsx'
 import SideSiderHeader from '../components/layout/side-sider-header.tsx'
 import SidebarBrand from '../components/layout/sidebar-brand.tsx'
@@ -11,6 +12,7 @@ import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.
 import {
   LAYOUT_CONFIG,
   LAYOUT_ROUTE_CONFIG,
+  MenuSearchPlacement,
   MenuUserInfoPlacement,
   createLayoutToken,
 } from '../constants/layout.constant.ts'
@@ -80,9 +82,24 @@ function MainLayout() {
         }
 
         return (
-          <SidebarCollapseButton
-            collapsed={sidebarCollapsed}
-            onToggle={() => dispatch(toggleSidebar())}
+          <div className="flex h-full items-center gap-3">
+            <SidebarCollapseButton
+              collapsed={sidebarCollapsed}
+              onToggle={() => dispatch(toggleSidebar())}
+            />
+            <MenuSearch placement={MenuSearchPlacement.HEADER} />
+          </div>
+        )
+      }}
+      menuExtraRender={(siderProps) => {
+        if (siderProps.isMobile || layoutMode !== LayoutMode.SIDE) {
+          return null
+        }
+
+        return (
+          <MenuSearch
+            placement={MenuSearchPlacement.SIDER}
+            collapsed={Boolean(siderProps.collapsed)}
           />
         )
       }}

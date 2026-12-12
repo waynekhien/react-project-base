@@ -127,8 +127,8 @@ Feedback states use Ant Design's semantic status tokens (automatically adapted b
 
 ### 5.1 Application Shell (`MainLayout` — Ant Design `ProLayout`)
 - **Configurable Navigation Modes:**
-  - `Mix` *(Default)*: `56px` fixed translucent top header + `240px` fixed left sidebar.
-  - `Side`: Full-height `240px` left sidebar with integrated brand header and collapse toggle.
+  - `Mix` *(Default)*: `64px` fixed translucent top header + `280px` fixed left sidebar.
+  - `Side`: Full-height `280px` left sidebar with integrated brand header and collapse toggle.
 - **Content Grid:** Full-width `PageContainer` with `16px` (`gap-4`) vertical spacing between `ProCard` sections; responsive mobile padding reductions (`12px` horizontal, `16px` vertical) below `768px`.
 
 ### 5.2 Authentication Shell (`AuthLayout`)

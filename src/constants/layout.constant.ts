@@ -9,7 +9,8 @@ import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.t
 
 export const LAYOUT_CONFIG = {
   TITLE: ENV.APP_NAME,
-  SIDER_WIDTH: 240,
+  HEADER_HEIGHT: 64,
+  SIDER_WIDTH: 280,
   FIXED_HEADER: true,
   FIX_SIDERBAR: true,
 } as const
@@ -33,6 +34,20 @@ export const MENU_USER_INFO_COPY = {
   TRIGGER_ARIA_LABEL: 'Mở menu tài khoản',
   PROFILE_LABEL: ROUTE_TITLES.ACCOUNT,
   LOGOUT_LABEL: AUTH_SESSION_COPY.LOGOUT_BUTTON,
+} as const
+
+export const MenuSearchPlacement = {
+  HEADER: 'header',
+  SIDER: 'sider',
+} as const
+
+export type MenuSearchPlacement =
+  (typeof MenuSearchPlacement)[keyof typeof MenuSearchPlacement]
+
+export const MENU_SEARCH_COPY = {
+  PLACEHOLDER: 'Tìm kiếm...',
+  TOOLTIP_TITLE: 'Tìm kiếm',
+  ARIA_LABEL: 'Mở tìm kiếm menu',
 } as const
 
 export const LAYOUT_ROUTE_CONFIG: NonNullable<ProLayoutProps['route']> = {
@@ -66,6 +81,7 @@ export function createLayoutToken(
   return {
     bgLayout: palette.LAYOUT_BG,
     header: {
+      heightLayoutHeader: LAYOUT_CONFIG.HEADER_HEIGHT,
       colorBgHeader: palette.HEADER_BG,
       colorBgScrollHeader: palette.SURFACE_BG,
       colorHeaderTitle: palette.TEXT_HEADING,

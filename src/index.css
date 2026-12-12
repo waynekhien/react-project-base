@@ -93,6 +93,16 @@
     padding-inline: 8px;
   }
 
+  .ant-pro-sider-extra {
+    margin-inline: 4px;
+    margin-block: 10px 6px;
+  }
+
+  .ant-pro-sider-collapsed .ant-pro-sider-extra {
+    margin-inline: 0;
+    margin-block: 8px 4px;
+  }
+
   @media (max-width: 767px) {
     .ant-pro-global-header {
       margin-inline: 12px;
