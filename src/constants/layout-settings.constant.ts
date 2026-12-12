@@ -53,12 +53,12 @@ export const LAYOUT_MODE_OPTIONS: LayoutModeOption[] = [
   {
     value: LayoutMode.MIX,
     label: 'Kết hợp (Mix)',
-    description: 'Header phía trên kết hợp menu dọc bên trái',
+    description: 'Thanh đầu trang cùng menu dọc bên trái',
   },
   {
     value: LayoutMode.SIDE,
     label: 'Thanh bên (Side)',
-    description: 'Menu dọc xuyên suốt từ trên xuống bên trái',
+    description: 'Menu dọc toàn chiều cao ở cạnh trái',
   },
 ]
 
@@ -71,18 +71,18 @@ export interface NavThemeOption {
 export const NAV_THEME_OPTIONS: NavThemeOption[] = [
   {
     value: NavThemeMode.LIGHT,
-    label: 'Giao diện Sáng',
-    description: 'Nền sáng rõ nét, phù hợp môi trường ban ngày',
+    label: 'Sáng',
+    description: 'Nền sáng rõ nét cho ban ngày',
   },
   {
     value: NavThemeMode.REAL_DARK,
-    label: 'Giao diện Tối',
-    description: 'Nền tối dịu mắt, giảm chói khi làm việc lâu',
+    label: 'Tối',
+    description: 'Nền tối dịu mắt khi làm việc lâu',
   },
   {
     value: NavThemeMode.SYSTEM,
-    label: 'Theo hệ thống',
-    description: 'Tự động đồng bộ Sáng / Tối theo cài đặt thiết bị',
+    label: 'Hệ thống',
+    description: 'Tự động theo cài đặt thiết bị',
   },
 ]
 
@@ -99,6 +99,26 @@ export const TOAST_PLACEMENT_OPTIONS: ToastPlacementOption[] = [
   { value: ToastPlacement.BOTTOM, label: 'Dưới giữa' },
   { value: ToastPlacement.BOTTOM_RIGHT, label: 'Dưới phải' },
 ]
+
+export const SETTINGS_PAGE_COPY = {
+  RESET_BUTTON: 'Khôi phục mặc định',
+  APPEARANCE_TITLE: 'Giao diện & Màu sắc',
+  APPEARANCE_SUBTITLE: 'Tùy chỉnh chủ đề sáng tối và màu nhấn cho toàn bộ ứng dụng.',
+  NAV_THEME_TITLE: 'Chế độ hiển thị',
+  NAV_THEME_SUBTITLE: 'Chuyển đổi giữa nền sáng, nền tối hoặc đồng bộ theo thiết bị.',
+  PRIMARY_COLOR_TITLE: 'Màu chủ đạo',
+  PRIMARY_COLOR_SUBTITLE: 'Áp dụng cho nút bấm, liên kết và mục đang chọn.',
+  PRIMARY_COLOR_ACTIVE_LABEL: 'Màu đang dùng',
+  PRIMARY_COLOR_CUSTOM_LABEL: 'Tùy chỉnh',
+  PRIMARY_COLOR_ARIA_PREFIX: 'Chọn màu chủ đạo',
+  LAYOUT_MODE_TITLE: 'Kiểu bố cục',
+  LAYOUT_MODE_SUBTITLE: 'Chọn cấu trúc thanh điều hướng phù hợp với thói quen làm việc.',
+  LAYOUT_MODE_DESKTOP_BADGE: 'Áp dụng màn hình lớn',
+  TOAST_PLACEMENT_TITLE: 'Vị trí thông báo',
+  TOAST_PLACEMENT_SUBTITLE: 'Chọn góc màn hình hiển thị các thông báo nhanh trên toàn ứng dụng.',
+  TOAST_PLACEMENT_PREVIEW_BUTTON: 'Xem thử',
+  TOAST_PLACEMENT_PREVIEW_PREFIX: 'Thông báo hiển thị ở vị trí:',
+} as const
 
 export const TOAST_MESSAGE_OFFSET_TOP = 24
 

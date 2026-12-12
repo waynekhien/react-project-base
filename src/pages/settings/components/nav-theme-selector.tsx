@@ -1,5 +1,8 @@
-import { Typography } from 'antd'
-import { NAV_THEME_OPTIONS } from '../../../constants/layout-settings.constant.ts'
+import { CheckOutlined } from '@ant-design/icons'
+import {
+  NAV_THEME_OPTIONS,
+  SETTINGS_PAGE_COPY,
+} from '../../../constants/layout-settings.constant.ts'
 import { cn } from '../../../lib/cn.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { navThemeChanged } from '../../../store/slices/layout-settings.slice.ts'
@@ -10,14 +13,14 @@ function NavThemeSelector() {
   const navTheme = useAppSelector((state) => state.layoutSettings.navTheme)
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-3.5">
       <div>
-        <Typography.Text strong className="block text-sm">
-          Chế độ hiển thị
-        </Typography.Text>
-        <Typography.Text type="secondary" className="text-xs">
-          Chuyển đổi giữa nền sáng, nền tối hoặc tự động đồng bộ theo hệ thống.
-        </Typography.Text>
+        <h3 className="m-0 text-sm font-semibold leading-5 text-heading">
+          {SETTINGS_PAGE_COPY.NAV_THEME_TITLE}
+        </h3>
+        <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
+          {SETTINGS_PAGE_COPY.NAV_THEME_SUBTITLE}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -28,21 +31,31 @@ function NavThemeSelector() {
             aria-pressed={navTheme === option.value}
             onClick={() => dispatch(navThemeChanged(option.value))}
             className={cn(
-              'relative flex cursor-pointer flex-col gap-3 rounded-lg border-2 p-3 text-left transition-all',
+              'flex cursor-pointer flex-col gap-2.5 rounded-xl border p-2.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
               navTheme === option.value
-                ? 'border-primary bg-surface-subtle/70 shadow-sm'
-                : 'border-default hover:border-strong',
+                ? 'border-primary bg-surface-subtle ring-1 ring-primary'
+                : 'border-default bg-surface hover:border-strong hover:bg-surface-subtle/50',
             )}
           >
-            <NavThemePreview mode={option.value} selected={navTheme === option.value} />
+            <NavThemePreview mode={option.value} />
 
-            <div>
-              <Typography.Text strong className="block text-sm">
-                {option.label}
-              </Typography.Text>
-              <Typography.Text type="secondary" className="text-xs">
-                {option.description}
-              </Typography.Text>
+            <div className="flex items-start gap-2.5 px-0.5">
+              {navTheme === option.value ? (
+                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] text-primary-foreground">
+                  <CheckOutlined />
+                </span>
+              ) : (
+                <span className="mt-0.5 size-4 shrink-0 rounded-full border border-strong" />
+              )}
+
+              <div className="min-w-0">
+                <span className="block text-sm font-semibold leading-5 text-heading">
+                  {option.label}
+                </span>
+                <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
+                  {option.description}
+                </p>
+              </div>
             </div>
           </button>
         ))}

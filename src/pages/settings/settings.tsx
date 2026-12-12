@@ -1,7 +1,10 @@
 import { UndoOutlined } from '@ant-design/icons'
 import { PageContainer, ProCard } from '@ant-design/pro-components'
-import { App, Button, Divider } from 'antd'
-import { LAYOUT_SETTINGS_RESET_MESSAGE } from '../../constants/layout-settings.constant.ts'
+import { App, Button } from 'antd'
+import {
+  LAYOUT_SETTINGS_RESET_MESSAGE,
+  SETTINGS_PAGE_COPY,
+} from '../../constants/layout-settings.constant.ts'
 import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
 import { isDefaultLayoutSettings } from '../../lib/layout-settings-storage.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
@@ -18,7 +21,7 @@ function SettingsPage() {
 
   const isDefault = isDefaultLayoutSettings(layoutSettings)
 
-  function handleResetSettings() {
+  function handleResetSettings(): void {
     dispatch(layoutSettingsReset())
     message.success(LAYOUT_SETTINGS_RESET_MESSAGE)
   }
@@ -29,28 +32,58 @@ function SettingsPage() {
       extra={
         <Button
           type="primary"
+          htmlType="button"
           icon={<UndoOutlined />}
           disabled={isDefault}
           onClick={handleResetSettings}
         >
-          Khôi phục mặc định
+          {SETTINGS_PAGE_COPY.RESET_BUTTON}
         </Button>
       }
     >
-      <div className="grid grid-cols-1 gap-4">
-        <ProCard title="Kiểu bố cục" variant="outlined" className="shadow-sm">
-          <LayoutModeSelector />
+      <div className="space-y-4">
+        <ProCard variant="outlined" className="shadow-sm">
+          <div>
+            <h2 className="m-0 text-base font-semibold leading-6 text-heading">
+              {SETTINGS_PAGE_COPY.APPEARANCE_TITLE}
+            </h2>
+            <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
+              {SETTINGS_PAGE_COPY.APPEARANCE_SUBTITLE}
+            </p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-12">
+            <div className="xl:col-span-7">
+              <NavThemeSelector />
+            </div>
+
+            <div className="border-t border-subtle pt-5 xl:col-span-5 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-6">
+              <PrimaryColorSelector />
+            </div>
+          </div>
         </ProCard>
 
-        <ProCard title="Giao diện & Màu sắc" variant="outlined" className="shadow-sm">
-          <NavThemeSelector />
-          <Divider className="my-5" />
-          <PrimaryColorSelector />
-        </ProCard>
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <div className="xl:col-span-5">
+            <ProCard
+              variant="outlined"
+              className="flex h-full flex-col shadow-sm"
+              classNames={{ body: 'flex flex-1 flex-col' }}
+            >
+              <LayoutModeSelector />
+            </ProCard>
+          </div>
 
-        <ProCard title="Thông báo" variant="outlined" className="shadow-sm">
-          <ToastPlacementSelector />
-        </ProCard>
+          <div className="xl:col-span-7">
+            <ProCard
+              variant="outlined"
+              className="flex h-full flex-col shadow-sm"
+              classNames={{ body: 'flex flex-1 flex-col' }}
+            >
+              <ToastPlacementSelector />
+            </ProCard>
+          </div>
+        </div>
       </div>
     </PageContainer>
   )
