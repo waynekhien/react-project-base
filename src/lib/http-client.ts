@@ -21,6 +21,7 @@ import {
   hasAccessToken,
   setAccessToken,
 } from './auth-token.ts'
+import { getCurrentLocale } from './i18n.ts'
 
 declare module 'axios' {
   export interface InternalAxiosRequestConfig {
@@ -77,6 +78,10 @@ function notifySessionExpired(
     broadcastAuthSync({ type: AuthSyncEventType.SESSION_CLEARED })
     authSessionExpiredListener?.(reason, serverMessage)
   }
+}
+
+function setAcceptLanguageHeader(config: InternalAxiosRequestConfig): void {
+  config.headers.set(HTTP_HEADER.ACCEPT_LANGUAGE, getCurrentLocale())
 }
 
 function setAuthorizationHeader(config: InternalAxiosRequestConfig, accessToken: string): void {
@@ -156,6 +161,11 @@ const sharedAxiosConfig = {
 
 const refreshHttpClient = axios.create(sharedAxiosConfig)
 
+refreshHttpClient.interceptors.request.use((config) => {
+  setAcceptLanguageHeader(config)
+  return config
+})
+
 function requestSingleFlightRefresh(options: SingleFlightRefreshOptions): Promise<string> {
   if (activeRefreshPromise !== null) {
     return activeRefreshPromise
@@ -234,6 +244,8 @@ export function refreshAccessTokenForBootstrap(): Promise<string> {
 export const httpClient = axios.create(sharedAxiosConfig)
 
 httpClient.interceptors.request.use((config) => {
+  setAcceptLanguageHeader(config)
+
   if (matchesEndpointList(config.url, AUTH_PUBLIC_ENDPOINTS)) {
     return config
   }
