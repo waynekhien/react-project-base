@@ -1,18 +1,17 @@
 import { ProCard } from '@ant-design/pro-components'
 import { DatePicker, Form, Input, Select } from 'antd'
+import { useMemo } from 'react'
 import type { BaseSyntheticEvent } from 'react'
 import { Controller } from 'react-hook-form'
 import type { Control } from 'react-hook-form'
-import {
-  ACCOUNT_PERSONAL_INFO_COPY,
-  ACCOUNT_PROFILE_FIELD_IDS,
-} from '../../../constants/account.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { ACCOUNT_PROFILE_FIELD_IDS } from '../../../constants/account.constant.ts'
 import {
   AUTH_FIELD_LIMITS,
   USER_GENDER_OPTIONS,
 } from '../../../constants/auth-validation.constant.ts'
-import type { UserGenderOption } from '../../../constants/auth-validation.constant.ts'
 import { DATE_FORMATS } from '../../../constants/date.constant.ts'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import {
   formatDayjsToApiDate,
   isDateOutsideBirthRange,
@@ -23,7 +22,12 @@ import type { UserGender, UserProfile } from '../../../types/auth.type.ts'
 import GenderOptionLabel from './gender-option-label.tsx'
 
 const DESCRIPTION_TEXTAREA_ROWS = 8
-const GENDER_SELECT_OPTIONS = [...USER_GENDER_OPTIONS]
+
+interface ResolvedGenderSelectOption {
+  label: string
+  value: UserGender
+  iconSrc: string
+}
 
 interface AccountPersonalInfoCardProps {
   user: UserProfile
@@ -40,14 +44,27 @@ function AccountPersonalInfoCard({
   isSubmitting,
   onSubmit,
 }: AccountPersonalInfoCardProps) {
+  const { t: tCommon } = useTranslation()
+  const { t } = useTranslation(I18N_NAMESPACES.ACCOUNT)
+
+  const genderSelectOptions = useMemo<ResolvedGenderSelectOption[]>(
+    () =>
+      USER_GENDER_OPTIONS.map((option) => ({
+        label: tCommon(option.labelKey),
+        value: option.value,
+        iconSrc: option.iconSrc,
+      })),
+    [tCommon],
+  )
+
   return (
     <ProCard variant="outlined" className="h-full shadow-sm">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-          {ACCOUNT_PERSONAL_INFO_COPY.TITLE}
+          {t('personalInfo.title')}
         </h2>
         <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-          {ACCOUNT_PERSONAL_INFO_COPY.SUBTITLE}
+          {t('personalInfo.subtitle')}
         </p>
       </div>
 
@@ -59,7 +76,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_PERSONAL_INFO_COPY.NAME_LABEL}
+                  label={t('personalInfo.nameLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.NAME}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -69,7 +86,7 @@ function AccountPersonalInfoCard({
                     id={ACCOUNT_PROFILE_FIELD_IDS.NAME}
                     autoComplete="name"
                     maxLength={AUTH_FIELD_LIMITS.NAME_MAX_LENGTH}
-                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.NAME_PLACEHOLDER}
+                    placeholder={t('personalInfo.namePlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -77,7 +94,7 @@ function AccountPersonalInfoCard({
             />
 
             <Form.Item
-              label={ACCOUNT_PERSONAL_INFO_COPY.EMAIL_LABEL}
+              label={t('personalInfo.emailLabel')}
               htmlFor={ACCOUNT_PROFILE_FIELD_IDS.EMAIL}
             >
               <Input id={ACCOUNT_PROFILE_FIELD_IDS.EMAIL} value={user.email} disabled />
@@ -90,7 +107,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_PERSONAL_INFO_COPY.PHONE_LABEL}
+                  label={t('personalInfo.phoneLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.PHONE}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -102,7 +119,7 @@ function AccountPersonalInfoCard({
                     inputMode="tel"
                     autoComplete="tel"
                     maxLength={AUTH_FIELD_LIMITS.PHONE_MAX_LENGTH}
-                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.PHONE_PLACEHOLDER}
+                    placeholder={t('personalInfo.phonePlaceholder')}
                     disabled={isSubmitting}
                   />
                 </Form.Item>
@@ -114,16 +131,16 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_PERSONAL_INFO_COPY.GENDER_LABEL}
+                  label={t('personalInfo.genderLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
                 >
-                  <Select<UserGender | undefined, UserGenderOption>
+                  <Select<UserGender | undefined, ResolvedGenderSelectOption>
                     id={ACCOUNT_PROFILE_FIELD_IDS.GENDER}
                     allowClear
-                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.GENDER_PLACEHOLDER}
-                    options={GENDER_SELECT_OPTIONS}
+                    placeholder={t('personalInfo.genderPlaceholder')}
+                    options={genderSelectOptions}
                     optionRender={(option) => (
                       <GenderOptionLabel
                         iconSrc={option.data.iconSrc}
@@ -131,7 +148,7 @@ function AccountPersonalInfoCard({
                       />
                     )}
                     labelRender={({ label, value }) => {
-                      const selectedOption = GENDER_SELECT_OPTIONS.find(
+                      const selectedOption = genderSelectOptions.find(
                         (item) => item.value === value,
                       )
                       if (!selectedOption) {
@@ -159,7 +176,7 @@ function AccountPersonalInfoCard({
               control={control}
               render={({ field, fieldState }) => (
                 <Form.Item
-                  label={ACCOUNT_PERSONAL_INFO_COPY.DATE_OF_BIRTH_LABEL}
+                  label={t('personalInfo.dateOfBirthLabel')}
                   htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DATE_OF_BIRTH}
                   validateStatus={fieldState.error ? 'error' : undefined}
                   help={fieldState.error?.message}
@@ -170,7 +187,7 @@ function AccountPersonalInfoCard({
                     className="w-full"
                     allowClear
                     format={DATE_FORMATS.DISPLAY_DATE}
-                    placeholder={ACCOUNT_PERSONAL_INFO_COPY.DATE_OF_BIRTH_PLACEHOLDER}
+                    placeholder={t('personalInfo.dateOfBirthPlaceholder')}
                     disabledDate={isDateOutsideBirthRange}
                     value={parseApiDateToDayjs(field.value)}
                     onBlur={field.onBlur}
@@ -187,7 +204,7 @@ function AccountPersonalInfoCard({
             control={control}
             render={({ field, fieldState }) => (
               <Form.Item
-                label={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_LABEL}
+                label={t('personalInfo.descriptionLabel')}
                 htmlFor={ACCOUNT_PROFILE_FIELD_IDS.DESCRIPTION}
                 validateStatus={fieldState.error ? 'error' : undefined}
                 help={fieldState.error?.message}
@@ -199,7 +216,7 @@ function AccountPersonalInfoCard({
                   rows={DESCRIPTION_TEXTAREA_ROWS}
                   maxLength={AUTH_FIELD_LIMITS.DESCRIPTION_MAX_LENGTH}
                   showCount
-                  placeholder={ACCOUNT_PERSONAL_INFO_COPY.DESCRIPTION_PLACEHOLDER}
+                  placeholder={t('personalInfo.descriptionPlaceholder')}
                   disabled={isSubmitting}
                 />
               </Form.Item>
