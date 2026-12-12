@@ -1,4 +1,7 @@
-export const DATE_LOCALE = 'vi' as const
+import { DEFAULT_LOCALE } from './i18n.constant.ts'
+import type { AppLocale } from './i18n.constant.ts'
+
+export const DATE_LOCALE: AppLocale = DEFAULT_LOCALE
 
 export const DATE_FORMATS = {
   // Chuẩn giao tiếp API / lưu trữ

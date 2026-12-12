@@ -1,28 +1,33 @@
 import { StyleProvider } from '@ant-design/cssinjs'
 import { IconProvider } from '@ant-design/icons'
 import { App as AntdApp, ConfigProvider } from 'antd'
-import type { AppProps } from 'antd'
+import type { AppProps, ConfigProviderProps } from 'antd'
+import enUS from 'antd/locale/en_US'
 import viVN from 'antd/locale/vi_VN'
 import { useEffect, useMemo } from 'react'
 import type { PropsWithChildren } from 'react'
+import { AppLocale } from '../constants/i18n.constant.ts'
 import {
   TOAST_MESSAGE_OFFSET_TOP,
   TOAST_MESSAGE_PLACEMENT_CLASSES,
 } from '../constants/layout-settings.constant.ts'
 import { THEME_CSS_VARIABLES, createAntdTheme } from '../constants/theme.constant.ts'
 import { useResolvedNavTheme } from '../hooks/theme/use-resolved-nav-theme.ts'
-import { configureDateLocale } from '../lib/date.ts'
 import { syncDocumentFavicon } from '../lib/favicon.ts'
 import { useAppSelector } from '../store/hooks.ts'
 import { NavThemeMode } from '../types/layout-settings.type.ts'
 
 const ICON_PROVIDER_VALUE = { layer: 'antd' }
 
-configureDateLocale()
+const ANTD_LOCALES: Record<AppLocale, NonNullable<ConfigProviderProps['locale']>> = {
+  [AppLocale.EN]: enUS,
+  [AppLocale.VI]: viVN,
+}
 
 function AntdProvider({ children }: PropsWithChildren) {
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
   const toastPlacement = useAppSelector((state) => state.layoutSettings.toastPlacement)
+  const locale = useAppSelector((state) => state.layoutSettings.locale)
   const resolvedNavTheme = useResolvedNavTheme()
   const isDarkMode = resolvedNavTheme === NavThemeMode.REAL_DARK
 
@@ -59,7 +64,7 @@ function AntdProvider({ children }: PropsWithChildren) {
   return (
     <StyleProvider layer>
       <IconProvider value={ICON_PROVIDER_VALUE}>
-        <ConfigProvider theme={antdTheme} locale={viVN}>
+        <ConfigProvider theme={antdTheme} locale={ANTD_LOCALES[locale]}>
           <AntdApp notification={antdNotificationConfig} message={antdMessageConfig}>
             {children}
           </AntdApp>

@@ -7,7 +7,6 @@ import {
   I18N_NAMESPACE_LIST,
   SUPPORTED_LOCALES,
 } from '../constants/i18n.constant.ts'
-import { LAYOUT_SETTINGS_STORAGE_KEY } from '../constants/layout-settings.constant.ts'
 import enAccount from '../locales/en/account.json'
 import enAuth from '../locales/en/auth.json'
 import enCommon from '../locales/en/common.json'
@@ -18,6 +17,9 @@ import viAuth from '../locales/vi/auth.json'
 import viCommon from '../locales/vi/common.json'
 import viSettings from '../locales/vi/settings.json'
 import viValidation from '../locales/vi/validation.json'
+import { configureDateLocale } from './date.ts'
+import { loadLayoutSettings } from './layout-settings-storage.ts'
+import { isAppLocale } from './locale.ts'
 
 const EN_RESOURCES = {
   [I18N_NAMESPACES.COMMON]: enCommon,
@@ -42,41 +44,6 @@ export const I18N_RESOURCES = {
   [AppLocale.VI]: VI_RESOURCES,
 } as const
 
-const SUPPORTED_LOCALE_VALUES: readonly string[] = SUPPORTED_LOCALES
-
-export function isAppLocale(value: unknown): value is AppLocale {
-  return typeof value === 'string' && SUPPORTED_LOCALE_VALUES.includes(value)
-}
-
-function readInitialLocale(): AppLocale {
-  if (typeof window === 'undefined') {
-    return DEFAULT_LOCALE
-  }
-
-  const storedValue = window.localStorage.getItem(LAYOUT_SETTINGS_STORAGE_KEY)
-  if (storedValue === null) {
-    return DEFAULT_LOCALE
-  }
-
-  try {
-    const parsed: unknown = JSON.parse(storedValue)
-    if (
-      typeof parsed === 'object' &&
-      parsed !== null &&
-      !Array.isArray(parsed) &&
-      'locale' in parsed &&
-      isAppLocale(parsed.locale)
-    ) {
-      return parsed.locale
-    }
-
-    return DEFAULT_LOCALE
-  } catch (error: unknown) {
-    console.error('[i18n] Failed to parse saved locale from layout settings:', error)
-    throw new Error('Failed to parse saved locale from localStorage', { cause: error })
-  }
-}
-
 export function getCurrentLocale(): AppLocale {
   const activeLanguage = i18n.resolvedLanguage ?? i18n.language
   if (isAppLocale(activeLanguage)) {
@@ -87,9 +54,12 @@ export function getCurrentLocale(): AppLocale {
   return isAppLocale(baseLanguage) ? baseLanguage : DEFAULT_LOCALE
 }
 
+const initialLocale = loadLayoutSettings().locale
+configureDateLocale(initialLocale)
+
 void i18n.use(initReactI18next).init({
   resources: I18N_RESOURCES,
-  lng: readInitialLocale(),
+  lng: initialLocale,
   fallbackLng: DEFAULT_LOCALE,
   supportedLngs: [...SUPPORTED_LOCALES],
   ns: [...I18N_NAMESPACE_LIST],

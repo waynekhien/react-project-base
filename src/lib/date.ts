@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import type { ConfigType, Dayjs } from 'dayjs'
+import 'dayjs/locale/en'
 import 'dayjs/locale/vi'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import { AUTH_FIELD_LIMITS } from '../constants/auth-validation.constant.ts'
@@ -11,6 +12,7 @@ import {
   DATE_LOCALE,
 } from '../constants/date.constant.ts'
 import type { DateFormat } from '../constants/date.constant.ts'
+import type { AppLocale } from '../constants/i18n.constant.ts'
 
 dayjs.extend(customParseFormat)
 dayjs.locale(DATE_LOCALE)
@@ -24,7 +26,7 @@ export interface CalendarDateParts {
   day: number
 }
 
-export function configureDateLocale(locale: string = DATE_LOCALE): void {
+export function configureDateLocale(locale: AppLocale = DATE_LOCALE): void {
   dayjs.locale(locale)
 }
 
