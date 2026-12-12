@@ -1,11 +1,9 @@
 import { UndoOutlined } from '@ant-design/icons'
 import { PageContainer, ProCard } from '@ant-design/pro-components'
 import { App, Button } from 'antd'
-import {
-  LAYOUT_SETTINGS_RESET_MESSAGE,
-  SETTINGS_PAGE_COPY,
-} from '../../constants/layout-settings.constant.ts'
-import { ROUTE_TITLES } from '../../constants/routes.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
+import { ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { isDefaultLayoutSettings } from '../../lib/layout-settings-storage.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
 import { layoutSettingsReset } from '../../store/slices/layout-settings.slice.ts'
@@ -16,6 +14,8 @@ import PrimaryColorSelector from './components/primary-color-selector.tsx'
 import ToastPlacementSelector from './components/toast-placement-selector.tsx'
 
 function SettingsPage() {
+  const { t: tCommon } = useTranslation()
+  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const { message } = App.useApp()
   const dispatch = useAppDispatch()
   const layoutSettings = useAppSelector((state) => state.layoutSettings)
@@ -24,12 +24,12 @@ function SettingsPage() {
 
   function handleResetSettings(): void {
     dispatch(layoutSettingsReset())
-    message.success(LAYOUT_SETTINGS_RESET_MESSAGE)
+    message.success(t('actions.resetSuccess'))
   }
 
   return (
     <PageContainer
-      title={ROUTE_TITLES.SETTINGS}
+      title={tCommon(ROUTE_TITLE_KEYS.SETTINGS)}
       extra={
         <Button
           type="primary"
@@ -38,7 +38,7 @@ function SettingsPage() {
           disabled={isDefault}
           onClick={handleResetSettings}
         >
-          {SETTINGS_PAGE_COPY.RESET_BUTTON}
+          {t('actions.resetDefaults')}
         </Button>
       }
     >
@@ -46,10 +46,10 @@ function SettingsPage() {
         <ProCard variant="outlined" className="shadow-sm">
           <div>
             <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-              {SETTINGS_PAGE_COPY.APPEARANCE_TITLE}
+              {t('appearance.title')}
             </h2>
             <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-              {SETTINGS_PAGE_COPY.APPEARANCE_SUBTITLE}
+              {t('appearance.subtitle')}
             </p>
           </div>
 

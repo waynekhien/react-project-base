@@ -1,15 +1,15 @@
 import { CheckOutlined } from '@ant-design/icons'
 import { ColorPicker, Tooltip } from 'antd'
-import {
-  PRIMARY_COLOR_PRESETS,
-  SETTINGS_PAGE_COPY,
-} from '../../../constants/layout-settings.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
+import { PRIMARY_COLOR_PRESETS } from '../../../constants/layout-settings.constant.ts'
 import { cn } from '../../../lib/cn.ts'
 import { normalizeHexColor } from '../../../lib/color.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { colorPrimaryChanged } from '../../../store/slices/layout-settings.slice.ts'
 
 function PrimaryColorSelector() {
+  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
   const normalizedActiveColor = normalizeHexColor(colorPrimary)
@@ -22,10 +22,10 @@ function PrimaryColorSelector() {
       <div className="flex flex-col gap-3.5">
         <div>
           <h3 className="m-0 text-sm font-semibold leading-5 text-heading">
-            {SETTINGS_PAGE_COPY.PRIMARY_COLOR_TITLE}
+            {t('primaryColor.title')}
           </h3>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {SETTINGS_PAGE_COPY.PRIMARY_COLOR_SUBTITLE}
+            {t('primaryColor.subtitle')}
           </p>
         </div>
 
@@ -34,11 +34,11 @@ function PrimaryColorSelector() {
             <Tooltip
               key={preset.value}
               color={preset.value}
-              title={`${preset.label} (${preset.value.toUpperCase()})`}
+              title={`${t(preset.labelKey)} (${preset.value.toUpperCase()})`}
             >
               <button
                 type="button"
-                aria-label={`${SETTINGS_PAGE_COPY.PRIMARY_COLOR_ARIA_PREFIX} ${preset.label}`}
+                aria-label={t('primaryColor.selectAriaLabel', { color: t(preset.labelKey) })}
                 aria-pressed={normalizedActiveColor === normalizeHexColor(preset.value)}
                 style={{ backgroundColor: preset.value }}
                 onClick={() => dispatch(colorPrimaryChanged(preset.value))}
@@ -58,10 +58,10 @@ function PrimaryColorSelector() {
       <div className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface-subtle/70 px-3 py-2">
         <div className="min-w-0">
           <span className="block text-[11px] leading-4 text-foreground-muted">
-            {SETTINGS_PAGE_COPY.PRIMARY_COLOR_ACTIVE_LABEL}
+            {t('primaryColor.activeLabel')}
           </span>
           <span className="block truncate text-xs font-semibold leading-4 text-heading">
-            {activePreset?.label ?? SETTINGS_PAGE_COPY.PRIMARY_COLOR_CUSTOM_LABEL}
+            {activePreset ? t(activePreset.labelKey) : t('primaryColor.customLabel')}
           </span>
         </div>
 

@@ -1,7 +1,8 @@
 import { BellFilled, CheckOutlined } from '@ant-design/icons'
 import { App, Button, theme } from 'antd'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import {
-  SETTINGS_PAGE_COPY,
   TOAST_PLACEMENT_OPTIONS,
   TOAST_PLACEMENT_PREVIEW_KEY,
 } from '../../../constants/layout-settings.constant.ts'
@@ -11,6 +12,7 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { toastPlacementChanged } from '../../../store/slices/layout-settings.slice.ts'
 
 function ToastPlacementSelector() {
+  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const { message } = App.useApp()
   const { token } = theme.useToken()
   const dispatch = useAppDispatch()
@@ -26,20 +28,20 @@ function ToastPlacementSelector() {
   function showPreviewToast(placementLabel: string): void {
     message.info({
       key: TOAST_PLACEMENT_PREVIEW_KEY,
-      content: `${SETTINGS_PAGE_COPY.TOAST_PLACEMENT_PREVIEW_PREFIX} ${placementLabel}`,
+      content: t('toastPlacement.previewMessage', { placement: placementLabel }),
     })
   }
 
   function handleSelectPlacement(option: ToastPlacementOption): void {
     dispatch(toastPlacementChanged(option.value))
-    showPreviewToast(option.label)
+    showPreviewToast(t(option.labelKey))
   }
 
   function handlePreviewCurrentPlacement(): void {
     if (!currentOption) {
       return
     }
-    showPreviewToast(currentOption.label)
+    showPreviewToast(t(currentOption.labelKey))
   }
 
   return (
@@ -47,10 +49,10 @@ function ToastPlacementSelector() {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-            {SETTINGS_PAGE_COPY.TOAST_PLACEMENT_TITLE}
+            {t('toastPlacement.title')}
           </h2>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {SETTINGS_PAGE_COPY.TOAST_PLACEMENT_SUBTITLE}
+            {t('toastPlacement.subtitle')}
           </p>
         </div>
 
@@ -61,7 +63,7 @@ function ToastPlacementSelector() {
           icon={<BellFilled />}
           onClick={handlePreviewCurrentPlacement}
         >
-          {SETTINGS_PAGE_COPY.TOAST_PLACEMENT_PREVIEW_BUTTON}
+          {t('toastPlacement.previewButton')}
         </Button>
       </div>
 
@@ -106,7 +108,7 @@ function ToastPlacementSelector() {
                     <CheckOutlined />
                   </span>
                 )}
-                <span className="truncate">{option.label}</span>
+                <span className="truncate">{t(option.labelKey)}</span>
               </button>
             ))}
           </div>

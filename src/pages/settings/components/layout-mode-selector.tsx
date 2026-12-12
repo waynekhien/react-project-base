@@ -1,14 +1,14 @@
 import { CheckOutlined, DesktopOutlined } from '@ant-design/icons'
-import {
-  LAYOUT_MODE_OPTIONS,
-  SETTINGS_PAGE_COPY,
-} from '../../../constants/layout-settings.constant.ts'
+import { useTranslation } from 'react-i18next'
+import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
+import { LAYOUT_MODE_OPTIONS } from '../../../constants/layout-settings.constant.ts'
 import { cn } from '../../../lib/cn.ts'
 import { useAppDispatch, useAppSelector } from '../../../store/hooks.ts'
 import { layoutModeChanged } from '../../../store/slices/layout-settings.slice.ts'
 import { LayoutMode } from '../../../types/layout-settings.type.ts'
 
 function LayoutModeSelector() {
+  const { t } = useTranslation(I18N_NAMESPACES.SETTINGS)
   const dispatch = useAppDispatch()
   const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
 
@@ -17,16 +17,16 @@ function LayoutModeSelector() {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-base font-semibold leading-6 text-heading">
-            {SETTINGS_PAGE_COPY.LAYOUT_MODE_TITLE}
+            {t('layoutMode.title')}
           </h2>
           <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-            {SETTINGS_PAGE_COPY.LAYOUT_MODE_SUBTITLE}
+            {t('layoutMode.subtitle')}
           </p>
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-default bg-surface-subtle px-2 py-1 text-[11px] font-medium leading-none text-foreground-muted">
           <DesktopOutlined />
-          {SETTINGS_PAGE_COPY.LAYOUT_MODE_DESKTOP_BADGE}
+          {t('layoutMode.desktopOnlyBadge')}
         </span>
       </div>
 
@@ -96,10 +96,10 @@ function LayoutModeSelector() {
 
               <div className="min-w-0">
                 <span className="block text-sm font-semibold leading-5 text-heading">
-                  {option.label}
+                  {t(option.labelKey)}
                 </span>
                 <p className="mt-0.5 mb-0 text-xs leading-4 text-foreground-muted">
-                  {option.description}
+                  {t(option.descriptionKey)}
                 </p>
               </div>
             </div>
