@@ -26,7 +26,7 @@ Liên kết liên quan:
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks](./phase-1.md)
 - [x] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
-- [ ] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
+- [x] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
 - [ ] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End Google (FE ↔ BE)](./phase-5.md)
 
@@ -47,9 +47,9 @@ Liên kết liên quan:
 - [x] Xử lý đủ 3 nhánh (`intent=login&code=...`, `intent=link&status=linked`, `status=error&errorCode=...`), dọn sạch query `code` khỏi lịch sử trình duyệt và chỉ dịch lỗi từ whitelist `errorCode` → i18n
 
 ### Phase 3 — Tích hợp Đăng nhập / Đăng ký Google ([chi tiết](./phase-3.md))
-- [ ] Nâng cấp `src/hooks/auth/use-google-auth.ts` gọi `startOAuthLogin(OAuthProvider.GOOGLE)` kèm `isRedirecting` (tự reset trên sự kiện `pageshow` bfcache)
-- [ ] Bổ sung prop `loading` cho `SocialAuthButton` & `GoogleAuthButton`
-- [ ] Tạo `src/pages/auth/components/auth-social-section.tsx` (`rfce`) đọc `useQuery(oauthProvidersQueryOptions())` và hiển thị nút Google khi server bật Google trên `LoginPage` & `RegisterPage`
+- [x] Nâng cấp `src/hooks/auth/use-google-auth.ts` gọi `startOAuthLogin(OAuthProvider.GOOGLE)` kèm `isRedirecting` (tự reset trên sự kiện `pageshow` bfcache)
+- [x] Bổ sung prop `loading` cho `SocialAuthButton` & `GoogleAuthButton`
+- [x] Tạo `src/pages/auth/components/auth-social-section.tsx` (`rfce`) đọc `useQuery(oauthProvidersQueryOptions())` và hiển thị nút Google khi server bật Google trên `LoginPage` & `RegisterPage`
 
 ### Phase 4 — Trang Hồ sơ `/account`: Liên kết Google & Thiết lập mật khẩu ([chi tiết](./phase-4.md))
 - [ ] Tạo `src/pages/account/components/account-connected-account-item.tsx` (`rfce`) và nâng cấp `account-connected-accounts-card.tsx` kết nối `useQuery(oauthAccountsQueryOptions())`, `useLinkOAuthMutation()`, `useUnlinkOAuthMutation()` + `ConfirmModal`, khóa nút hủy liên kết kèm `Tooltip` khi `!hasPassword && connectedAccounts.length <= 1`
