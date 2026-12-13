@@ -1,5 +1,6 @@
 import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
+import { ErrorStateCode } from './illustration.constant.ts'
 
 export const OAUTH_PROVIDER_LABELS: Readonly<Record<OAuthProvider, string>> = {
   [OAuthProvider.GOOGLE]: 'Google',
@@ -44,6 +45,27 @@ export const OAUTH_CALLBACK_ERROR_CODES = [
 ] as const
 
 export type OAuthCallbackErrorCode = (typeof OAUTH_CALLBACK_ERROR_CODES)[number]
+
+export type OAuthCallbackErrorKey = OAuthCallbackErrorCode | 'default'
+
+export const OAUTH_CALLBACK_ERROR_STATE_CODES: Readonly<
+  Record<OAuthCallbackErrorKey, ErrorStateCode>
+> = {
+  [AUTH_ERROR_CODES.OAUTH_ACCESS_DENIED]: ErrorStateCode.FORBIDDEN,
+  [AUTH_ERROR_CODES.OAUTH_INVALID_STATE]: ErrorStateCode.UNAUTHORIZED,
+  [AUTH_ERROR_CODES.OAUTH_EMAIL_NOT_VERIFIED]: ErrorStateCode.UNAUTHORIZED,
+  [AUTH_ERROR_CODES.OAUTH_EMAIL_ALREADY_REGISTERED]: ErrorStateCode.UNAUTHORIZED,
+  [AUTH_ERROR_CODES.OAUTH_ACCOUNT_ALREADY_LINKED]: ErrorStateCode.FORBIDDEN,
+  [AUTH_ERROR_CODES.OAUTH_PROVIDER_ALREADY_LINKED]: ErrorStateCode.BAD_REQUEST,
+  [AUTH_ERROR_CODES.OAUTH_PROVIDER_NOT_CONFIGURED]: ErrorStateCode.INTERNAL_SERVER_ERROR,
+  [AUTH_ERROR_CODES.OAUTH_UNSUPPORTED_PROVIDER]: ErrorStateCode.BAD_REQUEST,
+  [AUTH_ERROR_CODES.OAUTH_PROVIDER_ERROR]: ErrorStateCode.INTERNAL_SERVER_ERROR,
+  [AUTH_ERROR_CODES.INVALID_OAUTH_EXCHANGE_CODE]: ErrorStateCode.UNAUTHORIZED,
+  [AUTH_ERROR_CODES.USER_DEACTIVATED]: ErrorStateCode.FORBIDDEN,
+  [AUTH_ERROR_CODES.USER_ALREADY_EXISTS]: ErrorStateCode.FORBIDDEN,
+  [AUTH_ERROR_CODES.TOO_MANY_REQUESTS]: ErrorStateCode.FORBIDDEN,
+  default: ErrorStateCode.INTERNAL_SERVER_ERROR,
+}
 
 export const OAUTH_PROVIDERS_STALE_TIME_MS = 10 * 60 * 1000
 export const OAUTH_ACCOUNTS_STALE_TIME_MS = 5 * 60 * 1000
