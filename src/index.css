@@ -103,6 +103,15 @@
     margin-block: 8px 4px;
   }
 
+  .ant-pro-global-header-header-actions-avatar,
+  .ant-pro-global-header-header-actions-avatar > div {
+    cursor: default;
+  }
+
+  .ant-pro-global-header-header-actions-avatar > div:hover {
+    background-color: transparent;
+  }
+
   @media (max-width: 767px) {
     .ant-pro-global-header {
       margin-inline: 12px;

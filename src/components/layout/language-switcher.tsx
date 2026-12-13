@@ -1,7 +1,8 @@
-import { CheckOutlined, DownOutlined, GlobalOutlined } from '@ant-design/icons'
+import { CheckOutlined, DownOutlined } from '@ant-design/icons'
 import { Dropdown, Tooltip } from 'antd'
-import type { MenuProps } from 'antd'
+import type { DropdownProps, MenuProps, TooltipProps } from 'antd'
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LANGUAGE_OPTIONS } from '../../constants/i18n.constant.ts'
 import { LanguageSwitcherPlacement } from '../../constants/layout.constant.ts'
@@ -9,6 +10,52 @@ import { cn } from '../../lib/cn.ts'
 import { isAppLocale } from '../../lib/locale.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
 import { localeChanged } from '../../store/slices/layout-settings.slice.ts'
+import LanguageFlagIcon from '../common/language-flag-icon.tsx'
+
+const DROPDOWN_TRIGGERS: DropdownProps['trigger'] = ['click']
+const DROPDOWN_CLASS_NAMES: DropdownProps['classNames'] = { root: 'min-w-44' }
+
+interface PlacementConfig {
+  dropdownPlacement: DropdownProps['placement']
+  tooltipPlacement?: TooltipProps['placement']
+  showLocaleInTooltip: boolean
+  buttonClassName: string
+  openButtonClassName: string
+}
+
+function getPlacementConfig(
+  placement: LanguageSwitcherPlacement,
+  collapsed: boolean,
+): PlacementConfig {
+  switch (placement) {
+    case LanguageSwitcherPlacement.SIDER:
+      return {
+        dropdownPlacement: 'topLeft',
+        tooltipPlacement: 'right',
+        showLocaleInTooltip: collapsed,
+        buttonClassName:
+          'block w-full rounded-md border-0 bg-transparent text-nav-foreground hover:bg-surface-hover hover:text-heading',
+        openButtonClassName: 'bg-surface-hover text-heading',
+      }
+    case LanguageSwitcherPlacement.AUTH:
+      return {
+        dropdownPlacement: 'bottomRight',
+        showLocaleInTooltip: false,
+        buttonClassName:
+          'inline-flex rounded-lg border border-default bg-surface text-heading shadow-xs hover:border-strong hover:bg-surface-subtle',
+        openButtonClassName: 'border-primary bg-surface-subtle',
+      }
+    case LanguageSwitcherPlacement.HEADER:
+      return {
+        dropdownPlacement: 'bottomRight',
+        tooltipPlacement: 'bottomRight',
+        showLocaleInTooltip: true,
+        buttonClassName:
+          'inline-flex rounded-md border-0 bg-transparent text-nav-foreground hover:bg-surface-hover hover:text-heading',
+        openButtonClassName: 'bg-surface-hover text-heading',
+      }
+  }
+}
 
 interface LanguageSwitcherProps {
   placement?: LanguageSwitcherPlacement
@@ -27,12 +74,7 @@ function LanguageSwitcher({
 
   const activeOption =
     LANGUAGE_OPTIONS.find((option) => option.value === locale) ?? LANGUAGE_OPTIONS[0]
-
-  const isSider = placement === LanguageSwitcherPlacement.SIDER
-  const isAuth = placement === LanguageSwitcherPlacement.AUTH
-  const isCollapsedSider = isSider && collapsed
-  const dropdownPlacement = isSider ? 'topLeft' : 'bottomRight'
-  const tooltipPlacement = isSider ? 'right' : 'bottomRight'
+  const placementConfig = getPlacementConfig(placement, collapsed)
 
   function handleDropdownOpenChange(nextOpen: boolean): void {
     setIsDropdownOpen(nextOpen)
@@ -60,15 +102,18 @@ function LanguageSwitcher({
   const menuItems: MenuProps['items'] = LANGUAGE_OPTIONS.map((option) => ({
     key: option.value,
     label: (
-      <div className="flex items-center justify-between gap-3 py-0.5">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex w-7 justify-center rounded-sm bg-surface-muted px-1 py-0.5 font-mono text-[11px] font-semibold leading-none text-foreground-secondary">
-            {option.shortCode}
-          </span>
+      <div
+        className={cn(
+          'flex items-center justify-between gap-3 py-0.5',
+          option.value === locale ? 'text-primary' : 'text-heading',
+        )}
+      >
+        <div className="flex items-center gap-2.5">
+          <LanguageFlagIcon src={option.flagSrc} className="w-6" />
           <span
             className={cn(
               'text-sm leading-5',
-              option.value === locale ? 'font-semibold text-primary' : 'font-medium text-heading',
+              option.value === locale ? 'font-semibold' : 'font-medium',
             )}
           >
             {option.nativeLabel}
@@ -79,42 +124,59 @@ function LanguageSwitcher({
     ),
   }))
 
-  const buttonContent = isCollapsedSider ? (
-    <span className="flex w-full items-center justify-center py-1.5 text-base">
-      <GlobalOutlined />
-    </span>
-  ) : isSider ? (
-    <span className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-sm">
-      <span className="flex min-w-0 items-center gap-2">
-        <GlobalOutlined className="shrink-0 text-base" />
-        <span className="truncate font-medium">{activeOption.nativeLabel}</span>
-      </span>
-      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold text-foreground-muted">
-        <span>{activeOption.shortCode}</span>
-        <DownOutlined className="text-[10px]" />
-      </span>
-    </span>
-  ) : isAuth ? (
-    <span className="inline-flex h-9 items-center gap-2 px-3 text-xs font-semibold">
-      <GlobalOutlined className="text-sm text-primary" />
-      <span>{activeOption.nativeLabel}</span>
-      <DownOutlined className="text-[10px] text-foreground-subtle" />
-    </span>
-  ) : (
-    <span className="inline-flex h-8 items-center gap-1.5 px-2 text-sm font-semibold">
-      <GlobalOutlined className="text-base" />
-      <span className="font-mono text-xs leading-none">{activeOption.shortCode}</span>
-      <DownOutlined className="text-[10px] text-foreground-subtle" />
-    </span>
-  )
+  let buttonContent: ReactNode
+
+  switch (placement) {
+    case LanguageSwitcherPlacement.SIDER:
+      buttonContent = collapsed ? (
+        <span className="flex h-10 w-full items-center justify-center">
+          <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
+        </span>
+      ) : (
+        <span className="flex h-12 w-full items-center justify-between gap-2 px-2 text-sm">
+          <span className="flex min-w-0 items-center gap-2.5">
+            <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
+            <span className="truncate font-medium">{activeOption.nativeLabel}</span>
+          </span>
+          <span className="inline-flex shrink-0 text-[10px] text-foreground-muted">
+            <DownOutlined />
+          </span>
+        </span>
+      )
+      break
+
+    case LanguageSwitcherPlacement.AUTH:
+      buttonContent = (
+        <span className="inline-flex h-9 items-center gap-2 px-3 text-xs font-semibold">
+          <LanguageFlagIcon src={activeOption.flagSrc} />
+          <span>{activeOption.nativeLabel}</span>
+          <span className="inline-flex text-[10px] text-foreground-subtle">
+            <DownOutlined />
+          </span>
+        </span>
+      )
+      break
+
+    case LanguageSwitcherPlacement.HEADER:
+      buttonContent = (
+        <span className="inline-flex h-10 items-center justify-center px-2 sm:h-11">
+          <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
+        </span>
+      )
+      break
+  }
+
+  const tooltipTitle = placementConfig.showLocaleInTooltip
+    ? `${translate('languageSwitcher.tooltip')}: ${activeOption.nativeLabel}`
+    : translate('languageSwitcher.tooltip')
 
   return (
     <Dropdown
-      trigger={['click']}
-      placement={dropdownPlacement}
+      trigger={DROPDOWN_TRIGGERS}
+      placement={placementConfig.dropdownPlacement}
       open={isDropdownOpen}
       onOpenChange={handleDropdownOpenChange}
-      classNames={{ root: 'min-w-44' }}
+      classNames={DROPDOWN_CLASS_NAMES}
       menu={{ items: menuItems, onClick: handleMenuClick }}
     >
       <button
@@ -123,33 +185,21 @@ function LanguageSwitcher({
         aria-expanded={isDropdownOpen}
         className={cn(
           'cursor-pointer p-0 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/50',
-          isAuth &&
-            'inline-flex rounded-lg border border-default bg-surface text-heading shadow-xs hover:border-strong hover:bg-surface-subtle',
-          isAuth && isDropdownOpen && 'border-primary bg-surface-subtle',
-          !isSider &&
-            !isAuth &&
-            'inline-flex rounded-md border-0 bg-transparent text-nav-foreground hover:bg-surface-hover hover:text-heading',
-          !isSider && !isAuth && isDropdownOpen && 'bg-surface-hover text-heading',
-          isSider &&
-            'block w-full rounded-md border-0 bg-transparent text-nav-foreground hover:bg-surface-hover hover:text-heading',
-          isSider && isDropdownOpen && 'bg-surface-hover text-heading',
+          placementConfig.buttonClassName,
+          isDropdownOpen && placementConfig.openButtonClassName,
         )}
       >
-        {isAuth ? (
-          buttonContent
-        ) : (
+        {placementConfig.tooltipPlacement ? (
           <Tooltip
-            placement={tooltipPlacement}
-            title={
-              isCollapsedSider
-                ? `${translate('languageSwitcher.tooltip')}: ${activeOption.nativeLabel}`
-                : translate('languageSwitcher.tooltip')
-            }
+            placement={placementConfig.tooltipPlacement}
+            title={tooltipTitle}
             open={isTooltipOpen}
             onOpenChange={handleTooltipOpenChange}
           >
             {buttonContent}
           </Tooltip>
+        ) : (
+          buttonContent
         )}
       </button>
     </Dropdown>
