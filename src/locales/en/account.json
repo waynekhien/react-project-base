@@ -18,7 +18,8 @@
     "title": "Connected accounts",
     "subtitle": "Link third-party accounts for faster sign-in.",
     "notConnected": "Not connected",
-    "connect": "Connect"
+    "connect": "Connect",
+    "linkSuccess": "{{provider}} account linked successfully"
   },
   "personalInfo": {
     "title": "Personal information",

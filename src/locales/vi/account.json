@@ -18,7 +18,8 @@
     "title": "Tài khoản liên kết",
     "subtitle": "Kết nối tài khoản bên thứ ba để đăng nhập nhanh hơn.",
     "notConnected": "Chưa liên kết",
-    "connect": "Liên kết"
+    "connect": "Liên kết",
+    "linkSuccess": "Liên kết tài khoản {{provider}} thành công"
   },
   "personalInfo": {
     "title": "Thông tin cá nhân",

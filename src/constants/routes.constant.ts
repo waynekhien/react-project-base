@@ -4,6 +4,7 @@ export const ROUTES = {
   LOGIN: '/auth/login',
   REGISTER: '/auth/register',
   FORGOT_PASSWORD: '/auth/forgot-password',
+  OAUTH_CALLBACK: '/auth/oauth/callback',
   SETTINGS: '/settings',
   ACCOUNT: '/account',
 } as const
@@ -15,6 +16,7 @@ export const ROUTE_TITLE_KEYS = {
   LOGIN: 'routes.login',
   REGISTER: 'routes.register',
   FORGOT_PASSWORD: 'routes.forgotPassword',
+  OAUTH_CALLBACK: 'routes.oauthCallback',
   NOT_FOUND: 'routes.notFound',
 } as const
 

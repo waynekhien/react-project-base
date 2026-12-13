@@ -1,6 +1,6 @@
 # Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Google OAuth FE](./overview.md)
 
 ---
@@ -23,15 +23,15 @@ Xây dựng trang callback dùng chung `/auth/oauth/callback` xử lý toàn b�
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Định tuyến
-- [ ] **Cập nhật `src/constants/routes.constant.ts`:** Thêm `ROUTES.OAUTH_CALLBACK = '/auth/oauth/callback'` và `ROUTE_TITLE_KEYS.OAUTH_CALLBACK = 'routes.oauthCallback'`.
-- [ ] **Đăng ký lazy route trong `src/app.tsx`:** Thêm `const OAuthCallbackPage = lazy(() => import('./pages/auth/oauth-callback.tsx'))` nằm ngoài `GuestRoute` và `ProtectedRoute`.
+- [x] **Cập nhật `src/constants/routes.constant.ts`:** Thêm `ROUTES.OAUTH_CALLBACK = '/auth/oauth/callback'` và `ROUTE_TITLE_KEYS.OAUTH_CALLBACK = 'routes.oauthCallback'`.
+- [x] **Đăng ký lazy route trong `src/app.tsx`:** Thêm `const OAuthCallbackPage = lazy(() => import('./pages/auth/oauth-callback.tsx'))` nằm ngoài `GuestRoute` và `ProtectedRoute`.
 
 ### 3.2. Component hiển thị lỗi (`src/pages/auth/components/oauth-callback-error.tsx`)
-- [ ] **Tạo `OAuthCallbackError` (`rfce`, 1 component / file)**
+- [x] **Tạo `OAuthCallbackError` (`rfce`, 1 component / file)**
   - *Công việc:* Bố cục căn giữa toàn màn hình (`min-h-screen bg-canvas flex items-center justify-center p-4`), card semantic (`max-w-md w-full rounded-xl border border-default bg-surface p-6 shadow-sm`) gồm `BrandLogo`, icon cảnh báo, tiêu đề (`text-heading`), mô tả hướng dẫn (`text-foreground-muted`) và nút CTA `Button type="primary"` quay về `backTo` bằng `replace`.
 
 ### 3.3. Trang xử lý Callback (`src/pages/auth/oauth-callback.tsx`)
-- [ ] **Xây dựng `OAuthCallbackPage` xử lý 3 nhánh**
+- [x] **Xây dựng `OAuthCallbackPage` xử lý 3 nhánh**
   - *Công việc:*
     - Gắn `useDocumentTitle(translateCommon(ROUTE_TITLE_KEYS.OAUTH_CALLBACK))`, đọc `useSearchParams()`.
     - **Nhánh 1 (`status === 'error'`):** Xóa query qua `window.history.replaceState`; xác định `backTo` (`intent === 'link'` → `ROUTES.ACCOUNT`, ngược lại → `ROUTES.LOGIN`). Với `oauth_access_denied` / `oauth_provider_already_linked`: bắn toast nhẹ (dùng ref guard tránh bắn 2 lần trong `<StrictMode>`) rồi `navigate(backTo, { replace: true })`. Với các lỗi cần đọc hướng dẫn (`oauth_email_already_registered`, `oauth_email_not_verified`, `oauth_account_already_linked`, `oauth_invalid_state`, `user_deactivated`...): render `<OAuthCallbackError />`.
@@ -54,7 +54,7 @@ Xây dựng trang callback dùng chung `/auth/oauth/callback` xử lý toàn b�
 
 ## 5. Tiêu chí hoàn thành Phase 2
 
-- [ ] Mở `/auth/oauth/callback?intent=login&provider=google&code=test` dưới `<StrictMode>` chỉ gửi **duy nhất 1** request `POST /api/v1/auth/oauth/exchange`.
-- [ ] Nhánh `intent=link&provider=google&status=linked` khi đã đăng nhập không bị `GuestRoute` chặn và chuyển sạch về `/account`.
-- [ ] Nhánh lỗi chỉ dịch từ whitelist `errorCode`, không bao giờ hiển thị chuỗi tự do từ URL, và xóa sạch query khỏi thanh địa chỉ.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Mở `/auth/oauth/callback?intent=login&provider=google&code=test` dưới `<StrictMode>` chỉ gửi **duy nhất 1** request `POST /api/v1/auth/oauth/exchange`.
+- [x] Nhánh `intent=link&provider=google&status=linked` khi đã đăng nhập không bị `GuestRoute` chặn và chuyển sạch về `/account`.
+- [x] Nhánh lỗi chỉ dịch từ whitelist `errorCode`, không bao giờ hiển thị chuỗi tự do từ URL, và xóa sạch query khỏi thanh địa chỉ.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

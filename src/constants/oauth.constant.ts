@@ -1,4 +1,10 @@
+import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
+
+export const OAUTH_PROVIDER_LABELS: Readonly<Record<OAuthProvider, string>> = {
+  [OAuthProvider.GOOGLE]: 'Google',
+  [OAuthProvider.GITHUB]: 'GitHub',
+}
 
 export const OAUTH_CALLBACK_QUERY_PARAMS = {
   CODE: 'code',

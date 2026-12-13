@@ -4,6 +4,7 @@ import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schem
 import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
+import { OAUTH_PROVIDER_LABELS } from './oauth.constant.ts'
 
 export const AccountTabKey = {
   ACCOUNT: 'account',
@@ -27,12 +28,12 @@ export interface ConnectedAccountItem {
 export const CONNECTED_ACCOUNT_ITEMS: readonly ConnectedAccountItem[] = [
   {
     id: OAuthProvider.GOOGLE,
-    name: 'Google',
+    name: OAUTH_PROVIDER_LABELS[OAuthProvider.GOOGLE],
     iconSrc: AUTH_SOCIAL_ICONS.GOOGLE,
   },
   {
     id: OAuthProvider.GITHUB,
-    name: 'GitHub',
+    name: OAUTH_PROVIDER_LABELS[OAuthProvider.GITHUB],
     iconSrc: AUTH_SOCIAL_ICONS.GITHUB,
     isMonochromeIcon: true,
   },

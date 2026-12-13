@@ -25,7 +25,7 @@ Liên kết liên quan:
 
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks](./phase-1.md)
-- [ ] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
+- [x] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
 - [ ] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
 - [ ] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End Google (FE ↔ BE)](./phase-5.md)
@@ -42,9 +42,9 @@ Liên kết liên quan:
 - [x] Mở rộng `src/services/auth/` (`auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`) và export `persistAuthenticatedSession`
 
 ### Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) ([chi tiết](./phase-2.md))
-- [ ] Thêm `ROUTES.OAUTH_CALLBACK` & `ROUTE_TITLE_KEYS.OAUTH_CALLBACK`, đăng ký route `/auth/oauth/callback` trong `src/app.tsx` **nằm ngoài cả `GuestRoute` và `ProtectedRoute`**
-- [ ] Tạo `src/pages/auth/oauth-callback.tsx` và `src/pages/auth/components/oauth-callback-error.tsx` (`rfce`, 1 component/file, semantic tokens)
-- [ ] Xử lý đủ 3 nhánh (`intent=login&code=...`, `intent=link&status=linked`, `status=error&errorCode=...`), dọn sạch query `code` khỏi lịch sử trình duyệt và chỉ dịch lỗi từ whitelist `errorCode` → i18n
+- [x] Thêm `ROUTES.OAUTH_CALLBACK` & `ROUTE_TITLE_KEYS.OAUTH_CALLBACK`, đăng ký route `/auth/oauth/callback` trong `src/app.tsx` **nằm ngoài cả `GuestRoute` và `ProtectedRoute`**
+- [x] Tạo `src/pages/auth/oauth-callback.tsx` và `src/pages/auth/components/oauth-callback-error.tsx` (`rfce`, 1 component/file, semantic tokens)
+- [x] Xử lý đủ 3 nhánh (`intent=login&code=...`, `intent=link&status=linked`, `status=error&errorCode=...`), dọn sạch query `code` khỏi lịch sử trình duyệt và chỉ dịch lỗi từ whitelist `errorCode` → i18n
 
 ### Phase 3 — Tích hợp Đăng nhập / Đăng ký Google ([chi tiết](./phase-3.md))
 - [ ] Nâng cấp `src/hooks/auth/use-google-auth.ts` gọi `startOAuthLogin(OAuthProvider.GOOGLE)` kèm `isRedirecting` (tự reset trên sự kiện `pageshow` bfcache)

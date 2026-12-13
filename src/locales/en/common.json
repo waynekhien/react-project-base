@@ -6,6 +6,7 @@
     "login": "Sign in",
     "register": "Sign up",
     "forgotPassword": "Forgot password",
+    "oauthCallback": "Completing sign in",
     "notFound": "Page not found"
   },
   "actions": {

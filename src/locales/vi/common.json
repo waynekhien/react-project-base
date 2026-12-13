@@ -6,6 +6,7 @@
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "forgotPassword": "Quên mật khẩu",
+    "oauthCallback": "Đang xác thực đăng nhập",
     "notFound": "Không tìm thấy trang"
   },
   "actions": {
