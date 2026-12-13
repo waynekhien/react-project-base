@@ -1,6 +1,6 @@
 # Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Google OAuth FE](./overview.md)
 
 ---
@@ -23,27 +23,27 @@ Xây dựng lớp nền tảng dữ liệu, hằng số, helper single-flight v�
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Types & Constants
-- [ ] **Mở rộng `src/types/auth.type.ts`**
+- [x] **Mở rộng `src/types/auth.type.ts`**
   - *Công việc:* Định nghĩa `OAuthProvider` (`GOOGLE: 'google'`, `GITHUB: 'github'`), `OAuthIntent` (`LOGIN: 'login'`, `LINK: 'link'`), `ConnectedOAuthAccount` (`provider`, `email`, `connectedAt`), `OAuthProvidersResponseData`, `OAuthLinkInitResponseData`, `ExchangeOAuthCodePayload`, `SetPasswordPayload`, và bổ sung `hasPassword: boolean` vào `UserProfile`.
-- [ ] **Thống nhất `OAuthProvider` trong `src/constants/account.constant.ts`**
+- [x] **Thống nhất `OAuthProvider` trong `src/constants/account.constant.ts`**
   - *Công việc:* Tái sử dụng `OAuthProvider` từ `src/types/auth.type.ts` thay cho `ConnectedAccountProvider` nội bộ để tránh trùng lặp.
-- [ ] **Tạo `src/constants/oauth.constant.ts`**
+- [x] **Tạo `src/constants/oauth.constant.ts`**
   - *Công việc:* Khai báo `OAUTH_CALLBACK_QUERY_PARAMS` (`code`, `intent`, `provider`, `status`, `errorCode`), `OAUTH_CALLBACK_STATUS` (`linked`, `error`), whitelist `OAUTH_CALLBACK_ERROR_CODES` và `OAUTH_PROVIDERS_STALE_TIME_MS` (`10 * 60 * 1000`).
-- [ ] **Cập nhật `api.constant.ts`, `auth-validation.constant.ts` & `query-key.constant.ts`**
+- [x] **Cập nhật `api.constant.ts`, `auth-validation.constant.ts` & `query-key.constant.ts`**
   - *Công việc:*
     - `api.constant.ts`: thêm `SET_PASSWORD`, `OAUTH_PROVIDERS`, `OAUTH_EXCHANGE`, `OAUTH_ACCOUNTS`, các helper đường dẫn `getOAuthStartEndpoint(provider)`, `getOAuthLinkEndpoint(provider)`, `getOAuthUnlinkEndpoint(provider)`, và đưa `OAUTH_PROVIDERS` + `OAUTH_EXCHANGE` vào `AUTH_PUBLIC_ENDPOINTS`.
     - `auth-validation.constant.ts`: bổ sung 14 mã lỗi OAuth & password vào `AUTH_ERROR_CODES`.
     - `query-key.constant.ts`: thêm `OAUTH_PROVIDERS: 'oauth-providers'` và `OAUTH_ACCOUNTS: 'oauth-accounts'` vào `QUERY_KEY_SCOPE`.
 
 ### 3.2. Helper OAuth dùng chung (`src/lib/oauth.ts`)
-- [ ] **Tạo `src/lib/oauth.ts`**
+- [x] **Tạo `src/lib/oauth.ts`**
   - *Công việc:* Viết `isOAuthProvider`, `isOAuthIntent` (type guards không dùng `as`), `buildOAuthStartUrl(provider)`, `startOAuthLogin(provider)` (`window.location.assign(...)`), và `exchangeOAuthCodeSingleFlight(code)` (dùng `Map` chống double-invoke dưới `<StrictMode>`).
 
 ### 3.3. Tầng Service, Queries & Mutations (`src/services/auth/`)
-- [ ] **Cập nhật `auth.keys.ts`:** Thêm `oauthProviders` & `oauthAccounts`.
-- [ ] **Cập nhật `auth.service.ts`:** Thêm `getEnabledOAuthProviders(signal?)`, `exchangeOAuthCode(payload)`, `getConnectedOAuthAccounts(signal?)`, `initOAuthAccountLink(provider)`, `unlinkOAuthAccount(provider)`, `setAccountPassword(payload)`.
-- [ ] **Cập nhật `auth.queries.ts`:** Thêm `oauthProvidersQueryOptions()` & `oauthAccountsQueryOptions(enabled = true)`.
-- [ ] **Cập nhật `auth.mutations.ts`:** Export `persistAuthenticatedSession`; thêm `useLinkOAuthMutation`, `useUnlinkOAuthMutation` (tự invalidate `authKeys.oauthAccounts()`), và `useSetPasswordMutation` (cập nhật `authKeys.me()`).
+- [x] **Cập nhật `auth.keys.ts`:** Thêm `oauthProviders` & `oauthAccounts`.
+- [x] **Cập nhật `auth.service.ts`:** Thêm `getEnabledOAuthProviders(signal?)`, `exchangeOAuthCode(payload)`, `getConnectedOAuthAccounts(signal?)`, `initOAuthAccountLink(provider)`, `unlinkOAuthAccount(provider)`, `setAccountPassword(payload)`.
+- [x] **Cập nhật `auth.queries.ts`:** Thêm `oauthProvidersQueryOptions()` & `oauthAccountsQueryOptions(enabled = true)`.
+- [x] **Cập nhật `auth.mutations.ts`:** Export `persistAuthenticatedSession`; thêm `useLinkOAuthMutation`, `useUnlinkOAuthMutation` (tự invalidate `authKeys.oauthAccounts()`), và `useSetPasswordMutation` (cập nhật `authKeys.me()`).
 
 ---
 
@@ -64,6 +64,6 @@ Xây dựng lớp nền tảng dữ liệu, hằng số, helper single-flight v�
 
 ## 5. Tiêu chí hoàn thành Phase 1
 
-- [ ] Toàn bộ types, endpoints, query keys và hooks biên dịch sạch (`tsc -b`), 0 `any`.
-- [ ] `AUTH_PUBLIC_ENDPOINTS` & `AUTH_REFRESH_EXCLUDED_ENDPOINTS` chứa `/auth/oauth/providers` và `/auth/oauth/exchange`.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Toàn bộ types, endpoints, query keys và hooks biên dịch sạch (`tsc -b`), 0 `any`.
+- [x] `AUTH_PUBLIC_ENDPOINTS` & `AUTH_REFRESH_EXCLUDED_ENDPOINTS` chứa `/auth/oauth/providers` và `/auth/oauth/exchange`.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

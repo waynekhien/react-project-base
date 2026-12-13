@@ -24,7 +24,7 @@ Liên kết liên quan:
 - [x] Hệ thống đa ngôn ngữ `i18next` (`en` mặc định / `vi`) đồng bộ header `Accept-Language` với BE
 
 ### Danh sách các Phase triển khai
-- [ ] [Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks](./phase-1.md)
+- [x] [Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks](./phase-1.md)
 - [ ] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
 - [ ] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
 - [ ] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
@@ -35,11 +35,11 @@ Liên kết liên quan:
 ## 2. Chi tiết nhanh các phần việc theo từng Phase
 
 ### Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints & TanStack Query ([chi tiết](./phase-1.md))
-- [ ] Định nghĩa `OAuthProvider` (`'google' | 'github'`), `OAuthIntent` (`'login' | 'link'`), `ConnectedOAuthAccount`, `OAuthProvidersResponseData`, `OAuthLinkInitResponseData`, `ExchangeOAuthCodePayload`, `SetPasswordPayload` và bổ sung `hasPassword: boolean` vào `UserProfile` (`src/types/auth.type.ts`)
-- [ ] Khai báo endpoints OAuth & `set-password` trong `src/constants/api.constant.ts`, đưa `/auth/oauth/providers` và `/auth/oauth/exchange` vào `AUTH_PUBLIC_ENDPOINTS` & `AUTH_REFRESH_EXCLUDED_ENDPOINTS`
-- [ ] Bổ sung 14 mã lỗi vào `AUTH_ERROR_CODES` (`auth-validation.constant.ts`), hằng số callback vào `src/constants/oauth.constant.ts` và scopes mới vào `query-key.constant.ts` / `auth.keys.ts`
-- [ ] Tạo `src/lib/oauth.ts` chứa type guards, `buildOAuthStartUrl`, `startOAuthLogin` và `exchangeOAuthCodeSingleFlight` (an toàn React `<StrictMode>`)
-- [ ] Mở rộng `src/services/auth/` (`auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`) và export `persistAuthenticatedSession`
+- [x] Định nghĩa `OAuthProvider` (`'google' | 'github'`), `OAuthIntent` (`'login' | 'link'`), `ConnectedOAuthAccount`, `OAuthProvidersResponseData`, `OAuthLinkInitResponseData`, `ExchangeOAuthCodePayload`, `SetPasswordPayload` và bổ sung `hasPassword: boolean` vào `UserProfile` (`src/types/auth.type.ts`)
+- [x] Khai báo endpoints OAuth & `set-password` trong `src/constants/api.constant.ts`, đưa `/auth/oauth/providers` và `/auth/oauth/exchange` vào `AUTH_PUBLIC_ENDPOINTS` & `AUTH_REFRESH_EXCLUDED_ENDPOINTS`
+- [x] Bổ sung 14 mã lỗi vào `AUTH_ERROR_CODES` (`auth-validation.constant.ts`), hằng số callback vào `src/constants/oauth.constant.ts` và scopes mới vào `query-key.constant.ts` / `auth.keys.ts`
+- [x] Tạo `src/lib/oauth.ts` chứa type guards, `buildOAuthStartUrl`, `startOAuthLogin` và `exchangeOAuthCodeSingleFlight` (an toàn React `<StrictMode>`)
+- [x] Mở rộng `src/services/auth/` (`auth.service.ts`, `auth.queries.ts`, `auth.mutations.ts`) và export `persistAuthenticatedSession`
 
 ### Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) ([chi tiết](./phase-2.md))
 - [ ] Thêm `ROUTES.OAUTH_CALLBACK` & `ROUTE_TITLE_KEYS.OAUTH_CALLBACK`, đăng ký route `/auth/oauth/callback` trong `src/app.tsx` **nằm ngoài cả `GuestRoute` và `ProtectedRoute`**

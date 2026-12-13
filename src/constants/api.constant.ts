@@ -1,3 +1,5 @@
+import type { OAuthProvider } from '../types/auth.type.ts'
+
 export const HTTP_HEADER = {
   ACCEPT_LANGUAGE: 'Accept-Language',
   AUTHORIZATION: 'Authorization',
@@ -19,6 +21,8 @@ export const HTTP_STATUS = {
   UNPROCESSABLE_ENTITY: 422,
   TOO_MANY_REQUESTS: 429,
   INTERNAL_SERVER_ERROR: 500,
+  BAD_GATEWAY: 502,
+  SERVICE_UNAVAILABLE: 503,
 } as const
 
 export const HTTP_CLIENT_CONFIG = {
@@ -26,6 +30,8 @@ export const HTTP_CLIENT_CONFIG = {
   JSON_CONTENT_TYPE: 'application/json',
   CSRF_HEADER_VALUE: 'XMLHttpRequest',
 } as const
+
+const AUTH_OAUTH_BASE_PATH = '/auth/oauth'
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -35,9 +41,25 @@ export const API_ENDPOINTS = {
     LOGOUT: '/auth/logout',
     LOGOUT_ALL: '/auth/logout-all',
     CHANGE_PASSWORD: '/auth/change-password',
+    SET_PASSWORD: '/auth/set-password',
     ME: '/auth/me',
+    OAUTH_PROVIDERS: `${AUTH_OAUTH_BASE_PATH}/providers`,
+    OAUTH_EXCHANGE: `${AUTH_OAUTH_BASE_PATH}/exchange`,
+    OAUTH_ACCOUNTS: `${AUTH_OAUTH_BASE_PATH}/accounts`,
   },
 } as const
+
+export function getOAuthStartEndpoint(provider: OAuthProvider): string {
+  return `${AUTH_OAUTH_BASE_PATH}/${provider}`
+}
+
+export function getOAuthLinkEndpoint(provider: OAuthProvider): string {
+  return `${AUTH_OAUTH_BASE_PATH}/${provider}/link`
+}
+
+export function getOAuthUnlinkEndpoint(provider: OAuthProvider): string {
+  return `${AUTH_OAUTH_BASE_PATH}/${provider}`
+}
 
 // Các endpoint công khai không cần gắn Authorization header
 export const AUTH_PUBLIC_ENDPOINTS: readonly string[] = [
@@ -45,6 +67,8 @@ export const AUTH_PUBLIC_ENDPOINTS: readonly string[] = [
   API_ENDPOINTS.AUTH.REGISTER,
   API_ENDPOINTS.AUTH.REFRESH,
   API_ENDPOINTS.AUTH.LOGOUT,
+  API_ENDPOINTS.AUTH.OAUTH_PROVIDERS,
+  API_ENDPOINTS.AUTH.OAUTH_EXCHANGE,
 ]
 
 // Các endpoint không tự kích hoạt luồng refresh token khi nhận 401

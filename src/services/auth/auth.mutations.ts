@@ -11,10 +11,13 @@ import type { LoginResponseData } from '../../types/auth.type.ts'
 import { authKeys } from './auth.keys.ts'
 import {
   changeOwnPassword,
+  initOAuthAccountLink,
   loginAccount,
   logoutAllSessions,
   logoutSession,
   registerAccount,
+  setAccountPassword,
+  unlinkOAuthAccount,
   updateOwnProfile,
 } from './auth.service.ts'
 
@@ -31,7 +34,7 @@ export interface VoidMutationCallbacks {
 }
 
 // Lưu access token vào RAM, làm sạch cache cũ và đồng bộ trạng thái phiên sau khi đăng nhập
-function persistAuthenticatedSession(
+export function persistAuthenticatedSession(
   queryClient: QueryClient,
   dispatch: AppDispatch,
   data: LoginResponseData,
@@ -151,6 +154,37 @@ export function useLogoutAllMutation(callbacks?: VoidMutationCallbacks) {
     },
     onSettled: () => {
       callbacks?.onSettled?.()
+    },
+  })
+}
+
+// Mutation khởi tạo liên kết tài khoản OAuth (trả về authorizationUrl và đặt cookie oauth_state)
+export function useLinkOAuthMutation() {
+  return useMutation({
+    mutationFn: initOAuthAccountLink,
+  })
+}
+
+// Mutation hủy liên kết tài khoản OAuth và làm mới danh sách tài khoản liên kết
+export function useUnlinkOAuthMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: unlinkOAuthAccount,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: authKeys.oauthAccounts() })
+    },
+  })
+}
+
+// Mutation thiết lập mật khẩu lần đầu cho tài khoản OAuth-only và cập nhật hồ sơ người dùng
+export function useSetPasswordMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: setAccountPassword,
+    onSuccess: (response) => {
+      queryClient.setQueryData(authKeys.me(), response.data)
     },
   })
 }

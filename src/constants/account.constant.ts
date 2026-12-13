@@ -1,6 +1,7 @@
 import type { Path } from 'react-hook-form'
 import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
 import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schemas/auth.schema.ts'
+import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
 
@@ -16,16 +17,8 @@ export const ACCOUNT_FORM_IDS = {
   CHANGE_PASSWORD: 'account-change-password-form',
 } as const
 
-export const ConnectedAccountProvider = {
-  GOOGLE: 'google',
-  GITHUB: 'github',
-} as const
-
-export type ConnectedAccountProvider =
-  (typeof ConnectedAccountProvider)[keyof typeof ConnectedAccountProvider]
-
 export interface ConnectedAccountItem {
-  id: ConnectedAccountProvider
+  id: OAuthProvider
   name: string
   iconSrc: string
   isMonochromeIcon?: boolean
@@ -33,12 +26,12 @@ export interface ConnectedAccountItem {
 
 export const CONNECTED_ACCOUNT_ITEMS: readonly ConnectedAccountItem[] = [
   {
-    id: ConnectedAccountProvider.GOOGLE,
+    id: OAuthProvider.GOOGLE,
     name: 'Google',
     iconSrc: AUTH_SOCIAL_ICONS.GOOGLE,
   },
   {
-    id: ConnectedAccountProvider.GITHUB,
+    id: OAuthProvider.GITHUB,
     name: 'GitHub',
     iconSrc: AUTH_SOCIAL_ICONS.GITHUB,
     isMonochromeIcon: true,
