@@ -6,6 +6,10 @@ export const OAUTH_PROVIDER_LABELS: Readonly<Record<OAuthProvider, string>> = {
   [OAuthProvider.GITHUB]: 'GitHub',
 }
 
+export const OAUTH_START_QUERY_PARAMS = {
+  REDIRECT_URI: 'redirect_uri',
+} as const
+
 export const OAUTH_CALLBACK_QUERY_PARAMS = {
   CODE: 'code',
   INTENT: 'intent',

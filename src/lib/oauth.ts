@@ -3,8 +3,10 @@ import { ENV } from '../constants/env.constant.ts'
 import {
   OAUTH_CALLBACK_ERROR_CODES,
   OAUTH_EXCHANGE_DEDUPE_TTL_MS,
+  OAUTH_START_QUERY_PARAMS,
   type OAuthCallbackErrorCode,
 } from '../constants/oauth.constant.ts'
+import { ROUTES } from '../constants/routes.constant.ts'
 import { exchangeOAuthCode } from '../services/auth/auth.service.ts'
 import type { ApiSuccessResponse } from '../types/api.type.ts'
 import { OAuthIntent, OAuthProvider, type LoginResponseData } from '../types/auth.type.ts'
@@ -27,7 +29,18 @@ export function isOAuthCallbackErrorCode(value: unknown): value is OAuthCallback
 }
 
 export function buildOAuthStartUrl(provider: OAuthProvider): string {
-  return `${ENV.API_BASE_URL}${getOAuthStartEndpoint(provider)}`
+  const baseUrl = `${ENV.API_BASE_URL}${getOAuthStartEndpoint(provider)}`
+
+  if (typeof window === 'undefined') {
+    return baseUrl
+  }
+
+  const callbackUrl = `${window.location.origin}${ROUTES.OAUTH_CALLBACK}`
+  const searchParams = new URLSearchParams({
+    [OAUTH_START_QUERY_PARAMS.REDIRECT_URI]: callbackUrl,
+  })
+
+  return `${baseUrl}?${searchParams.toString()}`
 }
 
 export function startOAuthLogin(provider: OAuthProvider): void {
