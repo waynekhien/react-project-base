@@ -19,7 +19,7 @@ function isLayoutMode(value: unknown): value is LayoutMode {
   return typeof value === 'string' && LAYOUT_MODE_VALUES.includes(value)
 }
 
-function isNavThemeMode(value: unknown): value is NavThemeMode {
+export function isNavThemeMode(value: unknown): value is NavThemeMode {
   return typeof value === 'string' && NAV_THEME_MODE_VALUES.includes(value)
 }
 

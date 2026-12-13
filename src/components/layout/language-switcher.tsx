@@ -133,12 +133,12 @@ function LanguageSwitcher({
           <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
         </span>
       ) : (
-        <span className="flex h-12 w-full items-center justify-between gap-2 px-2 text-sm">
+        <span className="flex h-10 w-full items-center justify-between gap-2 pr-3 pl-2 text-sm">
           <span className="flex min-w-0 items-center gap-2.5">
             <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
             <span className="truncate font-medium">{activeOption.nativeLabel}</span>
           </span>
-          <span className="inline-flex shrink-0 text-[10px] text-foreground-muted">
+          <span className="inline-flex shrink-0 text-xs text-foreground-muted">
             <DownOutlined />
           </span>
         </span>
