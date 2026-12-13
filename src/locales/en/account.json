@@ -48,6 +48,7 @@
     "changePasswordSubtitle": "Use a strong password to keep your account secure.",
     "currentPasswordLabel": "Current password",
     "currentPasswordPlaceholder": "Enter current password",
+    "currentPasswordNotSetPlaceholder": "No password set yet",
     "newPasswordLabel": "New password",
     "newPasswordPlaceholder": "Enter new password",
     "confirmPasswordLabel": "Confirm new password",

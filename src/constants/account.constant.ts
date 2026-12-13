@@ -94,6 +94,7 @@ export const CHANGE_PASSWORD_ERROR_CODE_FIELD_MAP: Partial<
 }
 
 export const ACCOUNT_SET_PASSWORD_FIELD_IDS = {
+  CURRENT_PASSWORD: 'account-set-current-password',
   NEW_PASSWORD: 'account-set-new-password',
   CONFIRM_NEW_PASSWORD: 'account-set-confirm-new-password',
 } as const

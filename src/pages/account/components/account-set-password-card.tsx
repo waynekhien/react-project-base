@@ -27,6 +27,19 @@ function AccountSetPasswordCard() {
 
       <form id={ACCOUNT_FORM_IDS.SET_PASSWORD} noValidate onSubmit={onSubmit} className="mt-5">
         <Form component={false} layout="vertical">
+          <Form.Item
+            label={translate('security.currentPasswordLabel')}
+            htmlFor={ACCOUNT_SET_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
+          >
+            <Input.Password
+              id={ACCOUNT_SET_PASSWORD_FIELD_IDS.CURRENT_PASSWORD}
+              autoComplete="off"
+              prefix={<LockFilled className="text-foreground-subtle" />}
+              placeholder={translate('security.currentPasswordNotSetPlaceholder')}
+              disabled
+            />
+          </Form.Item>
+
           <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
             <Controller
               name="newPassword"
