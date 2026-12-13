@@ -128,7 +128,7 @@ function MenuUserInfo({
         aria-expanded={isDropdownOpen}
         className={cn(
           'block cursor-pointer rounded-md border-0 bg-transparent p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-wait disabled:opacity-70',
-          isSider ? 'w-full' : 'max-w-60',
+          isSider ? 'w-full' : 'sm:w-60',
         )}
       >
         <Tooltip
@@ -154,8 +154,8 @@ function MenuUserInfo({
           ) : (
             <span
               className={cn(
-                'flex h-auto items-center gap-2.5 rounded-md px-2 py-1 leading-normal transition-colors hover:bg-surface-hover',
-                isSider ? 'w-full min-w-0 py-1.5' : 'max-w-60',
+                'flex h-auto w-full min-w-0 items-center gap-2.5 rounded-md px-2 py-1 leading-normal transition-colors hover:bg-surface-hover',
+                isSider && 'py-1.5',
                 isDropdownOpen && 'bg-surface-hover',
               )}
             >
@@ -169,7 +169,7 @@ function MenuUserInfo({
               <span
                 className={cn(
                   'min-w-0 flex-col text-left leading-normal',
-                  isSider ? 'flex flex-1' : 'hidden sm:flex',
+                  isSider ? 'flex flex-1' : 'hidden sm:flex sm:flex-1',
                 )}
               >
                 <span className="truncate text-sm font-semibold leading-5 text-heading">

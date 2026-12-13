@@ -147,10 +147,10 @@ function LanguageSwitcher({
 
     case LanguageSwitcherPlacement.AUTH:
       buttonContent = (
-        <span className="inline-flex h-9 items-center gap-2 px-3 text-xs font-semibold">
-          <LanguageFlagIcon src={activeOption.flagSrc} />
+        <span className="inline-flex h-11 items-center gap-2.5 px-3.5 text-sm font-semibold">
+          <LanguageFlagIcon src={activeOption.flagSrc} className="w-8 rounded-sm" />
           <span>{activeOption.nativeLabel}</span>
-          <span className="inline-flex text-[10px] text-foreground-subtle">
+          <span className="inline-flex text-xs text-foreground-subtle">
             <DownOutlined />
           </span>
         </span>
