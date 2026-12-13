@@ -1,6 +1,6 @@
 # Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub trên `/auth/login` và `/auth/register`
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ GitHub OAuth FE](./overview.md)
 
 ---
@@ -22,15 +22,15 @@ Nâng cấp `useGithubAuth` và `GithubAuthButton` từ trạng thái placeholde
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Nâng cấp Hook & Nút GitHub
-- [ ] **Nâng cấp `src/hooks/auth/use-github-auth.ts`**
+- [x] **Nâng cấp `src/hooks/auth/use-github-auth.ts`**
   - *Công việc:*
     - Thay `message.info(translate('social.inDevelopment'))` bằng `startOAuthLogin(OAuthProvider.GITHUB)` từ `src/lib/oauth.ts`.
     - Trả về `{ isRedirecting, handleGithubAuthClick }` và reset `isRedirecting = false` trên sự kiện `window` `pageshow` để nút không bị kẹt loading khi bấm Back từ GitHub về SPA.
-- [ ] **Cập nhật `src/components/auth/github-auth-button.tsx`**
+- [x] **Cập nhật `src/components/auth/github-auth-button.tsx`**
   - *Công việc:* Thêm prop `loading?: boolean`, truyền `loading={loading ?? isRedirecting}` và `disabled={disabled || isRedirecting}` xuống `SocialAuthButton`, giữ nguyên `isMonochromeIcon`.
 
 ### 3.2. Kích hoạt GitHub trong `AuthSocialSection`
-- [ ] **Cập nhật `src/pages/auth/components/auth-social-section.tsx`**
+- [x] **Cập nhật `src/pages/auth/components/auth-social-section.tsx`**
   - *Công việc:*
     - Render `<GithubAuthButton>` khi `enabledProviders.includes(OAuthProvider.GITHUB)` với nhãn tương ứng `mode` (`social.githubLogin` cho `login`, `social.githubRegister` cho `register`).
     - Đồng bộ khóa chéo: khi người dùng bấm GitHub (`redirectingProvider === OAuthProvider.GITHUB`), disable đồng thời nút Google (và ngược lại) để tránh điều hướng trùng lặp.
@@ -49,7 +49,7 @@ Nâng cấp `useGithubAuth` và `GithubAuthButton` từ trạng thái placeholde
 
 ## 5. Tiêu chí hoàn thành Phase 1
 
-- [ ] Khi BE bật GitHub: nút GitHub hiển thị trên `/auth/login` và `/auth/register`, bấm hiện trạng thái loading và điều hướng sang `/api/v1/auth/oauth/github`.
-- [ ] Khi BE chỉ bật GitHub (tắt Google): chỉ hiển thị nút GitHub (vẫn có `<Divider>`). Khi tắt cả 2: ẩn gọn cả khối.
-- [ ] Bấm Back từ trang đăng nhập GitHub về `/auth/login` không bị kẹt trạng thái loading/disabled.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Khi BE bật GitHub: nút GitHub hiển thị trên `/auth/login` và `/auth/register`, bấm hiện trạng thái loading và điều hướng sang `/api/v1/auth/oauth/github`.
+- [x] Khi BE chỉ bật GitHub (tắt Google): chỉ hiển thị nút GitHub (vẫn có `<Divider>`). Khi tắt cả 2: ẩn gọn cả khối.
+- [x] Bấm Back từ trang đăng nhập GitHub về `/auth/login` không bị kẹt trạng thái loading/disabled.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

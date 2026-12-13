@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Divider } from 'antd'
 import { useTranslation } from 'react-i18next'
+import GithubAuthButton from '../../../components/auth/github-auth-button.tsx'
 import GoogleAuthButton from '../../../components/auth/google-auth-button.tsx'
 import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { useOAuthRedirect } from '../../../hooks/auth/use-oauth-redirect.ts'
@@ -20,14 +21,17 @@ function AuthSocialSection({ mode, disabled = false }: AuthSocialSectionProps) {
   const { redirectingProvider, startRedirect } = useOAuthRedirect()
 
   const isGoogleEnabled = enabledProviders.includes(OAuthProvider.GOOGLE)
+  const isGithubEnabled = enabledProviders.includes(OAuthProvider.GITHUB)
 
-  if (!isGoogleEnabled) {
+  if (!isGoogleEnabled && !isGithubEnabled) {
     return null
   }
 
   const isActionLocked = disabled || redirectingProvider !== null
   const googleLabel =
     mode === 'register' ? translate('social.googleRegister') : translate('social.googleLogin')
+  const githubLabel =
+    mode === 'register' ? translate('social.githubRegister') : translate('social.githubLogin')
 
   return (
     <>
@@ -38,12 +42,23 @@ function AuthSocialSection({ mode, disabled = false }: AuthSocialSectionProps) {
       </Divider>
 
       <div className="flex flex-col gap-3">
-        <GoogleAuthButton
-          label={googleLabel}
-          loading={redirectingProvider === OAuthProvider.GOOGLE}
-          disabled={isActionLocked}
-          onClick={() => startRedirect(OAuthProvider.GOOGLE)}
-        />
+        {isGoogleEnabled ? (
+          <GoogleAuthButton
+            label={googleLabel}
+            loading={redirectingProvider === OAuthProvider.GOOGLE}
+            disabled={isActionLocked}
+            onClick={() => startRedirect(OAuthProvider.GOOGLE)}
+          />
+        ) : null}
+
+        {isGithubEnabled ? (
+          <GithubAuthButton
+            label={githubLabel}
+            loading={redirectingProvider === OAuthProvider.GITHUB}
+            disabled={isActionLocked}
+            onClick={() => startRedirect(OAuthProvider.GITHUB)}
+          />
+        ) : null}
       </div>
     </>
   )

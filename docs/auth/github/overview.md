@@ -22,7 +22,7 @@ Liên kết liên quan:
 - [x] Chuỗi dịch nhãn nút sẵn có trong `src/locales/{en,vi}/auth.json` (`social.githubLogin`, `social.githubRegister`)
 
 ### Danh sách các Phase triển khai
-- [ ] [Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub trên `/auth/login` và `/auth/register`](./phase-1.md)
+- [x] [Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub trên `/auth/login` và `/auth/register`](./phase-1.md)
 - [ ] [Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` (Hỗ trợ đa Provider Google + GitHub)](./phase-2.md)
 - [ ] [Phase 3 — Kiểm chứng Theme (Icon đơn sắc), i18n (`en` / `vi`) & End-to-End GitHub (FE ↔ BE)](./phase-3.md)
 
@@ -31,9 +31,9 @@ Liên kết liên quan:
 ## 2. Chi tiết nhanh các phần việc theo từng Phase
 
 ### Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub ([chi tiết](./phase-1.md))
-- [ ] Nâng cấp `src/hooks/auth/use-github-auth.ts` gọi `startOAuthLogin(OAuthProvider.GITHUB)` từ `src/lib/oauth.ts`, kèm trạng thái `isRedirecting` có tự reset trên sự kiện `pageshow` (bfcache)
-- [ ] Cập nhật `src/components/auth/github-auth-button.tsx` hỗ trợ prop `loading` & khóa thao tác khi đang redirect (giữ nguyên `isMonochromeIcon`)
-- [ ] Kích hoạt hiển thị `<GithubAuthButton>` trong `src/pages/auth/components/auth-social-section.tsx` khi `enabledProviders.includes(OAuthProvider.GITHUB)` và khóa đồng bộ cả 2 nút khi một trong hai đang redirect
+- [x] Nâng cấp `src/hooks/auth/use-github-auth.ts` gọi `startOAuthLogin(OAuthProvider.GITHUB)` từ `src/lib/oauth.ts`, kèm trạng thái `isRedirecting` có tự reset trên sự kiện `pageshow` (bfcache)
+- [x] Cập nhật `src/components/auth/github-auth-button.tsx` hỗ trợ prop `loading` & khóa thao tác khi đang redirect (giữ nguyên `isMonochromeIcon`)
+- [x] Kích hoạt hiển thị `<GithubAuthButton>` trong `src/pages/auth/components/auth-social-section.tsx` khi `enabledProviders.includes(OAuthProvider.GITHUB)` và khóa đồng bộ cả 2 nút khi một trong hai đang redirect
 
 ### Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` ([chi tiết](./phase-2.md))
 - [ ] Xác minh dòng GitHub trong `AccountConnectedAccountsCard` & `AccountConnectedAccountItem` hoạt động trọn vẹn với `POST /auth/oauth/github/link`, `DELETE /auth/oauth/github` và `GET /auth/oauth/accounts`
