@@ -109,8 +109,12 @@ function AccountConnectedAccountsCard({
       onError: (error) => {
         setUnlinkTarget(null)
         const apiError = parseApiError(error)
-        if (apiError?.errorCode === AUTH_ERROR_CODES.OAUTH_ACCOUNT_NOT_LINKED) {
+        if (
+          apiError?.errorCode === AUTH_ERROR_CODES.OAUTH_ACCOUNT_NOT_LINKED ||
+          apiError?.errorCode === AUTH_ERROR_CODES.OAUTH_CANNOT_UNLINK_LAST_METHOD
+        ) {
           void queryClient.invalidateQueries({ queryKey: authKeys.oauthAccounts() })
+          void queryClient.invalidateQueries({ queryKey: authKeys.me() })
         }
 
         message.error(getAuthErrorMessage(error, translateAuth('oauth.errors.default')))

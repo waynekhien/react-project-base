@@ -5,6 +5,7 @@ import type { ConnectedAccountItem } from '../../../constants/account.constant.t
 import { DATE_FORMATS } from '../../../constants/date.constant.ts'
 import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { formatDate } from '../../../lib/date.ts'
+import { toNonEmptyText } from '../../../lib/string.ts'
 import type { ConnectedOAuthAccount, OAuthProvider } from '../../../types/auth.type.ts'
 
 interface AccountConnectedAccountItemProps {
@@ -32,6 +33,7 @@ function AccountConnectedAccountItem({
 }: AccountConnectedAccountItemProps) {
   const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const isConnected = connectedAccount !== undefined
+  const providerEmail = isConnected ? toNonEmptyText(connectedAccount.email) : null
   const formattedConnectedDate = isConnected
     ? formatDate(connectedAccount.connectedAt, DATE_FORMATS.DISPLAY_DATE)
     : null
@@ -77,12 +79,12 @@ function AccountConnectedAccountItem({
 
           {isConnected ? (
             <>
-              {connectedAccount.email !== null ? (
+              {providerEmail !== null ? (
                 <p
-                  title={connectedAccount.email}
+                  title={providerEmail}
                   className="m-0 truncate text-xs leading-4 text-foreground-secondary"
                 >
-                  {connectedAccount.email}
+                  {providerEmail}
                 </p>
               ) : null}
               {connectedAtLabel !== null ? (

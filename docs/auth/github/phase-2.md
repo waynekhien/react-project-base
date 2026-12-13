@@ -1,6 +1,6 @@
 # Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` (Hỗ trợ đa Provider Google + GitHub)
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ GitHub OAuth FE](./overview.md)
 
 ---
@@ -23,13 +23,13 @@ Hoàn thiện trải nghiệm liên kết và hủy liên kết GitHub trên tra
 
 ## 3. Checklist đầu việc chi tiết
 
-- [ ] **Xác minh cấu hình GitHub trong `src/constants/account.constant.ts`**
+- [x] **Xác minh cấu hình GitHub trong `src/constants/account.constant.ts`**
   - *Công việc:* Đảm bảo item GitHub trong `CONNECTED_ACCOUNT_ITEMS` dùng đúng `id: OAuthProvider.GITHUB`, `name: 'GitHub'`, `iconSrc: AUTH_SOCIAL_ICONS.GITHUB`, `isMonochromeIcon: true`.
-- [ ] **Xác minh fallback hiển thị trong `AccountConnectedAccountItem` (`src/pages/account/components/account-connected-account-item.tsx`)**
+- [x] **Xác minh fallback hiển thị trong `AccountConnectedAccountItem` (`src/pages/account/components/account-connected-account-item.tsx`)**
   - *Công việc:* Kiểm tra khi `connectedAccount.email === null` sẽ hiển thị nhãn `connected.connected` + ngày liên kết sạch sẽ; khi có `email` sẽ hiển thị `email` (có `truncate`) + ngày liên kết.
-- [ ] **Xác minh `OAuthCallbackPage` (`src/pages/auth/oauth-callback.tsx`) cho nhánh `intent=link&provider=github&status=linked`**
+- [x] **Xác minh `OAuthCallbackPage` (`src/pages/auth/oauth-callback.tsx`) cho nhánh `intent=link&provider=github&status=linked`**
   - *Công việc:* Bảo đảm helper chuyển đổi `OAuthProvider` → tên hiển thị (`Google` / `GitHub` lấy từ `CONNECTED_ACCOUNT_ITEMS`, không hardcode chuỗi) hiển thị đúng `"GitHub"` trong toast liên kết thành công (`account:connected.linkSuccess`).
-- [ ] **Kiểm chứng kịch bản đa nhà cung cấp (Google + GitHub) trên `AccountConnectedAccountsCard`**
+- [x] **Kiểm chứng kịch bản đa nhà cung cấp (Google + GitHub) trên `AccountConnectedAccountsCard`**
   - *Công việc:*
     - Liên kết GitHub vào tài khoản đã có sẵn Google (`hasPassword: false`) → cả 2 đều hiện đã liên kết và mở khóa nút **Hủy liên kết**.
     - Mở `ConfirmModal` hủy liên kết GitHub (tiêu đề/mô tả nội suy đúng `"GitHub"`) → sau khi xóa thành công (`204`), Google tự động khóa nút hủy kèm `Tooltip`.
@@ -50,7 +50,7 @@ Hoàn thiện trải nghiệm liên kết và hủy liên kết GitHub trên tra
 
 ## 5. Tiêu chí hoàn thành Phase 2
 
-- [ ] Dòng GitHub trên `/account` hiển thị chính xác cả khi có `email` lẫn khi `email === null`.
-- [ ] Liên kết và hủy liên kết GitHub hoạt động trơn tru, `ConfirmModal` & toast hiển thị đúng tên `GitHub`.
-- [ ] Trạng thái `canUnlink` tự động mở/khóa chính xác khi kết hợp Google + GitHub trên tài khoản `hasPassword: false`.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Dòng GitHub trên `/account` hiển thị chính xác cả khi có `email` lẫn khi `email === null`.
+- [x] Liên kết và hủy liên kết GitHub hoạt động trơn tru, `ConfirmModal` & toast hiển thị đúng tên `GitHub`.
+- [x] Trạng thái `canUnlink` tự động mở/khóa chính xác khi kết hợp Google + GitHub trên tài khoản `hasPassword: false`.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

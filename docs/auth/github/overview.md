@@ -23,7 +23,7 @@ Liên kết liên quan:
 
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub trên `/auth/login` và `/auth/register`](./phase-1.md)
-- [ ] [Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` (Hỗ trợ đa Provider Google + GitHub)](./phase-2.md)
+- [x] [Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` (Hỗ trợ đa Provider Google + GitHub)](./phase-2.md)
 - [ ] [Phase 3 — Kiểm chứng Theme (Icon đơn sắc), i18n (`en` / `vi`) & End-to-End GitHub (FE ↔ BE)](./phase-3.md)
 
 ---
@@ -36,9 +36,9 @@ Liên kết liên quan:
 - [x] Kích hoạt hiển thị `<GithubAuthButton>` trong `src/pages/auth/components/auth-social-section.tsx` khi `enabledProviders.includes(OAuthProvider.GITHUB)` và khóa đồng bộ cả 2 nút khi một trong hai đang redirect
 
 ### Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` ([chi tiết](./phase-2.md))
-- [ ] Xác minh dòng GitHub trong `AccountConnectedAccountsCard` & `AccountConnectedAccountItem` hoạt động trọn vẹn với `POST /auth/oauth/github/link`, `DELETE /auth/oauth/github` và `GET /auth/oauth/accounts`
-- [ ] Xử lý trường hợp tài khoản GitHub liên kết có `providerEmail === null` (hiển thị nhãn `connected.connected` + ngày liên kết gọn gàng thay vì chuỗi rỗng)
-- [ ] Kiểm chứng logic `canUnlink = hasPassword || connectedAccounts.length > 1` khi người dùng OAuth-only liên kết đồng thời cả Google và GitHub
+- [x] Xác minh dòng GitHub trong `AccountConnectedAccountsCard` & `AccountConnectedAccountItem` hoạt động trọn vẹn với `POST /auth/oauth/github/link`, `DELETE /auth/oauth/github` và `GET /auth/oauth/accounts`
+- [x] Xử lý trường hợp tài khoản GitHub liên kết có `providerEmail === null` (hiển thị nhãn `connected.connected` + ngày liên kết gọn gàng thay vì chuỗi rỗng)
+- [x] Kiểm chứng logic `canUnlink = hasPassword || connectedAccounts.length > 1` khi người dùng OAuth-only liên kết đồng thời cả Google và GitHub
 
 ### Phase 3 — Kiểm chứng Theme, i18n & End-to-End GitHub ([chi tiết](./phase-3.md))
 - [ ] Rà soát đồng bộ i18n (`en` / `vi`) cho tên provider `GitHub` trong toast `linkSuccess` / `unlinkSuccess`, `ConfirmModal` hủy liên kết và toàn bộ lỗi callback (`oauth_email_not_verified`, `oauth_email_already_registered`, `oauth_access_denied`...)
