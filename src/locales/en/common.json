@@ -65,6 +65,10 @@
     "ariaLabel": "Switch language",
     "label": "Language"
   },
+  "themeSwitcher": {
+    "tooltip": "Theme",
+    "ariaLabel": "Switch display mode"
+  },
   "gender": {
     "male": "Male",
     "female": "Female",

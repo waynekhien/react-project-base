@@ -21,7 +21,7 @@ function AccountSessionSecurityCard() {
     <>
       <ProCard
         variant="outlined"
-        className="flex h-full flex-col shadow-sm"
+        className="flex h-full flex-col bg-surface-gradient shadow-sm"
         classNames={{ body: 'flex flex-1 flex-col' }}
       >
         <div>

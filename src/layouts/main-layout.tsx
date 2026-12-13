@@ -12,11 +12,13 @@ import MenuUserInfo from '../components/layout/menu-user-info.tsx'
 import SideSiderHeader from '../components/layout/side-sider-header.tsx'
 import SidebarBrand from '../components/layout/sidebar-brand.tsx'
 import SidebarCollapseButton from '../components/layout/sidebar-collapse-button.tsx'
+import ThemeSwitcher from '../components/layout/theme-switcher.tsx'
 import {
   LAYOUT_CONFIG,
   LanguageSwitcherPlacement,
   MenuSearchPlacement,
   MenuUserInfoPlacement,
+  ThemeSwitcherPlacement,
   createLayoutRouteConfig,
   createLayoutToken,
 } from '../constants/layout.constant.ts'
@@ -76,22 +78,33 @@ function MainLayout() {
 
           if (isDesktopSide) {
             return (
-              <div className="flex w-full flex-col gap-1.5">
+              <div className="flex w-full flex-col gap-1.5 border-t border-subtle pt-2">
                 <LanguageSwitcher
                   placement={LanguageSwitcherPlacement.SIDER}
                   collapsed={isSiderCollapsed}
                 />
-                <MenuUserInfo
-                  placement={MenuUserInfoPlacement.SIDER}
-                  collapsed={isSiderCollapsed}
-                />
+                {isSiderCollapsed ? (
+                  <>
+                    <ThemeSwitcher placement={ThemeSwitcherPlacement.SIDER} collapsed />
+                    <MenuUserInfo placement={MenuUserInfoPlacement.SIDER} collapsed />
+                  </>
+                ) : (
+                  <div className="flex w-full items-center gap-1">
+                    <div className="min-w-0 flex-1">
+                      <MenuUserInfo placement={MenuUserInfoPlacement.SIDER} collapsed={false} />
+                    </div>
+                    <ThemeSwitcher placement={ThemeSwitcherPlacement.SIDER} collapsed={false} />
+                  </div>
+                )}
               </div>
             )
           }
 
           return (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
+              <ThemeSwitcher placement={ThemeSwitcherPlacement.HEADER} />
               <LanguageSwitcher placement={LanguageSwitcherPlacement.HEADER} />
+              <span aria-hidden="true" className="mx-1 h-5 border-l border-subtle" />
               <MenuUserInfo placement={MenuUserInfoPlacement.HEADER} />
             </div>
           )

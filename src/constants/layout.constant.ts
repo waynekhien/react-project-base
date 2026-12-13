@@ -51,6 +51,14 @@ export const LanguageSwitcherPlacement = {
 export type LanguageSwitcherPlacement =
   (typeof LanguageSwitcherPlacement)[keyof typeof LanguageSwitcherPlacement]
 
+export const ThemeSwitcherPlacement = {
+  HEADER: 'header',
+  SIDER: 'sider',
+} as const
+
+export type ThemeSwitcherPlacement =
+  (typeof ThemeSwitcherPlacement)[keyof typeof ThemeSwitcherPlacement]
+
 export const MenuSearchItemDescriptionKey = {
   HOME: 'search.items.home.description',
   SETTINGS: 'search.items.settings.description',
@@ -109,7 +117,7 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
 export function createLayoutRouteConfig(translate: CommonTranslator): NonNullable<ProLayoutProps['route']> {
   return {
     path: ROUTES.HOME,
-    routes: [
+    children: [
       {
         path: ROUTES.HOME,
         name: translate(ROUTE_TITLE_KEYS.HOME),

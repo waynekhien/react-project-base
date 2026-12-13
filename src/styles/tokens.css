@@ -17,6 +17,18 @@
     --surface-muted: #f1f5f9;
     --surface-hover: #f1f5f9;
     --surface-active: #e2e8f0;
+    --surface-gradient:
+      radial-gradient(
+        circle at 100% 0%,
+        color-mix(in srgb, var(--primary) 10%, transparent) 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        135deg,
+        var(--surface) 0%,
+        color-mix(in srgb, var(--surface-subtle) 65%, var(--surface)) 55%,
+        color-mix(in srgb, var(--primary) 6%, var(--surface)) 100%
+      );
     --header: rgba(255, 255, 255, 0.92);
 
     --heading: #030712;
@@ -50,6 +62,18 @@
     --surface-muted: #020617;
     --surface-hover: #1e293b;
     --surface-active: #334155;
+    --surface-gradient:
+      radial-gradient(
+        circle at 100% 0%,
+        color-mix(in srgb, var(--primary) 16%, transparent) 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--surface-subtle) 55%, var(--surface)) 0%,
+        var(--surface) 55%,
+        color-mix(in srgb, var(--primary) 10%, var(--surface)) 100%
+      );
     --header: rgba(17, 24, 39, 0.92);
 
     --heading: #ffffff;
@@ -109,4 +133,9 @@
   --color-chrome: var(--chrome);
   --color-chrome-muted: var(--chrome-muted);
   --color-chrome-subtle: var(--chrome-subtle);
+}
+
+@utility bg-surface-gradient {
+  background-color: var(--surface);
+  background-image: var(--surface-gradient);
 }

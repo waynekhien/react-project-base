@@ -29,10 +29,16 @@ export const LanguageDescriptionKey = {
 export type LanguageDescriptionKey =
   (typeof LanguageDescriptionKey)[keyof typeof LanguageDescriptionKey]
 
+export const LANGUAGE_FLAG_ICONS: Record<AppLocale, string> = {
+  [AppLocale.EN]: '/icon/flag-en.svg',
+  [AppLocale.VI]: '/icon/flag-vi.svg',
+} as const
+
 export interface LanguageOption {
   value: AppLocale
   shortCode: string
   nativeLabel: string
+  flagSrc: string
   descriptionKey: LanguageDescriptionKey
 }
 
@@ -41,12 +47,14 @@ export const LANGUAGE_OPTIONS: readonly LanguageOption[] = [
     value: AppLocale.EN,
     shortCode: 'EN',
     nativeLabel: 'English',
+    flagSrc: LANGUAGE_FLAG_ICONS[AppLocale.EN],
     descriptionKey: LanguageDescriptionKey.EN,
   },
   {
     value: AppLocale.VI,
     shortCode: 'VI',
     nativeLabel: 'Tiếng Việt',
+    flagSrc: LANGUAGE_FLAG_ICONS[AppLocale.VI],
     descriptionKey: LanguageDescriptionKey.VI,
   },
 ]

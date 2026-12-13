@@ -65,6 +65,10 @@
     "ariaLabel": "Chuyển đổi ngôn ngữ",
     "label": "Ngôn ngữ"
   },
+  "themeSwitcher": {
+    "tooltip": "Giao diện",
+    "ariaLabel": "Chuyển đổi chế độ hiển thị"
+  },
   "gender": {
     "male": "Nam",
     "female": "Nữ",
