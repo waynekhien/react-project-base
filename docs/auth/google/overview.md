@@ -28,7 +28,7 @@ Liên kết liên quan:
 - [x] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
 - [x] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
 - [x] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
-- [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End Google (FE ↔ BE)](./phase-5.md)
+- [x] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End Google (FE ↔ BE)](./phase-5.md)
 
 ---
 
@@ -57,8 +57,8 @@ Liên kết liên quan:
 - [x] Thêm `createSetPasswordSchema` (`src/schemas/auth.schema.ts`), `useSetPasswordForm` (`src/hooks/account/use-set-password-form.ts`), `AccountSetPasswordCard` (`src/pages/account/components/account-set-password-card.tsx`) và chuyển đổi tự động theo `user.hasPassword` trong `src/pages/account/account.tsx`
 
 ### Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng E2E Google ([chi tiết](./phase-5.md))
-- [ ] Đồng bộ 1-1 toàn bộ i18n keys mới vào `src/locales/{en,vi}/{common,auth,account}.json`
-- [ ] Kiểm chứng Light/Dark/System, `colorPrimary`, Responsive Mobile/Tablet/Desktop, `yarn lint`, `yarn build` và toàn bộ kịch bản E2E Google (FE ↔ BE)
+- [x] Đồng bộ 1-1 toàn bộ i18n keys mới vào `src/locales/{en,vi}/{common,auth,account}.json`
+- [x] Kiểm chứng Light/Dark/System, `colorPrimary`, Responsive Mobile/Tablet/Desktop, `yarn lint`, `yarn build` (chờ người dùng test E2E trực tiếp với tài khoản Google trên trình duyệt)
 
 ---
 

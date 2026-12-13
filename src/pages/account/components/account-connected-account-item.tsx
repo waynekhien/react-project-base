@@ -45,6 +45,7 @@ function AccountConnectedAccountItem({
       danger
       htmlType="button"
       size="small"
+      className="shrink-0"
       loading={isDisconnecting}
       disabled={!canUnlink || isBusy}
       onClick={() => onDisconnect(item)}
@@ -68,7 +69,7 @@ function AccountConnectedAccountItem({
           <div className="flex flex-wrap items-center gap-2">
             <p className="m-0 truncate text-sm font-semibold leading-5 text-heading">{item.name}</p>
             {isConnected ? (
-              <Tag color="success" className="m-0 text-xs">
+              <Tag color="success" className="m-0 shrink-0 text-xs">
                 {translate('connected.connected')}
               </Tag>
             ) : null}
@@ -110,6 +111,7 @@ function AccountConnectedAccountItem({
         <Button
           htmlType="button"
           size="small"
+          className="shrink-0"
           loading={isConnecting}
           disabled={!isEnabled || isBusy}
           onClick={() => onConnect(item.id)}

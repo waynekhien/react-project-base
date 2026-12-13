@@ -1,6 +1,6 @@
 import { ProCard } from '@ant-design/pro-components'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { App, Skeleton } from 'antd'
+import { App, Button, Skeleton } from 'antd'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ConfirmModal from '../../../components/feedback/confirm-modal.tsx'
@@ -34,13 +34,18 @@ function AccountConnectedAccountsCard({
   hasPassword,
   className,
 }: AccountConnectedAccountsCardProps) {
+  const { t: translateCommon } = useTranslation()
   const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { t: translateAuth } = useTranslation(I18N_NAMESPACES.AUTH)
   const { message } = App.useApp()
   const queryClient = useQueryClient()
 
-  const { data: connectedAccounts = [], isPending: isAccountsPending } =
-    useQuery(oauthAccountsQueryOptions())
+  const {
+    data: connectedAccounts = [],
+    isPending: isAccountsPending,
+    isError: isAccountsError,
+    refetch: refetchConnectedAccounts,
+  } = useQuery(oauthAccountsQueryOptions())
   const { data: enabledProviders = [], isPending: isProvidersPending } =
     useQuery(oauthProvidersQueryOptions())
 
@@ -127,6 +132,20 @@ function AccountConnectedAccountsCard({
 
         {isInitialLoading ? (
           <Skeleton active title={false} paragraph={{ rows: 2 }} className="mt-4" />
+        ) : isAccountsError ? (
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-default bg-surface-subtle p-3">
+            <p className="m-0 text-xs leading-4 text-foreground-muted">
+              {translateCommon('errors.500.title')}
+            </p>
+            <Button
+              htmlType="button"
+              size="small"
+              className="shrink-0"
+              onClick={() => void refetchConnectedAccounts()}
+            >
+              {translateCommon('actions.retry')}
+            </Button>
+          </div>
         ) : (
           <div className="mt-4 divide-y divide-subtle">
             {CONNECTED_ACCOUNT_ITEMS.map((item) => (
