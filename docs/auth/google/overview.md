@@ -27,7 +27,7 @@ Liên kết liên quan:
 - [x] [Phase 1 — Nền tảng OAuth FE: Types, Constants, Endpoints, Query Keys & TanStack Query Hooks](./phase-1.md)
 - [x] [Phase 2 — Route & Trang xử lý OAuth Callback (`/auth/oauth/callback`) An toàn `<StrictMode>`](./phase-2.md)
 - [x] [Phase 3 — Tích hợp Đăng nhập / Đăng ký Google trên `/auth/login` và `/auth/register`](./phase-3.md)
-- [ ] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
+- [x] [Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End Google (FE ↔ BE)](./phase-5.md)
 
 ---
@@ -52,9 +52,9 @@ Liên kết liên quan:
 - [x] Tạo `src/pages/auth/components/auth-social-section.tsx` (`rfce`) đọc `useQuery(oauthProvidersQueryOptions())` và hiển thị nút Google khi server bật Google trên `LoginPage` & `RegisterPage`
 
 ### Phase 4 — Trang Hồ sơ `/account`: Liên kết Google & Thiết lập mật khẩu ([chi tiết](./phase-4.md))
-- [ ] Tạo `src/pages/account/components/account-connected-account-item.tsx` (`rfce`) và nâng cấp `account-connected-accounts-card.tsx` kết nối `useQuery(oauthAccountsQueryOptions())`, `useLinkOAuthMutation()`, `useUnlinkOAuthMutation()` + `ConfirmModal`, khóa nút hủy liên kết kèm `Tooltip` khi `!hasPassword && connectedAccounts.length <= 1`
-- [ ] Định dạng ngày liên kết qua `src/lib/date.ts` & `DATE_FORMATS.DISPLAY_DATE` (tuân thủ `.agents/rules/date-time.md`)
-- [ ] Thêm `createSetPasswordSchema` (`src/schemas/auth.schema.ts`), `useSetPasswordForm` (`src/hooks/account/use-set-password-form.ts`), `AccountSetPasswordCard` (`src/pages/account/components/account-set-password-card.tsx`) và chuyển đổi tự động theo `user.hasPassword` trong `src/pages/account/account.tsx`
+- [x] Tạo `src/pages/account/components/account-connected-account-item.tsx` (`rfce`) và nâng cấp `account-connected-accounts-card.tsx` kết nối `useQuery(oauthAccountsQueryOptions())`, `useLinkOAuthMutation()`, `useUnlinkOAuthMutation()` + `ConfirmModal`, khóa nút hủy liên kết kèm `Tooltip` khi `!hasPassword && connectedAccounts.length <= 1`
+- [x] Định dạng ngày liên kết qua `src/lib/date.ts` & `DATE_FORMATS.DISPLAY_DATE` (tuân thủ `.agents/rules/date-time.md`)
+- [x] Thêm `createSetPasswordSchema` (`src/schemas/auth.schema.ts`), `useSetPasswordForm` (`src/hooks/account/use-set-password-form.ts`), `AccountSetPasswordCard` (`src/pages/account/components/account-set-password-card.tsx`) và chuyển đổi tự động theo `user.hasPassword` trong `src/pages/account/account.tsx`
 
 ### Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng E2E Google ([chi tiết](./phase-5.md))
 - [ ] Đồng bộ 1-1 toàn bộ i18n keys mới vào `src/locales/{en,vi}/{common,auth,account}.json`

@@ -1,6 +1,6 @@
 # Phase 4 — Trang Hồ sơ `/account`: Liên kết / Hủy liên kết Google & Thiết lập mật khẩu (`set-password`)
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Google OAuth FE](./overview.md)
 
 ---
@@ -24,11 +24,11 @@ Nâng cấp thẻ **Tài khoản liên kết** (`AccountConnectedAccountsCard`) 
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Quản lý Tài khoản liên kết (`AccountConnectedAccountsCard`)
-- [ ] **Tạo `src/pages/account/components/account-connected-account-item.tsx` (`rfce`)**
+- [x] **Tạo `src/pages/account/components/account-connected-account-item.tsx` (`rfce`)**
   - *Công việc:* Hiển thị icon provider (`SocialProviderIcon`), tên provider, trạng thái:
     - Đã liên kết: email provider + ngày liên kết (format qua `src/lib/date.ts`) + `Tag` semantic (`success`), nút **Hủy liên kết** (`danger`, `disabled={!canUnlink || ...}`, bọc `<Tooltip>` khi `!canUnlink`).
     - Chưa liên kết: nhãn `connected.notConnected` (hoặc `connected.unavailable` nếu server chưa bật), nút **Liên kết** (`disabled={!isEnabled || ...}`).
-- [ ] **Nâng cấp `src/pages/account/components/account-connected-accounts-card.tsx`**
+- [x] **Nâng cấp `src/pages/account/components/account-connected-accounts-card.tsx`**
   - *Công việc:*
     - Nhận `hasPassword: boolean`, `className?: string` (gỡ prop `onActionClick`).
     - Dùng `useQuery(oauthAccountsQueryOptions())`, `useQuery(oauthProvidersQueryOptions())` (hiện `<Skeleton>` khi tải lần đầu).
@@ -36,18 +36,18 @@ Nâng cấp thẻ **Tài khoản liên kết** (`AccountConnectedAccountsCard`) 
     - Nút **Hủy liên kết** mở `<ConfirmModal>` xác nhận → gọi `useUnlinkOAuthMutation()` (`DELETE /auth/oauth/:provider`) → toast thành công, đóng modal; lỗi thì hiện toast từ BE và đồng bộ query nếu cần.
 
 ### 3.2. Thiết lập Mật khẩu cho tài khoản OAuth-only
-- [ ] **Thêm `createSetPasswordSchema` & hằng số form**
+- [x] **Thêm `createSetPasswordSchema` & hằng số form**
   - *Công việc:*
     - `src/schemas/auth.schema.ts`: thêm `createSetPasswordSchema(translate)` (`newPassword` đạt độ mạnh chuẩn, `confirmNewPassword` khớp `newPassword`) + `export type SetPasswordFormValues`.
     - `src/constants/account.constant.ts`: thêm `ACCOUNT_FORM_IDS.SET_PASSWORD`, `ACCOUNT_SET_PASSWORD_FIELD_IDS`, `DEFAULT_SET_PASSWORD_VALUES`, `SET_PASSWORD_FORM_FIELDS`.
-- [ ] **Tạo `src/hooks/account/use-set-password-form.ts`**
+- [x] **Tạo `src/hooks/account/use-set-password-form.ts`**
   - *Công việc:* Khởi tạo `useForm<SetPasswordFormValues>` + `zodResolver` + `useRevalidateFormOnLocaleChange`, submit `{ newPassword }` qua `useSetPasswordMutation()`, reset form + toast từ BE; lỗi thì ánh xạ qua `applyServerFormErrors` (và invalidate `authKeys.me()` nếu nhận `password_already_set`).
-- [ ] **Tạo `src/pages/account/components/account-set-password-card.tsx` (`rfce`)**
+- [x] **Tạo `src/pages/account/components/account-set-password-card.tsx` (`rfce`)**
   - *Công việc:* Dựng `ProCard` đồng nhất phong cách `AccountChangePasswordCard` với 2 ô `<Input.Password autoComplete="new-password">`, thông báo ngắn và nút **Thiết lập mật khẩu** + **Hủy**.
 
 ### 3.3. Cập nhật `AccountPage` & `useChangePasswordForm`
-- [ ] **Cập nhật `src/pages/account/account.tsx`:** Truyền `hasPassword={user.hasPassword}` cho `AccountConnectedAccountsCard`; trong tab Bảo mật render `{user.hasPassword ? <AccountChangePasswordCard /> : <AccountSetPasswordCard />}`.
-- [ ] **Cập nhật `src/hooks/account/use-change-password-form.ts`:** Nếu gặp `AUTH_ERROR_CODES.PASSWORD_NOT_SET`, gọi `invalidateQueries({ queryKey: authKeys.me() })`.
+- [x] **Cập nhật `src/pages/account/account.tsx`:** Truyền `hasPassword={user.hasPassword}` cho `AccountConnectedAccountsCard`; trong tab Bảo mật render `{user.hasPassword ? <AccountChangePasswordCard /> : <AccountSetPasswordCard />}`.
+- [x] **Cập nhật `src/hooks/account/use-change-password-form.ts`:** Nếu gặp `AUTH_ERROR_CODES.PASSWORD_NOT_SET`, gọi `invalidateQueries({ queryKey: authKeys.me() })`.
 
 ---
 
@@ -68,7 +68,7 @@ Nâng cấp thẻ **Tài khoản liên kết** (`AccountConnectedAccountsCard`) 
 
 ## 5. Tiêu chí hoàn thành Phase 4
 
-- [ ] `/account` hiển thị đúng trạng thái Google đã/chưa liên kết, email Google và ngày liên kết format bằng `src/lib/date.ts`.
-- [ ] Bấm **Liên kết** đi qua Google rồi quay về `/account` cập nhật ngay trạng thái đã liên kết.
-- [ ] Khi là tài khoản Google-only (`hasPassword: false`), nút **Hủy liên kết** Google bị disable kèm `Tooltip`; sau khi đặt mật khẩu ở tab Bảo mật, card tự chuyển sang **Đổi mật khẩu** và nút Hủy liên kết Google mở khóa bình thường.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] `/account` hiển thị đúng trạng thái Google đã/chưa liên kết, email Google và ngày liên kết format bằng `src/lib/date.ts`.
+- [x] Bấm **Liên kết** đi qua Google rồi quay về `/account` cập nhật ngay trạng thái đã liên kết.
+- [x] Khi là tài khoản Google-only (`hasPassword: false`), nút **Hủy liên kết** Google bị disable kèm `Tooltip`; sau khi đặt mật khẩu ở tab Bảo mật, card tự chuyển sang **Đổi mật khẩu** và nút Hủy liên kết Google mở khóa bình thường.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

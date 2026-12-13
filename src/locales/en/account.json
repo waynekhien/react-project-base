@@ -17,9 +17,17 @@
   "connected": {
     "title": "Connected accounts",
     "subtitle": "Link third-party accounts for faster sign-in.",
+    "connected": "Connected",
+    "connectedAt": "Connected on {{date}}",
     "notConnected": "Not connected",
+    "unavailable": "Unavailable",
     "connect": "Connect",
-    "linkSuccess": "{{provider}} account linked successfully"
+    "unlink": "Disconnect",
+    "linkSuccess": "{{provider}} account linked successfully",
+    "unlinkSuccess": "{{provider}} account disconnected successfully",
+    "unlinkConfirmTitle": "Disconnect {{provider}}?",
+    "unlinkConfirmSubtitle": "You will no longer be able to sign in with {{provider}} until you connect it again.",
+    "cannotUnlinkLastTooltip": "Set a password or connect another account before disconnecting your only sign-in method."
   },
   "personalInfo": {
     "title": "Personal information",
@@ -48,6 +56,11 @@
     "passwordNotice": "After changing your password, all signed-in devices will be signed out for security.",
     "changePasswordButton": "Update password",
     "changePasswordSuccess": "Password changed successfully. Please sign in again.",
+    "setPasswordTitle": "Set password",
+    "setPasswordSubtitle": "Create a password so you can also sign in with your email address.",
+    "setPasswordNotice": "After setting a password, you can sign in using either your email and password or your connected accounts.",
+    "setPasswordButton": "Set password",
+    "setPasswordSuccess": "Password set successfully.",
     "sessionsTitle": "Session management",
     "sessionsSubtitle": "Monitor and revoke access on other signed-in devices.",
     "logoutAllButton": "Sign out all devices",

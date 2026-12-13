@@ -1,6 +1,10 @@
 import type { Path } from 'react-hook-form'
 import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
-import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schemas/auth.schema.ts'
+import type {
+  ChangePasswordFormValues,
+  SetPasswordFormValues,
+  UpdateProfileFormValues,
+} from '../schemas/auth.schema.ts'
 import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
@@ -16,6 +20,7 @@ export type AccountTabKey = (typeof AccountTabKey)[keyof typeof AccountTabKey]
 export const ACCOUNT_FORM_IDS = {
   PROFILE: 'account-profile-form',
   CHANGE_PASSWORD: 'account-change-password-form',
+  SET_PASSWORD: 'account-set-password-form',
 } as const
 
 export interface ConnectedAccountItem {
@@ -87,3 +92,15 @@ export const CHANGE_PASSWORD_ERROR_CODE_FIELD_MAP: Partial<
   [AUTH_ERROR_CODES.INVALID_CURRENT_PASSWORD]: 'currentPassword',
   [AUTH_ERROR_CODES.PASSWORD_UNCHANGED]: 'newPassword',
 }
+
+export const ACCOUNT_SET_PASSWORD_FIELD_IDS = {
+  NEW_PASSWORD: 'account-set-new-password',
+  CONFIRM_NEW_PASSWORD: 'account-set-confirm-new-password',
+} as const
+
+export const DEFAULT_SET_PASSWORD_VALUES: SetPasswordFormValues = {
+  newPassword: '',
+  confirmNewPassword: '',
+}
+
+export const SET_PASSWORD_FORM_FIELDS: readonly Path<SetPasswordFormValues>[] = ['newPassword']
