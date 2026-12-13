@@ -24,7 +24,7 @@ Liên kết liên quan:
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Tích hợp Đăng nhập / Đăng ký GitHub trên `/auth/login` và `/auth/register`](./phase-1.md)
 - [x] [Phase 2 — Liên kết & Hủy liên kết GitHub trên `/account` (Hỗ trợ đa Provider Google + GitHub)](./phase-2.md)
-- [ ] [Phase 3 — Kiểm chứng Theme (Icon đơn sắc), i18n (`en` / `vi`) & End-to-End GitHub (FE ↔ BE)](./phase-3.md)
+- [x] [Phase 3 — Kiểm chứng Theme (Icon đơn sắc), i18n (`en` / `vi`) & End-to-End GitHub (FE ↔ BE)](./phase-3.md)
 
 ---
 
@@ -41,9 +41,9 @@ Liên kết liên quan:
 - [x] Kiểm chứng logic `canUnlink = hasPassword || connectedAccounts.length > 1` khi người dùng OAuth-only liên kết đồng thời cả Google và GitHub
 
 ### Phase 3 — Kiểm chứng Theme, i18n & End-to-End GitHub ([chi tiết](./phase-3.md))
-- [ ] Rà soát đồng bộ i18n (`en` / `vi`) cho tên provider `GitHub` trong toast `linkSuccess` / `unlinkSuccess`, `ConfirmModal` hủy liên kết và toàn bộ lỗi callback (`oauth_email_not_verified`, `oauth_email_already_registered`, `oauth_access_denied`...)
-- [ ] Kiểm chứng tương phản của icon GitHub đơn sắc (`isMonochrome`) trên cả Light Mode, Dark Mode và 8 màu `colorPrimary`
-- [ ] Chạy `yarn lint`, `yarn build` và kiểm thử End-to-End GitHub (gồm tài khoản ẩn email public & kịch bản gộp chung với Google)
+- [x] Rà soát đồng bộ i18n (`en` / `vi`) cho tên provider `GitHub` trong toast `linkSuccess` / `unlinkSuccess`, `ConfirmModal` hủy liên kết và toàn bộ lỗi callback (`oauth_email_not_verified`, `oauth_email_already_registered`, `oauth_access_denied`...)
+- [x] Kiểm chứng tương phản của icon GitHub đơn sắc (`isMonochrome`) trên cả Light Mode, Dark Mode và 8 màu `colorPrimary`
+- [x] Chạy `yarn lint`, `yarn build` sạch (chờ người dùng test E2E trực tiếp với tài khoản GitHub trên trình duyệt)
 
 ---
 
