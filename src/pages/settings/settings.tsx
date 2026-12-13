@@ -43,7 +43,7 @@ function SettingsPage() {
       }
     >
       <div className="space-y-4">
-        <ProCard variant="outlined" className="shadow-sm">
+        <ProCard variant="outlined" className="bg-surface-gradient shadow-sm">
           <div>
             <h2 className="m-0 text-base font-semibold leading-6 text-heading">
               {translate('appearance.title')}
@@ -86,7 +86,7 @@ function SettingsPage() {
           </div>
         </div>
 
-        <ProCard variant="outlined" className="shadow-sm">
+        <ProCard variant="outlined" className="bg-surface-gradient shadow-sm">
           <LanguageSelector />
         </ProCard>
       </div>

@@ -40,6 +40,7 @@ Trước khi viết class màu hoặc tạo token mới, **luôn đối chiếu 
 | **Surface** | `--surface-muted` | `bg-surface-muted` | Nền vùng chìm, khung preview, khối phụ |
 | **Surface** | `--surface-hover` | `hover:bg-surface-hover` | Nền khi hover nút icon, menu item, dòng danh sách |
 | **Surface** | `--surface-active` | `bg-surface-active` | Nền trạng thái nhấn/kích hoạt |
+| **Surface** | `--surface-gradient` | `bg-surface-gradient` | Nền gradient nhẹ pha màu `--primary` cho các card nổi bật (tự thích ứng Light/Dark và màu chủ đạo) |
 | **Surface** | `--header` | `bg-header` | Nền header bán trong suốt |
 | **Text** | `--heading` | `text-heading` | Tiêu đề, tên thương hiệu, trạng thái chữ nhấn mạnh/hover |
 | **Text** | `--foreground` | `text-foreground` | Chữ nội dung chính mặc định |

@@ -15,7 +15,7 @@ function AuthLayout() {
 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-surface md:grid-cols-2">
-      <aside className="hidden items-center justify-center border-r border-default bg-surface-subtle p-[5%] md:flex">
+      <aside className="hidden items-center justify-center border-r border-default bg-surface-gradient p-[5%] md:flex">
         {illustration && <AuthIllustration src={illustration.src} alt={translate(illustration.altKey)} />}
       </aside>
 

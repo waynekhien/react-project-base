@@ -58,7 +58,7 @@ function AccountPersonalInfoCard({
   )
 
   return (
-    <ProCard variant="outlined" className="h-full shadow-sm">
+    <ProCard variant="outlined" className="h-full bg-surface-gradient shadow-sm">
       <div>
         <h2 className="m-0 text-base font-semibold leading-6 text-heading">
           {translate('personalInfo.title')}
