@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQueryClient } from '@tanstack/react-query'
 import { App } from 'antd'
 import type { BaseSyntheticEvent } from 'react'
 import { useCallback, useMemo } from 'react'
@@ -11,11 +12,14 @@ import {
   CHANGE_PASSWORD_FORM_FIELDS,
   DEFAULT_CHANGE_PASSWORD_VALUES,
 } from '../../constants/account.constant.ts'
+import { AUTH_ERROR_CODES } from '../../constants/auth-validation.constant.ts'
 import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { ROUTES } from '../../constants/routes.constant.ts'
+import { parseApiError } from '../../lib/api-error.ts'
 import { applyServerFormErrors } from '../../lib/apply-server-form-errors.ts'
 import { createChangePasswordSchema } from '../../schemas/auth.schema.ts'
 import type { ChangePasswordFormValues } from '../../schemas/auth.schema.ts'
+import { authKeys } from '../../services/auth/auth.keys.ts'
 import { useChangePasswordMutation } from '../../services/auth/auth.mutations.ts'
 import type { ChangePasswordPayload } from '../../types/auth.type.ts'
 import { useRevalidateFormOnLocaleChange } from '../common/use-revalidate-form-on-locale-change.ts'
@@ -47,6 +51,7 @@ export function useChangePasswordForm(): UseChangePasswordFormResult {
   const { t: translateAccount } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const { message } = App.useApp()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const changePasswordSchema = useMemo(
     () => createChangePasswordSchema(translateValidation),
     [translateValidation],
@@ -64,6 +69,11 @@ export function useChangePasswordForm(): UseChangePasswordFormResult {
       void navigate(ROUTES.LOGIN, { replace: true })
     },
     onError: (error) => {
+      const apiError = parseApiError(error)
+      if (apiError?.errorCode === AUTH_ERROR_CODES.PASSWORD_NOT_SET) {
+        void queryClient.invalidateQueries({ queryKey: authKeys.me() })
+      }
+
       const errorMessage = applyServerFormErrors(error, setError, {
         validFields: CHANGE_PASSWORD_FORM_FIELDS,
         errorCodeFieldMap: CHANGE_PASSWORD_ERROR_CODE_FIELD_MAP,

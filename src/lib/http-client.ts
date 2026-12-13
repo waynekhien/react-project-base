@@ -61,6 +61,11 @@ export function registerAuthSessionExpiredListener(
   authSessionExpiredListener = listener
 }
 
+// Lấy số phiên hiện tại để phát hiện phiên đã đổi trong lúc request bootstrap đang bay
+export function getAuthSessionEpoch(): number {
+  return authSessionEpoch
+}
+
 // Đánh dấu phiên đã thay đổi chủ động (login, logout, cross-tab sync) để vô hiệu hóa các refresh cũ đang bay
 export function bumpAuthSessionEpoch(): void {
   authSessionEpoch += 1

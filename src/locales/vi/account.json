@@ -17,8 +17,17 @@
   "connected": {
     "title": "Tài khoản liên kết",
     "subtitle": "Kết nối tài khoản bên thứ ba để đăng nhập nhanh hơn.",
+    "connected": "Đã liên kết",
+    "connectedAt": "Liên kết ngày {{date}}",
     "notConnected": "Chưa liên kết",
-    "connect": "Liên kết"
+    "unavailable": "Chưa khả dụng",
+    "connect": "Liên kết",
+    "unlink": "Hủy liên kết",
+    "linkSuccess": "Liên kết tài khoản {{provider}} thành công",
+    "unlinkSuccess": "Đã hủy liên kết tài khoản {{provider}} thành công",
+    "unlinkConfirmTitle": "Hủy liên kết {{provider}}?",
+    "unlinkConfirmSubtitle": "Bạn sẽ không thể đăng nhập bằng {{provider}} cho đến khi liên kết lại.",
+    "cannotUnlinkLastTooltip": "Vui lòng thiết lập mật khẩu hoặc liên kết thêm tài khoản khác trước khi hủy phương thức đăng nhập duy nhất."
   },
   "personalInfo": {
     "title": "Thông tin cá nhân",
@@ -47,6 +56,11 @@
     "passwordNotice": "Sau khi đổi mật khẩu, toàn bộ các thiết bị đang đăng nhập sẽ được đăng xuất để đảm bảo an toàn.",
     "changePasswordButton": "Cập nhật mật khẩu",
     "changePasswordSuccess": "Đổi mật khẩu thành công. Vui lòng đăng nhập lại.",
+    "setPasswordTitle": "Thiết lập mật khẩu",
+    "setPasswordSubtitle": "Tạo mật khẩu để bạn có thể đăng nhập thêm bằng email và mật khẩu.",
+    "setPasswordNotice": "Sau khi thiết lập mật khẩu, bạn có thể đăng nhập bằng email và mật khẩu hoặc tài khoản liên kết.",
+    "setPasswordButton": "Thiết lập mật khẩu",
+    "setPasswordSuccess": "Thiết lập mật khẩu thành công.",
     "sessionsTitle": "Quản lý phiên đăng nhập",
     "sessionsSubtitle": "Kiểm soát và thu hồi quyền truy cập trên các thiết bị khác.",
     "logoutAllButton": "Đăng xuất mọi thiết bị",

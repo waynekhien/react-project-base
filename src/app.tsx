@@ -12,6 +12,7 @@ const ForgotPasswordPage = lazy(() => import('./pages/auth/forgot-password.tsx')
 const HomePage = lazy(() => import('./pages/home/home.tsx'))
 const LoginPage = lazy(() => import('./pages/auth/login.tsx'))
 const NotFoundPage = lazy(() => import('./pages/not-found/not-found.tsx'))
+const OAuthCallbackPage = lazy(() => import('./pages/auth/oauth-callback.tsx'))
 const RegisterPage = lazy(() => import('./pages/auth/register.tsx'))
 const SettingsPage = lazy(() => import('./pages/settings/settings.tsx'))
 
@@ -26,6 +27,7 @@ function App() {
             element={<Navigate to={redirect.to} replace />}
           />
         ))}
+        <Route path={ROUTES.OAUTH_CALLBACK} element={<OAuthCallbackPage />} />
         <Route element={<GuestRoute />}>
           <Route element={<AuthLayout />}>
             <Route path={ROUTES.LOGIN} element={<LoginPage />} />

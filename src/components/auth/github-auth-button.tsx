@@ -6,6 +6,7 @@ import SocialAuthButton from './social-auth-button.tsx'
 
 interface GithubAuthButtonProps {
   label?: string
+  loading?: boolean
   disabled?: boolean
   onClick?: () => void
   className?: string
@@ -13,19 +14,22 @@ interface GithubAuthButtonProps {
 
 function GithubAuthButton({
   label,
+  loading,
   disabled = false,
   onClick,
   className,
 }: GithubAuthButtonProps) {
   const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
-  const { handleGithubAuthClick } = useGithubAuth()
+  const { isRedirecting, handleGithubAuthClick } = useGithubAuth()
+  const isLoading = loading ?? isRedirecting
 
   return (
     <SocialAuthButton
       iconSrc={AUTH_SOCIAL_ICONS.GITHUB}
       isMonochromeIcon
       label={label ?? translate('social.githubLogin')}
-      disabled={disabled}
+      loading={isLoading}
+      disabled={disabled || isLoading}
       onClick={onClick ?? handleGithubAuthClick}
       className={className}
     />

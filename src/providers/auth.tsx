@@ -6,6 +6,7 @@ import { AuthSyncEventType, subscribeAuthSync } from '../lib/auth-sync.ts'
 import { clearAccessToken, setAccessToken } from '../lib/auth-token.ts'
 import {
   bumpAuthSessionEpoch,
+  getAuthSessionEpoch,
   refreshAccessTokenForBootstrap,
   registerAuthSessionExpiredListener,
 } from '../lib/http-client.ts'
@@ -51,16 +52,18 @@ function AuthProvider({ children }: PropsWithChildren) {
       void queryClient.invalidateQueries({ queryKey: authKeys.me() })
     })
 
+    const bootstrapEpoch = getAuthSessionEpoch()
+
     void refreshAccessTokenForBootstrap().then(
       () => {
-        if (!isActive) {
+        if (!isActive || getAuthSessionEpoch() !== bootstrapEpoch) {
           return
         }
 
         dispatch(sessionEstablished())
       },
       (error: unknown) => {
-        if (!isActive) {
+        if (!isActive || getAuthSessionEpoch() !== bootstrapEpoch) {
           return
         }
 

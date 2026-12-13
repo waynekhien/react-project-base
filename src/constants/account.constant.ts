@@ -1,8 +1,14 @@
 import type { Path } from 'react-hook-form'
 import type { ErrorCodeFieldTarget } from '../lib/apply-server-form-errors.ts'
-import type { ChangePasswordFormValues, UpdateProfileFormValues } from '../schemas/auth.schema.ts'
+import type {
+  ChangePasswordFormValues,
+  SetPasswordFormValues,
+  UpdateProfileFormValues,
+} from '../schemas/auth.schema.ts'
+import { OAuthProvider } from '../types/auth.type.ts'
 import { AUTH_ERROR_CODES } from './auth-validation.constant.ts'
 import { AUTH_SOCIAL_ICONS } from './auth.constant.ts'
+import { OAUTH_PROVIDER_LABELS } from './oauth.constant.ts'
 
 export const AccountTabKey = {
   ACCOUNT: 'account',
@@ -14,18 +20,11 @@ export type AccountTabKey = (typeof AccountTabKey)[keyof typeof AccountTabKey]
 export const ACCOUNT_FORM_IDS = {
   PROFILE: 'account-profile-form',
   CHANGE_PASSWORD: 'account-change-password-form',
+  SET_PASSWORD: 'account-set-password-form',
 } as const
-
-export const ConnectedAccountProvider = {
-  GOOGLE: 'google',
-  GITHUB: 'github',
-} as const
-
-export type ConnectedAccountProvider =
-  (typeof ConnectedAccountProvider)[keyof typeof ConnectedAccountProvider]
 
 export interface ConnectedAccountItem {
-  id: ConnectedAccountProvider
+  id: OAuthProvider
   name: string
   iconSrc: string
   isMonochromeIcon?: boolean
@@ -33,13 +32,13 @@ export interface ConnectedAccountItem {
 
 export const CONNECTED_ACCOUNT_ITEMS: readonly ConnectedAccountItem[] = [
   {
-    id: ConnectedAccountProvider.GOOGLE,
-    name: 'Google',
+    id: OAuthProvider.GOOGLE,
+    name: OAUTH_PROVIDER_LABELS[OAuthProvider.GOOGLE],
     iconSrc: AUTH_SOCIAL_ICONS.GOOGLE,
   },
   {
-    id: ConnectedAccountProvider.GITHUB,
-    name: 'GitHub',
+    id: OAuthProvider.GITHUB,
+    name: OAUTH_PROVIDER_LABELS[OAuthProvider.GITHUB],
     iconSrc: AUTH_SOCIAL_ICONS.GITHUB,
     isMonochromeIcon: true,
   },
@@ -93,3 +92,15 @@ export const CHANGE_PASSWORD_ERROR_CODE_FIELD_MAP: Partial<
   [AUTH_ERROR_CODES.INVALID_CURRENT_PASSWORD]: 'currentPassword',
   [AUTH_ERROR_CODES.PASSWORD_UNCHANGED]: 'newPassword',
 }
+
+export const ACCOUNT_SET_PASSWORD_FIELD_IDS = {
+  NEW_PASSWORD: 'account-set-new-password',
+  CONFIRM_NEW_PASSWORD: 'account-set-confirm-new-password',
+} as const
+
+export const DEFAULT_SET_PASSWORD_VALUES: SetPasswordFormValues = {
+  newPassword: '',
+  confirmNewPassword: '',
+}
+
+export const SET_PASSWORD_FORM_FIELDS: readonly Path<SetPasswordFormValues>[] = ['newPassword']

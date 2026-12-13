@@ -14,6 +14,7 @@ import AccountConnectedAccountsCard from './components/account-connected-account
 import AccountPersonalInfoCard from './components/account-personal-info-card.tsx'
 import AccountProfilePhotoCard from './components/account-profile-photo-card.tsx'
 import AccountSessionSecurityCard from './components/account-session-security-card.tsx'
+import AccountSetPasswordCard from './components/account-set-password-card.tsx'
 
 function isAccountTabKey(value: string): value is AccountTabKey {
   return value === AccountTabKey.ACCOUNT || value === AccountTabKey.SECURITY
@@ -91,10 +92,7 @@ function AccountPage() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-4">
             <AccountProfilePhotoCard user={user} onActionClick={notifyInDevelopment} />
-            <AccountConnectedAccountsCard
-              onActionClick={notifyInDevelopment}
-              className="flex-1"
-            />
+            <AccountConnectedAccountsCard hasPassword={user.hasPassword} className="flex-1" />
           </div>
 
           <div className="lg:col-span-8">
@@ -110,7 +108,7 @@ function AccountPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <AccountChangePasswordCard />
+            {user.hasPassword ? <AccountChangePasswordCard /> : <AccountSetPasswordCard />}
           </div>
 
           <div className="lg:col-span-5">

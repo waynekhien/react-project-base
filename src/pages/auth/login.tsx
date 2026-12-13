@@ -1,16 +1,15 @@
 import { LockFilled, MailFilled } from '@ant-design/icons'
-import { Button, Divider, Form, Input } from 'antd'
+import { Button, Form, Input } from 'antd'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import GithubAuthButton from '../../components/auth/github-auth-button.tsx'
-import GoogleAuthButton from '../../components/auth/google-auth-button.tsx'
 import { AUTH_LOGIN_FIELD_IDS } from '../../constants/auth.constant.ts'
 import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
 import { ROUTES, ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useLoginForm } from '../../hooks/auth/use-login-form.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
 import AuthFormHeader from './components/auth-form-header.tsx'
+import AuthSocialSection from './components/auth-social-section.tsx'
 
 function LoginPage() {
   const { t: translateCommon } = useTranslation()
@@ -95,14 +94,7 @@ function LoginPage() {
         </Form>
       </form>
 
-      <Divider plain className="my-5">
-        <span className="text-xs font-medium text-foreground-muted">{translate('social.divider')}</span>
-      </Divider>
-
-      <div className="flex flex-col gap-3">
-        <GoogleAuthButton label={translate('social.googleLogin')} disabled={isSubmitting} />
-        <GithubAuthButton label={translate('social.githubLogin')} disabled={isSubmitting} />
-      </div>
+      <AuthSocialSection mode="login" disabled={isSubmitting} />
 
       <p className="mt-6 text-center text-sm text-foreground-muted">
         {translate('login.registerPrompt')}{' '}

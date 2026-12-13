@@ -143,6 +143,21 @@ export function createUpdateProfileSchema(translate: ValidationTranslator) {
   })
 }
 
+function createNewPasswordSchema(translate: ValidationTranslator) {
+  return z
+    .string()
+    .min(1, translate('newPasswordRequired'))
+    .min(
+      AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH,
+      translate('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
+    )
+    .refine(
+      isWithinPasswordByteLimit,
+      translate('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
+    )
+    .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, translate('passwordStrength'))
+}
+
 export function createChangePasswordSchema(translate: ValidationTranslator) {
   return z
     .object({
@@ -153,18 +168,7 @@ export function createChangePasswordSchema(translate: ValidationTranslator) {
           AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH,
           translate('passwordMaxLength', { max: AUTH_FIELD_LIMITS.PASSWORD_MAX_LENGTH }),
         ),
-      newPassword: z
-        .string()
-        .min(1, translate('newPasswordRequired'))
-        .min(
-          AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH,
-          translate('passwordMinLength', { min: AUTH_FIELD_LIMITS.PASSWORD_MIN_LENGTH }),
-        )
-        .refine(
-          isWithinPasswordByteLimit,
-          translate('passwordMaxBytes', { maxBytes: AUTH_FIELD_LIMITS.PASSWORD_MAX_BYTES }),
-        )
-        .regex(AUTH_PATTERNS.PASSWORD_STRENGTH, translate('passwordStrength')),
+      newPassword: createNewPasswordSchema(translate),
       confirmNewPassword: z.string().min(1, translate('confirmPasswordRequired')),
     })
     .refine((data) => data.newPassword !== data.currentPassword, {
@@ -177,8 +181,21 @@ export function createChangePasswordSchema(translate: ValidationTranslator) {
     })
 }
 
+export function createSetPasswordSchema(translate: ValidationTranslator) {
+  return z
+    .object({
+      newPassword: createNewPasswordSchema(translate),
+      confirmNewPassword: z.string().min(1, translate('confirmPasswordRequired')),
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+      message: translate('confirmPasswordMismatch'),
+      path: ['confirmNewPassword'],
+    })
+}
+
 export type LoginFormValues = z.infer<ReturnType<typeof createLoginSchema>>
 export type ForgotPasswordFormValues = z.infer<ReturnType<typeof createForgotPasswordSchema>>
 export type RegisterFormValues = z.infer<ReturnType<typeof createRegisterSchema>>
 export type UpdateProfileFormValues = z.infer<ReturnType<typeof createUpdateProfileSchema>>
 export type ChangePasswordFormValues = z.infer<ReturnType<typeof createChangePasswordSchema>>
+export type SetPasswordFormValues = z.infer<ReturnType<typeof createSetPasswordSchema>>

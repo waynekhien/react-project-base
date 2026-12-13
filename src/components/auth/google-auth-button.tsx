@@ -6,6 +6,7 @@ import SocialAuthButton from './social-auth-button.tsx'
 
 interface GoogleAuthButtonProps {
   label?: string
+  loading?: boolean
   disabled?: boolean
   onClick?: () => void
   className?: string
@@ -13,18 +14,21 @@ interface GoogleAuthButtonProps {
 
 function GoogleAuthButton({
   label,
+  loading,
   disabled = false,
   onClick,
   className,
 }: GoogleAuthButtonProps) {
   const { t: translate } = useTranslation(I18N_NAMESPACES.AUTH)
-  const { handleGoogleAuthClick } = useGoogleAuth()
+  const { isRedirecting, handleGoogleAuthClick } = useGoogleAuth()
+  const isLoading = loading ?? isRedirecting
 
   return (
     <SocialAuthButton
       iconSrc={AUTH_SOCIAL_ICONS.GOOGLE}
       label={label ?? translate('social.googleLogin')}
-      disabled={disabled}
+      loading={isLoading}
+      disabled={disabled || isLoading}
       onClick={onClick ?? handleGoogleAuthClick}
       className={className}
     />
