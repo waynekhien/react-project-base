@@ -18,7 +18,6 @@
     "title": "Tài khoản liên kết",
     "subtitle": "Kết nối tài khoản bên thứ ba để đăng nhập nhanh hơn.",
     "connected": "Đã liên kết",
-    "connectedAt": "Liên kết ngày {{date}}",
     "notConnected": "Chưa liên kết",
     "unavailable": "Chưa khả dụng",
     "connect": "Liên kết",

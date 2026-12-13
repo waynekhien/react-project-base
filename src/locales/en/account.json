@@ -18,7 +18,6 @@
     "title": "Connected accounts",
     "subtitle": "Link third-party accounts for faster sign-in.",
     "connected": "Connected",
-    "connectedAt": "Connected on {{date}}",
     "notConnected": "Not connected",
     "unavailable": "Unavailable",
     "connect": "Connect",

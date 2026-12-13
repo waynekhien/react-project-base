@@ -3,20 +3,20 @@ import { App, Spin } from 'antd'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import BrandLogo from '../../components/common/brand-logo.tsx'
 import PageLoading from '../../components/feedback/page-loading.tsx'
 import { AUTH_ERROR_CODES } from '../../constants/auth-validation.constant.ts'
-import { ENV } from '../../constants/env.constant.ts'
 import { I18N_NAMESPACES } from '../../constants/i18n.constant.ts'
+import type { ErrorStateCode } from '../../constants/illustration.constant.ts'
 import {
+  OAUTH_CALLBACK_ERROR_STATE_CODES,
   OAUTH_CALLBACK_QUERY_PARAMS,
   OAUTH_CALLBACK_STATUS,
   OAUTH_PROVIDER_LABELS,
-  type OAuthCallbackErrorCode,
+  type OAuthCallbackErrorKey,
 } from '../../constants/oauth.constant.ts'
 import { ROUTES, ROUTE_TITLE_KEYS } from '../../constants/routes.constant.ts'
 import { useDocumentTitle } from '../../hooks/common/use-document-title.ts'
-import { parseApiError } from '../../lib/api-error.ts'
+import { parseApiError, resolveErrorStateCode } from '../../lib/api-error.ts'
 import {
   exchangeOAuthCodeSingleFlight,
   isOAuthCallbackErrorCode,
@@ -30,7 +30,10 @@ import { useAppDispatch } from '../../store/hooks.ts'
 import { OAuthIntent, type OAuthProvider } from '../../types/auth.type.ts'
 import OAuthCallbackError from './components/oauth-callback-error.tsx'
 
-type OAuthCallbackErrorKey = OAuthCallbackErrorCode | 'default'
+interface OAuthExchangeFailure {
+  errorKey: OAuthCallbackErrorKey
+  errorCode: ErrorStateCode
+}
 
 type ParsedOAuthCallback =
   | {
@@ -126,7 +129,7 @@ function OAuthCallbackPage() {
   const [callbackState] = useState<ParsedOAuthCallback>(() =>
     parseOAuthCallbackParams(searchParams),
   )
-  const [exchangeErrorKey, setExchangeErrorKey] = useState<OAuthCallbackErrorKey | null>(null)
+  const [exchangeFailure, setExchangeFailure] = useState<OAuthExchangeFailure | null>(null)
   const hasHandledNavigationRef = useRef(false)
 
   useEffect(() => {
@@ -205,7 +208,13 @@ function OAuthCallbackPage() {
         }
 
         const apiError = parseApiError(error)
-        setExchangeErrorKey(resolveOAuthErrorKey(apiError?.errorCode ?? null))
+        const errorKey = resolveOAuthErrorKey(apiError?.errorCode ?? null)
+        const fallbackErrorCode = OAUTH_CALLBACK_ERROR_STATE_CODES[errorKey]
+
+        setExchangeFailure({
+          errorKey,
+          errorCode: resolveErrorStateCode(error, fallbackErrorCode),
+        })
       },
     )
 
@@ -215,49 +224,37 @@ function OAuthCallbackPage() {
   }, [callbackState, dispatch, message, navigate, queryClient, translate, translateAccount])
 
   if (callbackState.kind === 'error' && !callbackState.isSoftRedirect) {
-    const isLinkIntent = callbackState.intent === OAuthIntent.LINK
-
     return (
       <OAuthCallbackError
-        title={translate('oauth.errorTitle')}
-        description={translate(`oauth.errors.${callbackState.errorKey}`)}
-        backTo={isLinkIntent ? ROUTES.ACCOUNT : ROUTES.LOGIN}
-        backLabel={translate(isLinkIntent ? 'oauth.backToAccount' : 'oauth.backToLogin')}
+        errorKey={callbackState.errorKey}
+        intent={callbackState.intent}
       />
     )
   }
 
-  if (callbackState.kind === 'login' && exchangeErrorKey !== null) {
+  if (callbackState.kind === 'login' && exchangeFailure !== null) {
     return (
       <OAuthCallbackError
-        title={translate('oauth.errorTitle')}
-        description={translate(`oauth.errors.${exchangeErrorKey}`)}
-        backTo={ROUTES.LOGIN}
-        backLabel={translate('oauth.backToLogin')}
+        errorKey={exchangeFailure.errorKey}
+        intent={OAuthIntent.LOGIN}
+        errorCode={exchangeFailure.errorCode}
       />
     )
   }
 
   if (callbackState.kind === 'login') {
     return (
-      <main className="flex min-h-screen w-full items-center justify-center bg-canvas p-4">
-        <section className="w-full max-w-md rounded-xl border border-default bg-surface p-6 text-center shadow-sm sm:p-8">
-          <div className="mb-6 flex items-center justify-center gap-2.5">
-            <BrandLogo className="size-8" />
-            <span className="text-base font-bold tracking-tight text-heading">{ENV.APP_NAME}</span>
-          </div>
+      <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-6 py-8 text-center">
+        <div className="flex w-full max-w-xl flex-col items-center">
+          <Spin size="large" />
 
-          <div className="mb-4 flex justify-center">
-            <Spin size="large" />
-          </div>
-
-          <h1 className="m-0 text-lg font-semibold tracking-tight text-heading">
+          <h1 className="mt-6 mb-0 text-xl font-semibold leading-7 tracking-tight text-heading sm:text-2xl sm:leading-8">
             {translate('oauth.processingTitle')}
           </h1>
-          <p className="mt-2 mb-0 text-sm leading-relaxed text-foreground-muted">
+          <p className="mt-2 mb-0 max-w-md text-sm leading-5 text-foreground-muted">
             {translate('oauth.processingSubtitle')}
           </p>
-        </section>
+        </div>
       </main>
     )
   }
