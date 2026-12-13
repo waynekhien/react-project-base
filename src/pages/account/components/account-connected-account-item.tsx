@@ -2,9 +2,7 @@ import { Button, Tag, Tooltip } from 'antd'
 import { useTranslation } from 'react-i18next'
 import SocialProviderIcon from '../../../components/common/social-provider-icon.tsx'
 import type { ConnectedAccountItem } from '../../../constants/account.constant.ts'
-import { DATE_FORMATS } from '../../../constants/date.constant.ts'
 import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
-import { formatDate } from '../../../lib/date.ts'
 import { toNonEmptyText } from '../../../lib/string.ts'
 import type { ConnectedOAuthAccount, OAuthProvider } from '../../../types/auth.type.ts'
 
@@ -34,13 +32,6 @@ function AccountConnectedAccountItem({
   const { t: translate } = useTranslation(I18N_NAMESPACES.ACCOUNT)
   const isConnected = connectedAccount !== undefined
   const providerEmail = isConnected ? toNonEmptyText(connectedAccount.email) : null
-  const formattedConnectedDate = isConnected
-    ? formatDate(connectedAccount.connectedAt, DATE_FORMATS.DISPLAY_DATE)
-    : null
-  const connectedAtLabel =
-    formattedConnectedDate !== null
-      ? translate('connected.connectedAt', { date: formattedConnectedDate })
-      : null
 
   const disconnectButton = (
     <Button
@@ -78,21 +69,14 @@ function AccountConnectedAccountItem({
           </div>
 
           {isConnected ? (
-            <>
-              {providerEmail !== null ? (
-                <p
-                  title={providerEmail}
-                  className="m-0 truncate text-xs leading-4 text-foreground-secondary"
-                >
-                  {providerEmail}
-                </p>
-              ) : null}
-              {connectedAtLabel !== null ? (
-                <p className="m-0 truncate text-xs leading-4 text-foreground-muted">
-                  {connectedAtLabel}
-                </p>
-              ) : null}
-            </>
+            providerEmail !== null ? (
+              <p
+                title={providerEmail}
+                className="m-0 truncate text-xs leading-4 text-foreground-secondary"
+              >
+                {providerEmail}
+              </p>
+            ) : null
           ) : (
             <p className="m-0 truncate text-xs leading-4 text-foreground-muted">
               {translate(isEnabled ? 'connected.notConnected' : 'connected.unavailable')}
