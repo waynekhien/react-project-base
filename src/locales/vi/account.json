@@ -48,6 +48,7 @@
     "changePasswordSubtitle": "Sử dụng mật khẩu mạnh để bảo vệ tài khoản của bạn.",
     "currentPasswordLabel": "Mật khẩu hiện tại",
     "currentPasswordPlaceholder": "Nhập mật khẩu hiện tại",
+    "currentPasswordNotSetPlaceholder": "Chưa thiết lập mật khẩu",
     "newPasswordLabel": "Mật khẩu mới",
     "newPasswordPlaceholder": "Nhập mật khẩu mới",
     "confirmPasswordLabel": "Xác nhận mật khẩu mới",

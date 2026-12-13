@@ -1,6 +1,6 @@
 import { IdcardFilled, LoadingOutlined, RightSquareFilled } from '@ant-design/icons'
 import { Avatar, Dropdown, Tooltip } from 'antd'
-import type { MenuProps } from 'antd'
+import type { DropdownProps, MenuProps } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -15,7 +15,10 @@ import { cn } from '../../lib/cn.ts'
 
 const AVATAR_SIZE_PX = 32
 const DROPDOWN_TRIGGERS: ['click'] = ['click']
-const DROPDOWN_CLASS_NAMES = { root: 'min-w-60' }
+const DROPDOWN_CLASS_NAMES: DropdownProps['classNames'] = {
+  root: 'min-w-60',
+  menu: 'bg-surface-gradient',
+}
 
 interface MenuUserInfoProps {
   placement?: MenuUserInfoPlacement
