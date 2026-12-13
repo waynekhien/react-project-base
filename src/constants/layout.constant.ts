@@ -109,7 +109,7 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
 export function createLayoutRouteConfig(translate: CommonTranslator): NonNullable<ProLayoutProps['route']> {
   return {
     path: ROUTES.HOME,
-    routes: [
+    children: [
       {
         path: ROUTES.HOME,
         name: translate(ROUTE_TITLE_KEYS.HOME),
