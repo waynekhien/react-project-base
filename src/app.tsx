@@ -14,7 +14,9 @@ const LoginPage = lazy(() => import('./pages/auth/login.tsx'))
 const NotFoundPage = lazy(() => import('./pages/not-found/not-found.tsx'))
 const OAuthCallbackPage = lazy(() => import('./pages/auth/oauth-callback.tsx'))
 const RegisterPage = lazy(() => import('./pages/auth/register.tsx'))
+const RolesPage = lazy(() => import('./pages/roles/roles.tsx'))
 const SettingsPage = lazy(() => import('./pages/settings/settings.tsx'))
+const UsersPage = lazy(() => import('./pages/users/users.tsx'))
 
 function App() {
   return (
@@ -38,6 +40,8 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
             <Route path={ROUTES.HOME} element={<HomePage />} />
+            <Route path={ROUTES.USERS} element={<UsersPage />} />
+            <Route path={ROUTES.ROLES} element={<RolesPage />} />
             <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={ROUTES.ACCOUNT} element={<AccountPage />} />
           </Route>

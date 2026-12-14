@@ -1,5 +1,7 @@
 export const ROUTES = {
   HOME: '/',
+  USERS: '/users',
+  ROLES: '/roles',
   AUTH: '/auth',
   LOGIN: '/auth/login',
   REGISTER: '/auth/register',
@@ -11,6 +13,8 @@ export const ROUTES = {
 
 export const ROUTE_TITLE_KEYS = {
   HOME: 'routes.home',
+  USERS: 'routes.users',
+  ROLES: 'routes.roles',
   SETTINGS: 'routes.settings',
   ACCOUNT: 'routes.account',
   LOGIN: 'routes.login',

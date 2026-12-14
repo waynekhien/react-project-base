@@ -1,6 +1,8 @@
 {
   "routes": {
     "home": "Trang chủ",
+    "users": "Quản lý người dùng",
+    "roles": "Vai trò",
     "settings": "Cài đặt",
     "account": "Hồ sơ",
     "login": "Đăng nhập",
@@ -51,6 +53,14 @@
       "home": {
         "description": "Tổng quan và bảng điều khiển chính",
         "keywords": "home,dashboard,overview,trang chu,tong quan"
+      },
+      "users": {
+        "description": "Quản lý tài khoản người dùng, trạng thái và phân quyền",
+        "keywords": "users,user management,accounts,members,quan ly nguoi dung,nguoi dung,tai khoan"
+      },
+      "roles": {
+        "description": "Cấu hình vai trò và quyền truy cập hệ thống",
+        "keywords": "roles,permissions,rbac,access control,vai tro,phan quyen,quyen"
       },
       "settings": {
         "description": "Bố cục, giao diện sáng tối, màu chủ đạo và ngôn ngữ",

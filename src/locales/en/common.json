@@ -1,6 +1,8 @@
 {
   "routes": {
     "home": "Home",
+    "users": "User management",
+    "roles": "Roles",
     "settings": "Settings",
     "account": "Profile",
     "login": "Sign in",
@@ -51,6 +53,14 @@
       "home": {
         "description": "Overview and main dashboard",
         "keywords": "home,dashboard,overview,trang chu,tong quan"
+      },
+      "users": {
+        "description": "Manage user accounts, status, and assigned roles",
+        "keywords": "users,user management,accounts,members,quan ly nguoi dung,nguoi dung,tai khoan"
+      },
+      "roles": {
+        "description": "Configure roles and access permissions",
+        "keywords": "roles,permissions,rbac,access control,vai tro,phan quyen,quyen"
       },
       "settings": {
         "description": "Layout, appearance, theme colors, and language",
