@@ -18,6 +18,7 @@
     "close": "Close"
   },
   "feedback": {
+    "loading": "Loading...",
     "inDevelopment": "This feature is currently under development",
     "pageInDevelopmentTitle": "Feature in development",
     "pageInDevelopmentDescription": "This page is being built and will be available soon.",

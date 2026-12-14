@@ -25,7 +25,7 @@ function AuthLayout() {
         </div>
 
         <div className="w-full max-w-lg md:w-[92%] md:max-w-none lg:w-[82%] xl:w-[70%]">
-          <Suspense fallback={<PageLoading />}>
+          <Suspense fallback={<PageLoading fullScreen={false} />}>
             <Outlet />
           </Suspense>
         </div>

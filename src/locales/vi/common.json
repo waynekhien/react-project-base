@@ -18,6 +18,7 @@
     "close": "Đóng"
   },
   "feedback": {
+    "loading": "Đang tải...",
     "inDevelopment": "Chức năng đang trong quá trình phát triển",
     "pageInDevelopmentTitle": "Tính năng đang phát triển",
     "pageInDevelopmentDescription": "Nội dung của trang này đang được hoàn thiện và sẽ sớm ra mắt.",

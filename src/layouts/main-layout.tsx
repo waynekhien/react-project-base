@@ -180,7 +180,7 @@ function MainLayout() {
       itemRender={renderProLayoutBreadcrumbItem}
       footerRender={false}
     >
-      <Suspense fallback={<PageLoading />}>
+      <Suspense fallback={<PageLoading fullScreen={false} />}>
         <Outlet />
       </Suspense>
 
