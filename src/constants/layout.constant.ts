@@ -1,4 +1,10 @@
-import { HomeFilled, IdcardFilled, SettingFilled } from '@ant-design/icons'
+import {
+  ContactsFilled,
+  HomeFilled,
+  IdcardFilled,
+  SafetyCertificateFilled,
+  SettingFilled,
+} from '@ant-design/icons'
 import type { ProLayoutProps } from '@ant-design/pro-components'
 import type { TFunction } from 'i18next'
 import { createElement } from 'react'
@@ -61,6 +67,8 @@ export type ThemeSwitcherPlacement =
 
 export const MenuSearchItemDescriptionKey = {
   HOME: 'search.items.home.description',
+  USERS: 'search.items.users.description',
+  ROLES: 'search.items.roles.description',
   SETTINGS: 'search.items.settings.description',
   ACCOUNT: 'search.items.account.description',
 } as const
@@ -70,6 +78,8 @@ export type MenuSearchItemDescriptionKey =
 
 export const MenuSearchItemKeywordsKey = {
   HOME: 'search.items.home.keywords',
+  USERS: 'search.items.users.keywords',
+  ROLES: 'search.items.roles.keywords',
   SETTINGS: 'search.items.settings.keywords',
   ACCOUNT: 'search.items.account.keywords',
 } as const
@@ -99,6 +109,20 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
     icon: createElement(HomeFilled),
   },
   {
+    path: ROUTES.USERS,
+    titleKey: ROUTE_TITLE_KEYS.USERS,
+    descriptionKey: MenuSearchItemDescriptionKey.USERS,
+    keywordsKey: MenuSearchItemKeywordsKey.USERS,
+    icon: createElement(ContactsFilled),
+  },
+  {
+    path: ROUTES.ROLES,
+    titleKey: ROUTE_TITLE_KEYS.ROLES,
+    descriptionKey: MenuSearchItemDescriptionKey.ROLES,
+    keywordsKey: MenuSearchItemKeywordsKey.ROLES,
+    icon: createElement(SafetyCertificateFilled),
+  },
+  {
     path: ROUTES.SETTINGS,
     titleKey: ROUTE_TITLE_KEYS.SETTINGS,
     descriptionKey: MenuSearchItemDescriptionKey.SETTINGS,
@@ -122,6 +146,16 @@ export function createLayoutRouteConfig(translate: CommonTranslator): NonNullabl
         path: ROUTES.HOME,
         name: translate(ROUTE_TITLE_KEYS.HOME),
         icon: createElement(HomeFilled),
+      },
+      {
+        path: ROUTES.USERS,
+        name: translate(ROUTE_TITLE_KEYS.USERS),
+        icon: createElement(ContactsFilled),
+      },
+      {
+        path: ROUTES.ROLES,
+        name: translate(ROUTE_TITLE_KEYS.ROLES),
+        icon: createElement(SafetyCertificateFilled),
       },
       {
         path: ROUTES.SETTINGS,
