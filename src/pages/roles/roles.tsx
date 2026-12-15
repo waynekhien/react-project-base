@@ -1,4 +1,4 @@
-import { DeleteFilled, PlusCircleFilled, ReloadOutlined } from '@ant-design/icons'
+import { DeleteFilled, PlusOutlined, ReloadOutlined } from '@ant-design/icons'
 import { PageContainer } from '@ant-design/pro-components'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { App, Button } from 'antd'
@@ -171,7 +171,8 @@ function RolesPage() {
           <Button
             type="primary"
             htmlType="button"
-            icon={<PlusCircleFilled />}
+            icon={<PlusOutlined className="icon-stroke-bold text-sm" />}
+            className="h-9 rounded-lg px-4 shadow-xs"
             onClick={handleOpenCreate}
           >
             {translate('actions.create')}
@@ -213,10 +214,8 @@ function RolesPage() {
 
           <RoleTable
             roles={filteredRoles}
-            totalCount={totalCount}
             isLoading={rolesQuery.isPending}
             hasActiveFilters={hasActiveFilters}
-            onResetFilters={resetFilters}
             onView={handleViewRole}
             onEdit={handleOpenEdit}
             onDelete={handleRequestDelete}

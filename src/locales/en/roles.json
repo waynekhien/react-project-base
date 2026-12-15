@@ -33,12 +33,9 @@
     "permissionCountSingle": "1 permission",
     "permissionCountPlural": "{{count}} permissions",
     "noPermissions": "No permissions",
-    "moreModules": "+{{count}}",
     "systemDeleteTooltip": "Default system roles cannot be deleted",
     "emptyTitle": "No roles found",
-    "emptyFilteredTitle": "No matching roles found",
-    "emptyFilteredDescription": "Try adjusting your search keyword or role type filter.",
-    "totalSummary": "Showing {{filtered}} of {{total}} roles"
+    "emptyFilteredTitle": "No matching roles found"
   },
   "detail": {
     "title": "Role details",
@@ -62,7 +59,6 @@
     "editTitle": "Edit role",
     "codeLabel": "Role code",
     "codePlaceholder": "e.g. editor, content_manager",
-    "codeHelp": "Must start with a lowercase letter and contain only lowercase letters, numbers, underscores, or hyphens.",
     "codeReadonlyHint": "Role code cannot be changed after creation.",
     "nameLabel": "Role name",
     "namePlaceholder": "e.g. Content Editor",

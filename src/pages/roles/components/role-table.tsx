@@ -1,6 +1,6 @@
-import { DeleteFilled, EditFilled, EyeFilled, UndoOutlined } from '@ant-design/icons'
+import { DeleteFilled, EditFilled, EyeFilled } from '@ant-design/icons'
 import { ProCard } from '@ant-design/pro-components'
-import { Button, Table, Tag, Tooltip } from 'antd'
+import { Button, Table, Tooltip } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -10,21 +10,15 @@ import { DATE_EMPTY_FALLBACK, DATE_FORMATS } from '../../../constants/date.const
 import { I18N_NAMESPACES } from '../../../constants/i18n.constant.ts'
 import { PERMISSION_CODE, ROLE_UI_CONFIG } from '../../../constants/rbac.constant.ts'
 import { formatDate } from '../../../lib/date.ts'
-import {
-  canDeleteRole,
-  getPermissionModuleLabel,
-  groupPermissionCodesByModule,
-} from '../../../lib/rbac.ts'
+import { canDeleteRole } from '../../../lib/rbac.ts'
 import { toNonEmptyText } from '../../../lib/string.ts'
 import type { RoleItem } from '../../../types/role.type.ts'
 import RoleTypeBadge from './role-type-badge.tsx'
 
 export interface RoleTableProps {
   roles: readonly RoleItem[]
-  totalCount: number
   isLoading: boolean
   hasActiveFilters: boolean
-  onResetFilters: () => void
   onView: (role: RoleItem) => void
   onEdit: (role: RoleItem) => void
   onDelete: (role: RoleItem) => void
@@ -32,10 +26,8 @@ export interface RoleTableProps {
 
 function RoleTable({
   roles,
-  totalCount,
   isLoading,
   hasActiveFilters,
-  onResetFilters,
   onView,
   onEdit,
   onDelete,
@@ -82,7 +74,7 @@ function RoleTable({
 
           return (
             <Tooltip title={normalizedDescription}>
-              <span className="line-clamp-2 max-w-xs text-sm text-foreground-secondary">
+              <span className="block max-w-xs truncate text-sm text-foreground-secondary">
                 {normalizedDescription}
               </span>
             </Tooltip>
@@ -93,40 +85,26 @@ function RoleTable({
         title: translate('table.columns.permissions'),
         dataIndex: 'permissions',
         key: 'permissions',
+        width: 148,
         render: (permissions: string[]) => {
           const permissionCount = permissions.length
           if (permissionCount === 0) {
             return (
-              <span className="text-xs font-medium text-foreground-subtle">
+              <span className="text-sm text-foreground-subtle">
                 {translate('table.noPermissions')}
               </span>
             )
           }
 
-          const moduleGroups = groupPermissionCodesByModule(permissions)
-          const visibleGroups = moduleGroups.slice(0, ROLE_UI_CONFIG.TABLE_MAX_VISIBLE_MODULES)
-          const hiddenGroupCount = moduleGroups.length - visibleGroups.length
           const permissionCountLabel =
             permissionCount === 1
               ? translate('table.permissionCountSingle')
               : translate('table.permissionCountPlural', { count: permissionCount })
 
           return (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-0.5 text-xs font-semibold tabular-nums text-heading">
-                {permissionCountLabel}
-              </span>
-              {visibleGroups.map((group) => (
-                <Tag key={group.moduleKey} className="m-0 text-xs">
-                  {getPermissionModuleLabel(group.moduleKey, translate)}
-                </Tag>
-              ))}
-              {hiddenGroupCount > 0 ? (
-                <Tag className="m-0 text-xs tabular-nums">
-                  {translate('table.moreModules', { count: hiddenGroupCount })}
-                </Tag>
-              ) : null}
-            </div>
+            <span className="whitespace-nowrap text-sm font-medium tabular-nums text-foreground">
+              {permissionCountLabel}
+            </span>
           )
         },
       },
@@ -134,7 +112,7 @@ function RoleTable({
         title: translate('table.columns.updatedAt'),
         dataIndex: 'updatedAt',
         key: 'updatedAt',
-        width: 168,
+        width: 200,
         render: (updatedAt: string) => (
           <span className="whitespace-nowrap text-sm tabular-nums text-foreground-secondary">
             {formatDate(updatedAt, DATE_FORMATS.DISPLAY_DATE_TIME)}
@@ -145,7 +123,7 @@ function RoleTable({
         title: translate('table.columns.actions'),
         key: 'actions',
         align: 'right',
-        width: 132,
+        width: 144,
         render: (_value: unknown, role: RoleItem) => {
           const isDeletable = canDeleteRole(role)
 
@@ -153,10 +131,11 @@ function RoleTable({
             <div className="flex items-center justify-end gap-1">
               <Tooltip title={translate('actions.view')}>
                 <Button
-                  type="text"
+                  color="blue"
+                  variant="text"
                   htmlType="button"
-                  size="small"
-                  icon={<EyeFilled />}
+                  size="middle"
+                  icon={<EyeFilled className="text-base" />}
                   aria-label={translate('actions.view')}
                   onClick={() => onView(role)}
                 />
@@ -165,10 +144,11 @@ function RoleTable({
               <PermissionGate requiredPermissions={[PERMISSION_CODE.ROLES_UPDATE]}>
                 <Tooltip title={translate('actions.edit')}>
                   <Button
-                    type="text"
+                    color="green"
+                    variant="text"
                     htmlType="button"
-                    size="small"
-                    icon={<EditFilled />}
+                    size="middle"
+                    icon={<EditFilled className="text-base" />}
                     aria-label={translate('actions.edit')}
                     onClick={() => onEdit(role)}
                   />
@@ -185,11 +165,11 @@ function RoleTable({
                 >
                   <span className="inline-flex">
                     <Button
-                      type="text"
-                      danger
+                      color="danger"
+                      variant="text"
                       htmlType="button"
-                      size="small"
-                      icon={<DeleteFilled />}
+                      size="middle"
+                      icon={<DeleteFilled className="text-base" />}
                       aria-label={translate('actions.delete')}
                       disabled={!isDeletable}
                       onClick={() => onDelete(role)}
@@ -205,34 +185,18 @@ function RoleTable({
     [onDelete, onEdit, onView, translate],
   )
 
-  const emptyContent = hasActiveFilters ? (
-    <div className="flex flex-col items-center gap-3 py-4">
-      <EmptySearch
-        title={translate('table.emptyFilteredTitle')}
-        description={translate('table.emptyFilteredDescription')}
-        className="py-2"
-      />
-      <Button htmlType="button" icon={<UndoOutlined />} onClick={onResetFilters}>
-        {translate('actions.resetFilters')}
-      </Button>
-    </div>
-  ) : (
-    <EmptySearch title={translate('table.emptyTitle')} />
+  const emptyContent = (
+    <EmptySearch
+      title={
+        hasActiveFilters
+          ? translate('table.emptyFilteredTitle')
+          : translate('table.emptyTitle')
+      }
+    />
   )
 
   return (
     <ProCard variant="outlined" className="shadow-sm">
-      {!isLoading && totalCount > 0 ? (
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium tabular-nums text-foreground-muted">
-            {translate('table.totalSummary', {
-              filtered: roles.length,
-              total: totalCount,
-            })}
-          </span>
-        </div>
-      ) : null}
-
       <Table<RoleItem>
         rowKey="id"
         columns={columns}

@@ -1,4 +1,4 @@
-import { PlusCircleFilled, ReloadOutlined, SaveFilled } from '@ant-design/icons'
+import { PlusOutlined, ReloadOutlined, SaveFilled } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { Button, Drawer, Form, Input, Skeleton } from 'antd'
 import { useCallback, useMemo } from 'react'
@@ -121,7 +121,7 @@ function RoleFormDrawer({ open, mode, roleId, onClose, onSuccess }: RoleFormDraw
             type="primary"
             htmlType="submit"
             form={ROLE_FORM_ID}
-            icon={isEditMode ? <SaveFilled /> : <PlusCircleFilled />}
+            icon={isEditMode ? <SaveFilled /> : <PlusOutlined className="icon-stroke-bold text-sm" />}
             loading={isSubmitting}
             disabled={isSubmitDisabled}
           >
@@ -162,9 +162,7 @@ function RoleFormDrawer({ open, mode, roleId, onClose, onSuccess }: RoleFormDraw
                     required={!isEditMode}
                     validateStatus={fieldState.error ? 'error' : undefined}
                     help={fieldState.error?.message}
-                    extra={
-                      isEditMode ? translate('form.codeReadonlyHint') : translate('form.codeHelp')
-                    }
+                    extra={isEditMode ? translate('form.codeReadonlyHint') : undefined}
                   >
                     <Input
                       {...field}

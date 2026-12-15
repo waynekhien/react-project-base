@@ -33,12 +33,9 @@
     "permissionCountSingle": "1 quyền",
     "permissionCountPlural": "{{count}} quyền",
     "noPermissions": "Không có quyền",
-    "moreModules": "+{{count}}",
     "systemDeleteTooltip": "Không thể xóa vai trò mặc định của hệ thống",
     "emptyTitle": "Chưa có vai trò nào",
-    "emptyFilteredTitle": "Không tìm thấy vai trò phù hợp",
-    "emptyFilteredDescription": "Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc phân loại vai trò.",
-    "totalSummary": "Hiển thị {{filtered}} / {{total}} vai trò"
+    "emptyFilteredTitle": "Không tìm thấy vai trò phù hợp"
   },
   "detail": {
     "title": "Chi tiết vai trò",
@@ -62,7 +59,6 @@
     "editTitle": "Chỉnh sửa vai trò",
     "codeLabel": "Mã vai trò",
     "codePlaceholder": "Ví dụ: editor, content_manager",
-    "codeHelp": "Bắt đầu bằng chữ cái thường, chỉ gồm chữ thường, chữ số, dấu gạch dưới (_) hoặc gạch ngang (-).",
     "codeReadonlyHint": "Không thể thay đổi mã vai trò sau khi đã tạo.",
     "nameLabel": "Tên vai trò",
     "namePlaceholder": "Ví dụ: Biên tập viên nội dung",

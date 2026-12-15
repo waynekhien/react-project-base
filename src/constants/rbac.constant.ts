@@ -90,7 +90,6 @@ export const ROLE_FORM_ID = 'role-management-form'
 
 export const ROLE_UI_CONFIG = {
   TABLE_PAGE_SIZE: 10,
-  TABLE_MAX_VISIBLE_MODULES: 3,
   DETAIL_DRAWER_SIZE: 'min(560px, 100vw)',
   FORM_DRAWER_SIZE: 'min(680px, 100vw)',
   DESCRIPTION_TEXTAREA_ROWS: 3,
