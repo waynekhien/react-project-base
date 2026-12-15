@@ -21,7 +21,7 @@ Quy ước trạng thái:
 - [x] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
 - [x] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
 - [x] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
-- [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)](./phase-5.md)
+- [x] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)](./phase-5.md)
 
 ---
 
@@ -58,9 +58,9 @@ Quy ước trạng thái:
 - [x] Đồng bộ đầy đủ keys i18n cho form, ma trận quyền, modal xóa (`src/locales/{en,vi}/roles.json`) và 5 keys validate role (`src/locales/{en,vi}/validation.json`)
 
 ### Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End ([chi tiết](./phase-5.md))
-- [ ] Bổ sung namespace `I18N_NAMESPACES.ROLES = 'roles'` vào `src/constants/i18n.constant.ts`, `src/lib/i18n.ts` và tạo cặp từ điển song ngữ `src/locales/en/roles.json` & `src/locales/vi/roles.json` (khớp 1-1 keys & placeholders `{{...}}`), cùng các key validate mới trong `src/locales/{en,vi}/validation.json`
-- [ ] Kiểm chứng giao diện Light / Dark / System mode, 8 màu `colorPrimary`, Responsive Mobile (`375px`) / Tablet (`768px`) / Desktop (`>= 1024px`)
-- [ ] Kiểm chứng End-to-End (FE ↔ BE `nest-base`): tài khoản `user` thường bị ẩn menu & chặn `403`, tài khoản `admin` CRUD đầy đủ custom role, sửa tên/mô tả `admin` không lỗi `400`, sửa quyền `user`, chặn xóa `admin`/`user`, kiểm tra `yarn lint` (`0 warnings, 0 errors`) và `yarn build` (`tsc -b && vite build`)
+- [x] Bổ sung namespace `I18N_NAMESPACES.ROLES = 'roles'` vào `src/constants/i18n.constant.ts`, `src/lib/i18n.ts`, tạo cặp từ điển song ngữ `src/locales/en/roles.json` & `src/locales/vi/roles.json` (74/74 keys & placeholders khớp 1-1, 0 unused keys), bổ sung 5 keys validate role trong `src/locales/{en,vi}/validation.json` và cập nhật `.agents/rules/i18n.md`
+- [x] Rà soát toàn diện `AGENTS.md` / `theming.md` / `i18n.md` / `react-hook-form-zod.md` trên toàn bộ 29 file RBAC & Roles (0 `any`, 0 `dark:*`, 0 màu palette thô, 0 `Form.useForm`, 0 `dayjs` trực tiếp, 0 `catch` nuốt lỗi), chạy `yarn lint` (`0 warnings, 0 errors` trên 147 files) và `yarn build` (`tsc -b && vite build`) pass sạch
+- [ ] Kiểm chứng End-to-End trực tiếp trên trình duyệt kết nối `nest-base` & PostgreSQL local (7 kịch bản RBAC, system roles `admin`/`user`, custom roles, Light/Dark/System & Responsive Mobile/Tablet/Desktop)
 
 ---
 

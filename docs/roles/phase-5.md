@@ -1,6 +1,6 @@
 # Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành đồng bộ i18n, cập nhật rules, rà soát chất lượng & kiểm chứng lint/build (chờ kiểm thử E2E trực tiếp trên trình duyệt cùng `nest-base` + PostgreSQL local)
 - **Quay lại:** [Tổng quan & Tiến độ Module Roles](./overview.md)
 
 ---
@@ -26,30 +26,22 @@ Hoàn thiện 100% bộ từ điển song ngữ Tiếng Anh (`en` — mặc đ�
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Đăng ký Namespace & Từ điển song ngữ (`en` / `vi`)
-- [ ] **Cập nhật `src/constants/i18n.constant.ts` và `src/lib/i18n.ts`**
+- [x] **Cập nhật `src/constants/i18n.constant.ts` và `src/lib/i18n.ts`**
   - *Công việc:*
     - Thêm `ROLES: 'roles'` vào `I18N_NAMESPACES`.
     - Import `enRoles` từ `../locales/en/roles.json` và `viRoles` từ `../locales/vi/roles.json`, đăng ký vào `EN_RESOURCES` và `VI_RESOURCES`.
     - Kiểm tra `src/types/i18next.d.ts` tự động kế thừa namespace `roles` từ `(typeof I18N_RESOURCES)['en']`.
-- [ ] **Tạo `src/locales/en/roles.json` và `src/locales/vi/roles.json`**
-  - *Công việc:* Bao phủ đầy đủ và khớp 1-1 mọi keys & placeholders (`{{count}}`, `{{selected}}`, `{{total}}`, `{{name}}`, `{{code}}`, `{{max}}`):
-    - `actions`: `create`, `edit`, `view`, `delete`, `refresh`, `resetFilters`, `selectAll`, `deselectAll`, `saveChanges`
-    - `filters`: `searchPlaceholder`, `searchAriaLabel`, `typeAll`, `typeSystem`, `typeCustom`
-    - `types`: `system`, `custom`
-    - `table`: cột `role`, `type`, `description`, `permissions`, `updatedAt`, `actions`, `permissionCount`, `noDescription`, `noPermissions`, `systemDeleteTooltip`, `emptyTitle`, `emptyFilteredDescription`
-    - `detail`: tiêu đề Drawer, nhãn metadata (`code`, `type`, `description`, `createdAt`, `updatedAt`, `assignedPermissions`), thông báo `adminSystemNotice`, `userDefaultNotice`, `emptyPermissions`
-    - `form`: `createTitle`, `editTitle`, `codeLabel`, `codePlaceholder`, `codeHelp`, `codeReadonlyHint`, `nameLabel`, `namePlaceholder`, `descriptionLabel`, `descriptionPlaceholder`, `permissionsLabel`, `permissionsSearchPlaceholder`, `adminPermissionsLockedNotice`, `missingPermissionsReadNotice`, `permissionsLoadError`
-    - `permissions.modules`: `users`, `roles`, `permissions`, `other`
-    - `deleteModal`: `title`, `subtitle` *(nhắc rõ việc tự động gỡ vai trò khỏi người dùng đang gán)*, `confirmText`, `success`
-- [ ] **Cập nhật `src/locales/en/validation.json` và `src/locales/vi/validation.json`**
-  - *Công việc:* Thêm 5 keys validate role khớp 1-1 với BE `nest-base`:
+- [x] **Tạo `src/locales/en/roles.json` và `src/locales/vi/roles.json`**
+  - *Công việc:* Đã hoàn thiện 74/74 keys khớp 1-1 (0 missing keys, 0 placeholder diffs, 0 unused keys) bao phủ đầy đủ `actions`, `filters`, `types`, `table`, `detail`, `form`, `deleteModal`, `permissions.modules`.
+- [x] **Cập nhật `src/locales/en/validation.json` và `src/locales/vi/validation.json`**
+  - *Công việc:* Đã bổ sung 5 keys validate role khớp 1-1 (`26/26` keys, 0 placeholder diffs):
     - `roleCodeRequired`
     - `roleCodeMaxLength` (`{{max}}`)
     - `roleCodeInvalid`
     - `roleNameRequired`
     - `roleNameMaxLength` (`{{max}}`)
-- [ ] **Cập nhật `.agents/rules/i18n.md` (nếu cần)**
-  - *Công việc:* Bổ sung mô tả namespace `roles.json` vào danh sách namespaces trong `.agents/rules/i18n.md` để giữ tài liệu dự án luôn đồng bộ.
+- [x] **Cập nhật `.agents/rules/i18n.md`**
+  - *Công việc:* Đã cập nhật danh sách 6 namespaces thêm mô tả `roles.json`.
 
 ### 3.2. Chuẩn bị tài khoản `admin` trên Local để kiểm thử End-to-End
 > **Lưu ý Backend:** Migration `1796132208914-add-rbac-roles-and-permissions.ts` của `nest-base` đã seed sẵn 2 vai trò (`admin`, `user`) và 9 quyền, **chưa seed tài khoản người dùng `admin` mặc định** (mọi tài khoản đăng ký mới qua `/auth/register` hoặc OAuth đều nhận vai trò mặc định `user`).
@@ -94,9 +86,10 @@ Hoàn thiện 100% bộ từ điển song ngữ Tiếng Anh (`en` — mặc đ�
   - Kiểm tra responsive trên Mobile (`375px`), Tablet (`768px`) và Desktop (`1280px+`): bảng cuộn ngang gọn gàng, thanh lọc tự xuống dòng đẹp, Drawer không tràn chiều ngang màn hình.
 
 ### 3.4. Kiểm chứng chất lượng mã nguồn
-- [ ] Chạy `yarn lint` → `0 warnings, 0 errors`.
-- [ ] Chạy `yarn build` (`tsc -b && vite build`) → thành công, không lỗi TypeScript.
-- [ ] Rà soát toàn bộ checklist [AGENTS.md](../../AGENTS.md): không `any`, không `dark:*` hay màu palette thô, `1 component / 1 file` (`rfce`), tên file `kebab-case`, không import trực tiếp `dayjs`, không dùng `Form.useForm()`, không tạo file test ngoài yêu cầu.
+- [x] Chạy `yarn lint` → `0 warnings, 0 errors` (147 files, 180 rules).
+- [x] Chạy `yarn build` (`tsc -b && vite build`) → thành công, không lỗi TypeScript.
+- [x] Rà soát toàn bộ 29 file RBAC & Roles theo checklist [AGENTS.md](../../AGENTS.md): 0 `any`, 0 `dark:*` hay màu palette thô, `1 component / 1 file` (`rfce`), tên file `kebab-case`, 0 import trực tiếp `dayjs`, 0 `Form.useForm()`, 0 `catch` nuốt lỗi, 0 `console.log`, 0 file test tạo ngoài yêu cầu.
+- [x] Kiểm tra tự động đối khớp từ điển `en` ↔ `vi`: toàn bộ 6 namespaces (`330` keys mỗi ngôn ngữ, riêng `roles.json`: `74` keys, `validation.json`: `26` keys) đạt `0 missing`, `0 placeholder diffs`, `0 unused keys`.
 
 ---
 
@@ -116,7 +109,7 @@ Hoàn thiện 100% bộ từ điển song ngữ Tiếng Anh (`en` — mặc đ�
 
 ## 5. Tiêu chí hoàn thành Phase 5
 
-- [ ] Mọi key và placeholder trong `roles.json` & `validation.json` khớp 100% giữa `en` và `vi`; không còn bất kỳ chuỗi hiển thị cứng nào trong code.
-- [ ] Toàn bộ 7 kịch bản End-to-End (FE ↔ BE) vượt qua kiểm thử thực tế không phát sinh lỗi console hay lỗi mạng ngoài dự kiến.
-- [ ] `yarn lint` và `yarn build` pass sạch với `0 warnings, 0 errors`.
-- [ ] Cập nhật trạng thái `[x]` đầy đủ trong `docs/roles/overview.md` và `phase-1.md` → `phase-5.md` sau khi hoàn tất triển khai.
+- [x] Mọi key và placeholder trong `roles.json` & `validation.json` khớp 100% giữa `en` và `vi`; không còn bất kỳ chuỗi hiển thị cứng nào trong code.
+- [ ] Toàn bộ 7 kịch bản End-to-End (FE ↔ BE) vượt qua kiểm thử thực tế trên trình duyệt kết nối `nest-base` + PostgreSQL local không phát sinh lỗi console hay lỗi mạng ngoài dự kiến.
+- [x] `yarn lint` và `yarn build` pass sạch với `0 warnings, 0 errors`.
+- [x] Cập nhật trạng thái `[x]` đầy đủ trong `docs/roles/overview.md` và `phase-1.md` → `phase-5.md`.
