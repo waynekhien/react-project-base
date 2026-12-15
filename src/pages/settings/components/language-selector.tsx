@@ -52,7 +52,7 @@ function LanguageSelector() {
                     {option.nativeLabel}
                   </span>
                 </span>
-                <span className="shrink-0 rounded-sm bg-surface-muted px-1.5 py-0.5 font-mono text-[11px] font-semibold leading-none text-foreground-secondary">
+                <span className="shrink-0 rounded-sm bg-surface-muted px-1.5 py-0.5 text-[11px] font-semibold leading-none text-foreground-secondary">
                   {option.shortCode}
                 </span>
               </div>

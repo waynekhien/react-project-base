@@ -1,5 +1,7 @@
 export const QUERY_KEY_RESOURCE = {
   AUTH: 'auth',
+  ROLES: 'roles',
+  PERMISSIONS: 'permissions',
 } as const
 
 export const QUERY_KEY_SCOPE = {

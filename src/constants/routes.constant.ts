@@ -1,3 +1,6 @@
+import { PERMISSION_CODE } from './rbac.constant.ts'
+import type { PermissionCode } from './rbac.constant.ts'
+
 export const ROUTES = {
   HOME: '/',
   USERS: '/users',
@@ -25,6 +28,11 @@ export const ROUTE_TITLE_KEYS = {
 } as const
 
 export type RouteTitleKey = (typeof ROUTE_TITLE_KEYS)[keyof typeof ROUTE_TITLE_KEYS]
+
+export const ROUTE_REQUIRED_PERMISSIONS = {
+  USERS: [PERMISSION_CODE.USERS_READ],
+  ROLES: [PERMISSION_CODE.ROLES_READ],
+} as const satisfies Record<string, readonly PermissionCode[]>
 
 export interface RouteRedirect {
   from: string

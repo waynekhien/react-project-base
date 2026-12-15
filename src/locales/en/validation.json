@@ -19,5 +19,10 @@
   "descriptionMaxLength": "Bio must be at most {{max}} characters",
   "dateOfBirthInvalid": "Invalid date of birth",
   "dateOfBirthMin": "Date of birth must be from year {{minYear}} onward",
-  "dateOfBirthFuture": "Date of birth cannot be in the future"
+  "dateOfBirthFuture": "Date of birth cannot be in the future",
+  "roleCodeRequired": "Please enter a role code",
+  "roleCodeMaxLength": "Role code must be at most {{max}} characters",
+  "roleCodeInvalid": "Role code must start with a lowercase letter and contain only lowercase letters, numbers, underscores, or hyphens",
+  "roleNameRequired": "Please enter a role name",
+  "roleNameMaxLength": "Role name must be at most {{max}} characters"
 }

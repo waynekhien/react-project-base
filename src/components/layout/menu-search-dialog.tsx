@@ -8,7 +8,9 @@ import {
   MENU_SEARCH_DIALOG_CONFIG,
   MENU_SEARCH_ITEM_CONFIGS,
 } from '../../constants/layout.constant.ts'
+import { useAuth } from '../../hooks/auth/use-auth.ts'
 import { cn } from '../../lib/cn.ts'
+import { canAccessByRbac } from '../../lib/rbac.ts'
 import { filterBySearchQuery } from '../../lib/string.ts'
 import EmptySearch from '../feedback/empty-search.tsx'
 
@@ -19,6 +21,7 @@ interface MenuSearchDialogProps {
 
 function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
   const { t: translate } = useTranslation()
+  const { user } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const inputRef = useRef<InputRef>(null)
@@ -26,7 +29,11 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
 
   const searchItems = useMemo(
     () =>
-      MENU_SEARCH_ITEM_CONFIGS.map((item) => ({
+      MENU_SEARCH_ITEM_CONFIGS.filter((item) =>
+        canAccessByRbac(user, {
+          requiredPermissions: item.requiredPermissions,
+        }),
+      ).map((item) => ({
         path: item.path,
         icon: item.icon,
         title: translate(item.titleKey),
@@ -34,7 +41,7 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
         category: translate('search.categoryPage'),
         keywords: translate(item.keywordsKey).split(','),
       })),
-    [translate],
+    [translate, user],
   )
 
   const filteredItems = useMemo(
@@ -99,7 +106,7 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
           type="button"
           aria-label={translate('search.closeAriaLabel')}
           onClick={handleClose}
-          className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 font-mono text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
+          className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
         >
           {translate('search.closeKey')}
         </button>

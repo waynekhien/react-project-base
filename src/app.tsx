@@ -1,9 +1,14 @@
 import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import GuestRoute from './components/auth/guest-route.tsx'
+import PermissionRoute from './components/auth/permission-route.tsx'
 import ProtectedRoute from './components/auth/protected-route.tsx'
 import PageLoading from './components/feedback/page-loading.tsx'
-import { AUTH_ROUTE_REDIRECTS, ROUTES } from './constants/routes.constant.ts'
+import {
+  AUTH_ROUTE_REDIRECTS,
+  ROUTES,
+  ROUTE_REQUIRED_PERMISSIONS,
+} from './constants/routes.constant.ts'
 import AuthLayout from './layouts/auth-layout.tsx'
 import MainLayout from './layouts/main-layout.tsx'
 
@@ -40,8 +45,16 @@ function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
             <Route path={ROUTES.HOME} element={<HomePage />} />
-            <Route path={ROUTES.USERS} element={<UsersPage />} />
-            <Route path={ROUTES.ROLES} element={<RolesPage />} />
+            <Route
+              element={<PermissionRoute requiredPermissions={ROUTE_REQUIRED_PERMISSIONS.USERS} />}
+            >
+              <Route path={ROUTES.USERS} element={<UsersPage />} />
+            </Route>
+            <Route
+              element={<PermissionRoute requiredPermissions={ROUTE_REQUIRED_PERMISSIONS.ROLES} />}
+            >
+              <Route path={ROUTES.ROLES} element={<RolesPage />} />
+            </Route>
             <Route path={ROUTES.SETTINGS} element={<SettingsPage />} />
             <Route path={ROUTES.ACCOUNT} element={<AccountPage />} />
           </Route>

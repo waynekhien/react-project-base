@@ -1,0 +1,92 @@
+{
+  "actions": {
+    "create": "Tạo vai trò",
+    "view": "Xem chi tiết",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "refresh": "Làm mới",
+    "resetFilters": "Xóa bộ lọc",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "saveChanges": "Lưu thay đổi"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm theo tên, mã vai trò, mô tả hoặc mã quyền...",
+    "searchAriaLabel": "Tìm kiếm vai trò",
+    "typeAll": "Tất cả ({{count}})",
+    "typeSystem": "Hệ thống ({{count}})",
+    "typeCustom": "Tùy chỉnh ({{count}})"
+  },
+  "types": {
+    "system": "Hệ thống",
+    "custom": "Tùy chỉnh"
+  },
+  "table": {
+    "columns": {
+      "role": "Vai trò",
+      "type": "Phân loại",
+      "description": "Mô tả",
+      "permissions": "Quyền hạn",
+      "updatedAt": "Cập nhật gần nhất",
+      "actions": "Thao tác"
+    },
+    "permissionCountSingle": "1 quyền",
+    "permissionCountPlural": "{{count}} quyền",
+    "noPermissions": "Không có quyền",
+    "systemDeleteTooltip": "Không thể xóa vai trò mặc định của hệ thống",
+    "emptyTitle": "Chưa có vai trò nào",
+    "emptyFilteredTitle": "Không tìm thấy vai trò phù hợp"
+  },
+  "detail": {
+    "title": "Chi tiết vai trò",
+    "overviewTitle": "Thông tin chung",
+    "codeLabel": "Mã vai trò",
+    "typeLabel": "Phân loại",
+    "descriptionLabel": "Mô tả",
+    "noDescription": "Chưa có mô tả",
+    "createdAtLabel": "Ngày tạo",
+    "updatedAtLabel": "Cập nhật gần nhất",
+    "assignedPermissionsTitle": "Quyền được gán ({{count}})",
+    "adminSystemNoticeTitle": "Vai trò quản trị hệ thống được bảo vệ",
+    "adminSystemNoticeDescription": "Vai trò mặc định này luôn giữ toàn bộ quyền hệ thống và không thể bị xóa. Chỉ có thể cập nhật tên hiển thị và mô tả.",
+    "userDefaultNoticeTitle": "Vai trò người dùng mặc định",
+    "userDefaultNoticeDescription": "Được gán tự động cho tài khoản mới đăng ký. Không thể xóa vai trò này nhưng có thể cập nhật thông tin và danh sách quyền.",
+    "emptyPermissions": "Vai trò này chưa được gán quyền quản trị nào.",
+    "loadErrorTitle": "Không thể tải chi tiết vai trò"
+  },
+  "form": {
+    "createTitle": "Tạo vai trò mới",
+    "editTitle": "Chỉnh sửa vai trò",
+    "codeLabel": "Mã vai trò",
+    "codePlaceholder": "Ví dụ: editor, content_manager",
+    "codeReadonlyHint": "Không thể thay đổi mã vai trò sau khi đã tạo.",
+    "nameLabel": "Tên vai trò",
+    "namePlaceholder": "Ví dụ: Biên tập viên nội dung",
+    "descriptionLabel": "Mô tả",
+    "descriptionPlaceholder": "Mô tả ngắn gọn chức năng và phạm vi của vai trò này...",
+    "permissionsLabel": "Danh sách quyền",
+    "permissionsSearchPlaceholder": "Tìm quyền theo tên, mã quyền hoặc mô tả...",
+    "permissionsSearchAriaLabel": "Tìm kiếm quyền",
+    "selectedSummary": "Đã chọn {{selected}} / {{total}}",
+    "adminPermissionsLockedTitle": "Quyền của vai trò quản trị được khóa",
+    "adminPermissionsLockedNotice": "Vai trò admin mặc định luôn giữ toàn bộ quyền hệ thống. Bạn vẫn có thể cập nhật tên hiển thị và mô tả.",
+    "missingPermissionsReadTitle": "Không thể xem danh mục quyền",
+    "missingPermissionsReadNotice": "Tài khoản hiện tại không có quyền permissions.read nên không thể xem hoặc chỉnh sửa danh sách quyền. Các quyền hiện có của vai trò sẽ được giữ nguyên.",
+    "permissionsLoadError": "Không thể tải danh mục quyền hệ thống. Vui lòng thử lại.",
+    "emptyPermissionsSearch": "Không tìm thấy quyền phù hợp"
+  },
+  "deleteModal": {
+    "title": "Xóa vai trò \"{{name}}\"?",
+    "subtitle": "Hành động này không thể hoàn tác. Vai trò \"{{code}}\" sẽ bị xóa vĩnh viễn và tự động gỡ khỏi tất cả người dùng đang được gán vai trò này.",
+    "confirmText": "Xóa vai trò",
+    "success": "Đã xóa vai trò \"{{name}}\" thành công"
+  },
+  "permissions": {
+    "modules": {
+      "users": "Người dùng",
+      "roles": "Vai trò",
+      "permissions": "Quyền hệ thống",
+      "other": "Khác"
+    }
+  }
+}

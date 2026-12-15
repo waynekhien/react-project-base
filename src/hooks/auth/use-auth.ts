@@ -12,6 +12,13 @@ import { getApiErrorMessage } from '../../lib/api-error.ts'
 import { handleBootstrapRefreshError } from '../../lib/auth-bootstrap.ts'
 import { hasAccessToken } from '../../lib/auth-token.ts'
 import { refreshAccessTokenForBootstrap } from '../../lib/http-client.ts'
+import {
+  hasAllPermissions as checkAllPermissions,
+  hasAnyPermission as checkAnyPermission,
+  hasAnyRole as checkAnyRole,
+  hasPermission as checkPermission,
+  hasRole as checkRole,
+} from '../../lib/rbac.ts'
 import { useLogoutAllMutation, useLogoutMutation } from '../../services/auth/auth.mutations.ts'
 import { authMeQueryOptions } from '../../services/auth/auth.queries.ts'
 import { useAppDispatch, useAppSelector } from '../../store/hooks.ts'
@@ -40,7 +47,10 @@ export interface UseAuthResult {
   refetch: () => Promise<QueryObserverResult<UserProfile, Error>>
   retrySessionBootstrap: () => void
   hasRole: (roleCode: string) => boolean
+  hasAnyRole: (roleCodes: readonly string[]) => boolean
   hasPermission: (permissionCode: string) => boolean
+  hasAllPermissions: (permissionCodes: readonly string[]) => boolean
+  hasAnyPermission: (permissionCodes: readonly string[]) => boolean
   logout: () => void
   logoutAll: () => void
   isLoggingOut: boolean
@@ -97,12 +107,29 @@ export function useAuth(): UseAuthResult {
   const isLoggingOut = isLogoutPending || isLogoutAllPending
 
   const hasRole = useCallback(
-    (roleCode: string): boolean => Boolean(user?.roles.includes(roleCode)),
+    (roleCode: string): boolean => checkRole(user?.roles, roleCode),
+    [user],
+  )
+
+  const hasAnyRole = useCallback(
+    (roleCodes: readonly string[]): boolean => checkAnyRole(user?.roles, roleCodes),
     [user],
   )
 
   const hasPermission = useCallback(
-    (permissionCode: string): boolean => Boolean(user?.permissions.includes(permissionCode)),
+    (permissionCode: string): boolean => checkPermission(user?.permissions, permissionCode),
+    [user],
+  )
+
+  const hasAllPermissions = useCallback(
+    (permissionCodes: readonly string[]): boolean =>
+      checkAllPermissions(user?.permissions, permissionCodes),
+    [user],
+  )
+
+  const hasAnyPermission = useCallback(
+    (permissionCodes: readonly string[]): boolean =>
+      checkAnyPermission(user?.permissions, permissionCodes),
     [user],
   )
 
@@ -154,7 +181,10 @@ export function useAuth(): UseAuthResult {
     refetch: meQuery.refetch,
     retrySessionBootstrap,
     hasRole,
+    hasAnyRole,
     hasPermission,
+    hasAllPermissions,
+    hasAnyPermission,
     logout,
     logoutAll,
     isLoggingOut,

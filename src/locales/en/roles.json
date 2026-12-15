@@ -1,0 +1,92 @@
+{
+  "actions": {
+    "create": "Create role",
+    "view": "View details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "refresh": "Refresh",
+    "resetFilters": "Reset filters",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "saveChanges": "Save changes"
+  },
+  "filters": {
+    "searchPlaceholder": "Search by role name, code, description, or permission...",
+    "searchAriaLabel": "Search roles",
+    "typeAll": "All ({{count}})",
+    "typeSystem": "System ({{count}})",
+    "typeCustom": "Custom ({{count}})"
+  },
+  "types": {
+    "system": "System",
+    "custom": "Custom"
+  },
+  "table": {
+    "columns": {
+      "role": "Role",
+      "type": "Type",
+      "description": "Description",
+      "permissions": "Permissions",
+      "updatedAt": "Last updated",
+      "actions": "Actions"
+    },
+    "permissionCountSingle": "1 permission",
+    "permissionCountPlural": "{{count}} permissions",
+    "noPermissions": "No permissions",
+    "systemDeleteTooltip": "Default system roles cannot be deleted",
+    "emptyTitle": "No roles found",
+    "emptyFilteredTitle": "No matching roles found"
+  },
+  "detail": {
+    "title": "Role details",
+    "overviewTitle": "General information",
+    "codeLabel": "Role code",
+    "typeLabel": "Role type",
+    "descriptionLabel": "Description",
+    "noDescription": "No description provided",
+    "createdAtLabel": "Created at",
+    "updatedAtLabel": "Last updated",
+    "assignedPermissionsTitle": "Assigned permissions ({{count}})",
+    "adminSystemNoticeTitle": "Protected administrator role",
+    "adminSystemNoticeDescription": "This default system role always retains all permissions and cannot be deleted. Only its display name and description can be edited.",
+    "userDefaultNoticeTitle": "Default account role",
+    "userDefaultNoticeDescription": "Automatically assigned to newly registered accounts. This role cannot be deleted, though its details and permissions can be updated.",
+    "emptyPermissions": "This role has no administrative permissions assigned yet.",
+    "loadErrorTitle": "Unable to load role details"
+  },
+  "form": {
+    "createTitle": "Create new role",
+    "editTitle": "Edit role",
+    "codeLabel": "Role code",
+    "codePlaceholder": "e.g. editor, content_manager",
+    "codeReadonlyHint": "Role code cannot be changed after creation.",
+    "nameLabel": "Role name",
+    "namePlaceholder": "e.g. Content Editor",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Briefly describe the purpose and scope of this role...",
+    "permissionsLabel": "Permissions",
+    "permissionsSearchPlaceholder": "Search permissions by name, code, or description...",
+    "permissionsSearchAriaLabel": "Search permissions",
+    "selectedSummary": "{{selected}} / {{total}} selected",
+    "adminPermissionsLockedTitle": "Administrator permissions are locked",
+    "adminPermissionsLockedNotice": "The default admin role always retains all system permissions. You can still update its display name and description.",
+    "missingPermissionsReadTitle": "Permission catalog unavailable",
+    "missingPermissionsReadNotice": "Your account does not have the permissions.read permission, so permissions cannot be viewed or modified. Existing role permissions will remain unchanged.",
+    "permissionsLoadError": "Unable to load system permissions. Please try again.",
+    "emptyPermissionsSearch": "No matching permissions found"
+  },
+  "deleteModal": {
+    "title": "Delete role \"{{name}}\"?",
+    "subtitle": "This action cannot be undone. Role \"{{code}}\" will be permanently removed and automatically unassigned from any users who currently have it.",
+    "confirmText": "Delete role",
+    "success": "Deleted role \"{{name}}\" successfully"
+  },
+  "permissions": {
+    "modules": {
+      "users": "Users",
+      "roles": "Roles",
+      "permissions": "Permissions",
+      "other": "Other"
+    }
+  }
+}
