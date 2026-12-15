@@ -32,6 +32,7 @@ export const HTTP_CLIENT_CONFIG = {
 } as const
 
 const AUTH_OAUTH_BASE_PATH = '/auth/oauth'
+const ADMIN_ROLES_BASE_PATH = '/admin/roles'
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -47,7 +48,15 @@ export const API_ENDPOINTS = {
     OAUTH_EXCHANGE: `${AUTH_OAUTH_BASE_PATH}/exchange`,
     OAUTH_ACCOUNTS: `${AUTH_OAUTH_BASE_PATH}/accounts`,
   },
+  ADMIN: {
+    ROLES: ADMIN_ROLES_BASE_PATH,
+    PERMISSIONS: `${ADMIN_ROLES_BASE_PATH}/permissions`,
+  },
 } as const
+
+export function getAdminRoleEndpoint(roleId: string): string {
+  return `${ADMIN_ROLES_BASE_PATH}/${roleId}`
+}
 
 export function getOAuthStartEndpoint(provider: OAuthProvider): string {
   return `${AUTH_OAUTH_BASE_PATH}/${provider}`

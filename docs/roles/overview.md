@@ -17,7 +17,7 @@ Quy ước trạng thái:
 - [x] **Các tiện ích & component dùng chung sẵn có:** `httpClient` (giữ nguyên phiên khi nhận `403 resource_forbidden`, chỉ ép đăng xuất khi `403 user_deactivated`), `NuqsAdapter` trong `RouterProvider`, `ErrorState` (đã có sẵn preset `403-forbidden.svg` & `resolveErrorStateCode`), `ConfirmModal`, `EmptySearch`, `applyServerFormErrors`, `filterBySearchQuery`, `formatDate` (`src/lib/date.ts`), `useRevalidateFormOnLocaleChange`
 
 ### Danh sách các Phase triển khai
-- [ ] [Phase 1 — Nền tảng RBAC FE: Types, Constants, Endpoints, Query Keys & TanStack Query Services](./phase-1.md)
+- [x] [Phase 1 — Nền tảng RBAC FE: Types, Constants, Endpoints, Query Keys & TanStack Query Services](./phase-1.md)
 - [ ] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
 - [ ] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
 - [ ] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
@@ -28,11 +28,11 @@ Quy ước trạng thái:
 ## 2. Chi tiết nhanh các phần việc theo từng Phase
 
 ### Phase 1 — Nền tảng RBAC FE & Tầng Dữ liệu Roles/Permissions ([chi tiết](./phase-1.md))
-- [ ] Khai báo bộ hằng số RBAC & Role tại `src/constants/rbac.constant.ts` (`PERMISSION_CODE`, `SYSTEM_ROLE`, `ROLE_FIELD_LIMITS`, `ROLE_PATTERNS`, `ROLE_ERROR_CODES`, `ROLE_FILTER_TYPE`) khớp 100% với `nest-base`
-- [ ] Định nghĩa TypeScript types tại `src/types/role.type.ts` (`RoleItem`, `PermissionItem`, `PermissionGroup`, `CreateRolePayload`, `UpdateRolePayload`, `UpdateRoleVariables`)
-- [ ] Bổ sung endpoints `API_ENDPOINTS.ADMIN.ROLES`, `API_ENDPOINTS.ADMIN.PERMISSIONS`, helper `getAdminRoleEndpoint(id)` tại `src/constants/api.constant.ts` và thêm `ROLES`, `PERMISSIONS` vào `QUERY_KEY_RESOURCE` (`src/constants/query-key.constant.ts`)
-- [ ] Tạo `src/lib/rbac.ts` chứa helper kiểm tra quyền (`hasAnyPermission`, `hasAllPermissions`, `hasAnyRole`), kiểm tra bảo vệ system role (`isProtectedAdminRole`, `canDeleteRole`, `canEditRolePermissions`), và hàm gom nhóm danh sách quyền động theo tiền tố `<module>.<action>` (`groupPermissionsByModule`)
-- [ ] Xây dựng tầng TanStack Query v5 tại `src/services/role/` (`role.keys.ts`, `role.service.ts`, `role.queries.ts`, `role.mutations.ts`) kèm cơ chế invalidate đồng bộ `roleKeys.lists()`, `roleKeys.detail(id)` và `authKeys.me()` khi sửa/xóa vai trò
+- [x] Khai báo bộ hằng số RBAC & Role tại `src/constants/rbac.constant.ts` (`PERMISSION_CODE`, `SYSTEM_ROLE`, `ROLE_FIELD_LIMITS`, `ROLE_PATTERNS`, `ROLE_ERROR_CODES`, `RoleFilterType`, `PermissionMatchMode`) khớp 100% với `nest-base`
+- [x] Định nghĩa TypeScript types tại `src/types/role.type.ts` (`RoleItem`, `PermissionItem`, `PermissionModuleGroup`, `CreateRolePayload`, `UpdateRolePayload`, `UpdateRoleVariables`)
+- [x] Bổ sung endpoints `API_ENDPOINTS.ADMIN.ROLES`, `API_ENDPOINTS.ADMIN.PERMISSIONS`, helper `getAdminRoleEndpoint(id)` tại `src/constants/api.constant.ts` và thêm `ROLES`, `PERMISSIONS` vào `QUERY_KEY_RESOURCE` (`src/constants/query-key.constant.ts`)
+- [x] Tạo `src/lib/rbac.ts` chứa helper kiểm tra quyền (`hasRole`, `hasAnyRole`, `hasPermission`, `hasAllPermissions`, `hasAnyPermission`, `canAccessByRbac`), kiểm tra bảo vệ system role (`isProtectedAdminRole`, `canDeleteRole`, `canEditRolePermissions`), và hàm gom nhóm danh sách quyền động theo tiền tố `<module>.<action>` (`groupPermissionsByModule`)
+- [x] Xây dựng tầng TanStack Query v5 tại `src/services/role/` (`role.keys.ts`, `role.service.ts`, `role.queries.ts`, `role.mutations.ts`) kèm cơ chế invalidate đồng bộ `roleKeys.lists()`, `roleKeys.detail(id)` và `authKeys.me()` khi sửa/xóa vai trò
 
 ### Phase 2 — Hạ tầng Phân quyền Route, Menu & UI Guard dùng chung ([chi tiết](./phase-2.md))
 - [ ] Nâng cấp `src/hooks/auth/use-auth.ts` dùng lại `src/lib/rbac.ts` để expose thêm `hasAnyPermission`, `hasAllPermissions`, `hasAnyRole`
