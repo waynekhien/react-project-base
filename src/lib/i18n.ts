@@ -10,11 +10,13 @@ import {
 import enAccount from '../locales/en/account.json'
 import enAuth from '../locales/en/auth.json'
 import enCommon from '../locales/en/common.json'
+import enRoles from '../locales/en/roles.json'
 import enSettings from '../locales/en/settings.json'
 import enValidation from '../locales/en/validation.json'
 import viAccount from '../locales/vi/account.json'
 import viAuth from '../locales/vi/auth.json'
 import viCommon from '../locales/vi/common.json'
+import viRoles from '../locales/vi/roles.json'
 import viSettings from '../locales/vi/settings.json'
 import viValidation from '../locales/vi/validation.json'
 import { configureDateLocale } from './date.ts'
@@ -25,6 +27,7 @@ const EN_RESOURCES = {
   [I18N_NAMESPACES.COMMON]: enCommon,
   [I18N_NAMESPACES.AUTH]: enAuth,
   [I18N_NAMESPACES.ACCOUNT]: enAccount,
+  [I18N_NAMESPACES.ROLES]: enRoles,
   [I18N_NAMESPACES.SETTINGS]: enSettings,
   [I18N_NAMESPACES.VALIDATION]: enValidation,
 } as const
@@ -35,6 +38,7 @@ const VI_RESOURCES: LocaleResourceBundle = {
   [I18N_NAMESPACES.COMMON]: viCommon,
   [I18N_NAMESPACES.AUTH]: viAuth,
   [I18N_NAMESPACES.ACCOUNT]: viAccount,
+  [I18N_NAMESPACES.ROLES]: viRoles,
   [I18N_NAMESPACES.SETTINGS]: viSettings,
   [I18N_NAMESPACES.VALIDATION]: viValidation,
 }

@@ -19,7 +19,7 @@ Quy ước trạng thái:
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng RBAC FE: Types, Constants, Endpoints, Query Keys & TanStack Query Services](./phase-1.md)
 - [x] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
-- [ ] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
+- [x] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
 - [ ] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)](./phase-5.md)
 
@@ -42,11 +42,12 @@ Quy ước trạng thái:
 - [x] Gắn `<PermissionRoute>` bảo vệ route `/roles` (`roles.read`) và `/users` (`users.read`) trong `src/app.tsx`
 
 ### Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles`) ([chi tiết](./phase-3.md))
-- [ ] Thay thế `PageInDevelopment` trong `src/pages/roles/roles.tsx` bằng trang Quản lý Vai trò chuẩn `PageContainer` + `ProCard` + semantic tokens (`DESIGN.md`)
-- [ ] Tích hợp bộ lọc URL bằng **`nuqs`** (`q` — từ khóa tìm kiếm theo tên/mã/mô tả hỗ trợ tiếng Việt không dấu qua `filterBySearchQuery`; `type` — `all | system | custom`) và thanh công cụ tìm kiếm + làm mới + nút **Tạo vai trò** (chỉ hiển thị khi có `roles.create`)
-- [ ] Xây dựng bảng danh sách vai trò (`src/pages/roles/components/role-table.tsx` & `role-type-badge.tsx`): hiển thị tên + mã `font-mono`, nhãn `Hệ thống` / `Tùy chỉnh`, mô tả, tóm tắt số quyền + nhóm module, ngày cập nhật qua `formatDate` (`src/lib/date.ts`), các nút hành động phân quyền (`Xem chi tiết`, `Chỉnh sửa`, `Xóa` disabled kèm `Tooltip` cho vai trò hệ thống)
-- [ ] Xử lý đầy đủ các trạng thái loading (skeleton/table loading), rỗng (`EmptySearch` + nút xóa bộ lọc), lỗi API (`ErrorState` tự map `403`/`500` qua `resolveErrorStateCode` + nút thử lại)
-- [ ] Xây dựng `src/pages/roles/components/role-detail-drawer.tsx` hiển thị thông tin đầy đủ của vai trò, ngày tạo/cập nhật, danh sách quyền gom nhóm theo module (có nút chuyển nhanh sang chế độ Chỉnh sửa nếu có `roles.update`)
+- [x] Thay thế `PageInDevelopment` trong `src/pages/roles/roles.tsx` bằng trang Quản lý Vai trò chuẩn `PageContainer` + `ProCard` + semantic tokens (`DESIGN.md`)
+- [x] Tích hợp bộ lọc URL bằng **`nuqs`** (`q` — từ khóa tìm kiếm theo tên/mã/mô tả/quyền hỗ trợ tiếng Việt không dấu qua `filterBySearchQuery`; `type` — `all | system | custom`) và thanh công cụ tìm kiếm + làm mới + nút **Tạo vai trò** (chỉ hiển thị khi có `roles.create`)
+- [x] Xây dựng bảng danh sách vai trò (`src/pages/roles/components/role-table.tsx` & `role-type-badge.tsx`): hiển thị tên + mã `font-mono`, nhãn `Hệ thống` / `Tùy chỉnh`, mô tả, tóm tắt số quyền + nhóm module, ngày cập nhật qua `formatDate` (`src/lib/date.ts`), các nút hành động phân quyền (`Xem chi tiết`, `Chỉnh sửa`, `Xóa` disabled kèm `Tooltip` cho vai trò hệ thống)
+- [x] Xử lý đầy đủ các trạng thái loading (table loading), rỗng (`EmptySearch` + nút xóa bộ lọc), lỗi API (`ErrorState` tự map `403`/`500` qua `resolveErrorStateCode` + nút thử lại + tự invalidate `authKeys.me()` qua `useSyncAuthOnForbidden`)
+- [x] Xây dựng `src/pages/roles/components/role-detail-drawer.tsx` hiển thị thông tin đầy đủ của vai trò, ngày tạo/cập nhật, danh sách quyền gom nhóm theo module (có nút chuyển nhanh sang chế độ Chỉnh sửa/Xóa theo quyền)
+- [x] Đăng ký sớm namespace `I18N_NAMESPACES.ROLES` (`src/locales/{en,vi}/roles.json`) để toàn bộ UI Phase 3 không có bất kỳ chuỗi hiển thị cứng nào
 
 ### Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền & Xóa Vai trò ([chi tiết](./phase-4.md))
 - [ ] Tạo Zod v4 schema factory tại `src/schemas/role.schema.ts` (`createCreateRoleSchema`, `createUpdateRoleSchema`) khớp 100% quy tắc BE (`code` max 50 + `/^[a-z][a-z0-9_-]*$/`, `name` max 100, `description` optional, `permissionCodes` mảng chuỗi duy nhất)

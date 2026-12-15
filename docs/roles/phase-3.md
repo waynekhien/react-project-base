@@ -1,6 +1,6 @@
 # Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Module Roles](./overview.md)
 
 ---
@@ -33,7 +33,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Bộ lọc URL & Hook quản lý trạng thái danh sách (`src/hooks/role/use-roles-filter.ts`)
-- [ ] **Tạo `src/hooks/role/use-roles-filter.ts`**
+- [x] **Tạo `src/hooks/role/use-roles-filter.ts`**
   - *Công việc:*
     - Dùng `useQueryStates` từ `nuqs` để quản lý 2 query params trên URL:
       - `q`: `parseAsString.withDefault('')` (từ khóa tìm kiếm)
@@ -41,14 +41,14 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
     - Tính toán trực tiếp (derived state, không `useEffect`) danh sách đã lọc `filteredRoles` từ `roles` + `q` + `type` (dùng `filterBySearchQuery` từ `src/lib/string.ts`), kèm thống kê đếm nhanh (`totalCount`, `systemCount`, `customCount`) và helper `hasActiveFilters`, `resetFilters`.
 
 ### 3.2. Các Component con của trang Danh sách (`src/pages/roles/components/`)
-- [ ] **Tạo `src/pages/roles/components/role-type-badge.tsx`**
+- [x] **Tạo `src/pages/roles/components/role-type-badge.tsx`**
   - *Công việc:* Hiển thị `Tag` phân biệt vai trò hệ thống (`isSystem: true` → nhãn `Hệ thống` kèm icon khóa/khiên nhỏ) và vai trò tùy chỉnh (`isSystem: false` → nhãn `Tùy chỉnh`), dùng màu ngữ nghĩa của Ant Design (`color="processing"` / `color="default"`), hỗ trợ tự động Light/Dark mode.
-- [ ] **Tạo `src/pages/roles/components/role-toolbar.tsx`**
+- [x] **Tạo `src/pages/roles/components/role-toolbar.tsx`**
   - *Công việc:* Thanh lọc đặt trong `ProCard` phía trên bảng (responsive `flex-col gap-3 md:flex-row md:items-center md:justify-between`):
     - Ô tìm kiếm `Input` (`allowClear`, `prefix={<SearchOutlined />}`) tìm theo tên, mã hoặc mô tả vai trò.
     - Bộ lọc phân loại `Segmented` (Tất cả / Hệ thống / Tùy chỉnh kèm bộ đếm nhỏ) hoặc `Select` gọn trên mobile.
     - Nút **Xóa bộ lọc** (chỉ hiện khi `hasActiveFilters`) và nút **Làm mới** (`loading={isFetching && !isPending}`).
-- [ ] **Tạo `src/pages/roles/components/role-table.tsx`**
+- [x] **Tạo `src/pages/roles/components/role-table.tsx`**
   - *Công việc:* Bảng `Table<RoleItem>` từ Ant Design (`rowKey="id"`, `scroll={{ x: 'max-content' }}`, phân trang client gọn hoặc `pagination={false}` nếu ít bản ghi — khuyến nghị cấu hình `pagination={{ hideOnSinglePage: true, showSizeChanger: false }}` để giữ bảng gọn khi số vai trò tăng lớn):
     - **Cột Vai trò:** Tên vai trò (`text-sm font-semibold text-heading`, bấm mở Drawer chi tiết) + dòng phụ chứa mã `code` (`font-mono text-xs text-foreground-muted`).
     - **Cột Loại:** `<RoleTypeBadge isSystem={role.isSystem} />`.
@@ -62,7 +62,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
     - **Trạng thái rỗng (`locale.emptyText`):** Khi có bộ lọc đang bật mà không có kết quả, hiển thị `<EmptySearch />` kèm nút đặt lại bộ lọc.
 
 ### 3.3. Drawer Xem Chi tiết Vai trò (`src/pages/roles/components/role-detail-drawer.tsx`)
-- [ ] **Tạo `src/pages/roles/components/role-detail-drawer.tsx`**
+- [x] **Tạo `src/pages/roles/components/role-detail-drawer.tsx`**
   - *Công việc:*
     - Nhận `roleId: string | null`, `open: boolean`, `onClose: () => void`, `onEdit?: (role: RoleItem) => void`, `onDelete?: (role: RoleItem) => void`.
     - Dùng `useQuery(roleDetailQueryOptions(roleId, open))` để luôn xem dữ liệu mới nhất từ `GET /admin/roles/:id` (có thể kết hợp `useQuery(permissionListQueryOptions(open && canReadPermissions))` để hiển thị cả `name` & `description` thân thiện của từng quyền thay vì chỉ hiển thị mã thô `users.read`; nếu thiếu `permissions.read`, fallback mượt về hiển thị danh sách mã quyền gom nhóm theo `<module>`).
@@ -74,7 +74,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
       - Footer / Extra actions: Nút **Chỉnh sửa** (nếu có `roles.update`) và nút **Xóa** (nếu có `roles.delete` và `!role.isSystem`).
 
 ### 3.4. Lắp ráp Trang `/roles` (`src/pages/roles/roles.tsx`)
-- [ ] **Cập nhật `src/pages/roles/roles.tsx`**
+- [x] **Cập nhật `src/pages/roles/roles.tsx`**
   - *Công việc:*
     - Dùng `useDocumentTitle(translateCommon(ROUTE_TITLE_KEYS.ROLES))` nếu cần đồng bộ tiêu đề trình duyệt (hoặc theo quy ước chung của `PageContainer`).
     - Gọi `useQuery(roleListQueryOptions())` và `useRolesFilter(roles)`.
@@ -90,6 +90,10 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 
 | Loại | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
+| Sửa | `src/constants/i18n.constant.ts` & `src/lib/i18n.ts` | Đăng ký namespace `I18N_NAMESPACES.ROLES` (`en` / `vi`) |
+| Mới | `src/locales/en/roles.json` & `src/locales/vi/roles.json` | Bộ từ điển song ngữ cho toàn bộ UI danh sách & chi tiết vai trò |
+| Sửa | `src/constants/rbac.constant.ts` & `src/lib/rbac.ts` | Bổ sung hằng số lọc/UI, `getPermissionModuleLabel` và `groupPermissionCodesByModule` |
+| Mới | `src/hooks/auth/use-sync-auth-on-forbidden.ts` | Hook tái sử dụng tự invalidate `authKeys.me()` khi nhận `403 resource_forbidden` |
 | Mới | `src/hooks/role/use-roles-filter.ts` | Quản lý URL query params (`nuqs`: `q`, `type`) và lọc client-side danh sách vai trò |
 | Mới | `src/pages/roles/components/role-type-badge.tsx` | Badge phân biệt vai trò `Hệ thống` / `Tùy chỉnh` (`rfce`) |
 | Mới | `src/pages/roles/components/role-toolbar.tsx` | Thanh tìm kiếm, bộ lọc loại vai trò và nút làm mới (`rfce`) |
@@ -101,8 +105,8 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 
 ## 5. Tiêu chí hoàn thành Phase 3
 
-- [ ] Truy cập `/roles` bằng tài khoản có `roles.read` hiển thị đúng danh sách vai trò từ BE (`admin`, `user` lên trước, tiếp theo các vai trò tùy chỉnh theo `code ASC`).
-- [ ] Gõ tìm kiếm (kể cả tiếng Việt không dấu) và chọn lọc `Hệ thống` / `Tùy chỉnh` cập nhật URL (`?q=...&type=...`); F5 vẫn giữ nguyên kết quả lọc.
-- [ ] Bấm vào tên vai trò hoặc nút **Xem chi tiết** mở `RoleDetailDrawer`, gọi `GET /admin/roles/:id` và hiển thị quyền gom nhóm rõ ràng kể cả khi user không có `permissions.read`.
-- [ ] Nút **Xóa** bị vô hiệu hóa kèm `Tooltip` giải thích đối với `admin` và `user`; các nút Tạo/Sửa/Xóa ẩn sạch khi tài khoản không có quyền tương ứng.
-- [ ] Giao diện dùng 100% semantic tokens (không `dark:*`), hiển thị đẹp trên Light/Dark mode và màn hình Mobile `375px`; `yarn lint` & `yarn build` sạch lỗi.
+- [x] Truy cập `/roles` bằng tài khoản có `roles.read` hiển thị đúng danh sách vai trò từ BE (`admin`, `user` lên trước, tiếp theo các vai trò tùy chỉnh theo `code ASC`).
+- [x] Gõ tìm kiếm (kể cả tiếng Việt không dấu) và chọn lọc `Hệ thống` / `Tùy chỉnh` cập nhật URL (`?q=...&type=...`); F5 vẫn giữ nguyên kết quả lọc.
+- [x] Bấm vào tên vai trò hoặc nút **Xem chi tiết** mở `RoleDetailDrawer`, gọi `GET /admin/roles/:id` và hiển thị quyền gom nhóm rõ ràng kể cả khi user không có `permissions.read`.
+- [x] Nút **Xóa** bị vô hiệu hóa kèm `Tooltip` giải thích đối với `admin` và `user`; các nút Tạo/Sửa/Xóa ẩn sạch khi tài khoản không có quyền tương ứng.
+- [x] Giao diện dùng 100% semantic tokens (không `dark:*`), hiển thị đẹp trên Light/Dark mode và màn hình Mobile `375px`; `yarn lint` & `yarn build` sạch lỗi.

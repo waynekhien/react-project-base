@@ -1,0 +1,65 @@
+{
+  "actions": {
+    "create": "Tạo vai trò",
+    "view": "Xem chi tiết",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "refresh": "Làm mới",
+    "resetFilters": "Xóa bộ lọc"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm theo tên, mã vai trò, mô tả hoặc mã quyền...",
+    "searchAriaLabel": "Tìm kiếm vai trò",
+    "typeAll": "Tất cả ({{count}})",
+    "typeSystem": "Hệ thống ({{count}})",
+    "typeCustom": "Tùy chỉnh ({{count}})"
+  },
+  "types": {
+    "system": "Hệ thống",
+    "custom": "Tùy chỉnh"
+  },
+  "table": {
+    "columns": {
+      "role": "Vai trò",
+      "type": "Phân loại",
+      "description": "Mô tả",
+      "permissions": "Quyền hạn",
+      "updatedAt": "Cập nhật gần nhất",
+      "actions": "Thao tác"
+    },
+    "permissionCountSingle": "1 quyền",
+    "permissionCountPlural": "{{count}} quyền",
+    "noPermissions": "Không có quyền",
+    "moreModules": "+{{count}}",
+    "systemDeleteTooltip": "Không thể xóa vai trò mặc định của hệ thống",
+    "emptyTitle": "Chưa có vai trò nào",
+    "emptyFilteredTitle": "Không tìm thấy vai trò phù hợp",
+    "emptyFilteredDescription": "Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc phân loại vai trò.",
+    "totalSummary": "Hiển thị {{filtered}} / {{total}} vai trò"
+  },
+  "detail": {
+    "title": "Chi tiết vai trò",
+    "overviewTitle": "Thông tin chung",
+    "codeLabel": "Mã vai trò",
+    "typeLabel": "Phân loại",
+    "descriptionLabel": "Mô tả",
+    "noDescription": "Chưa có mô tả",
+    "createdAtLabel": "Ngày tạo",
+    "updatedAtLabel": "Cập nhật gần nhất",
+    "assignedPermissionsTitle": "Quyền được gán ({{count}})",
+    "adminSystemNoticeTitle": "Vai trò quản trị hệ thống được bảo vệ",
+    "adminSystemNoticeDescription": "Vai trò mặc định này luôn giữ toàn bộ quyền hệ thống và không thể bị xóa. Chỉ có thể cập nhật tên hiển thị và mô tả.",
+    "userDefaultNoticeTitle": "Vai trò người dùng mặc định",
+    "userDefaultNoticeDescription": "Được gán tự động cho tài khoản mới đăng ký. Không thể xóa vai trò này nhưng có thể cập nhật thông tin và danh sách quyền.",
+    "emptyPermissions": "Vai trò này chưa được gán quyền quản trị nào.",
+    "loadErrorTitle": "Không thể tải chi tiết vai trò"
+  },
+  "permissions": {
+    "modules": {
+      "users": "Người dùng",
+      "roles": "Vai trò",
+      "permissions": "Quyền hệ thống",
+      "other": "Khác"
+    }
+  }
+}

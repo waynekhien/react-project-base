@@ -1,11 +1,22 @@
+import type { TFunction } from 'i18next'
+import type { I18N_NAMESPACES } from '../constants/i18n.constant.ts'
 import {
   FALLBACK_PERMISSION_MODULE,
   PERMISSION_CODE_SEPARATOR,
+  PERMISSION_MODULE_LABEL_KEYS,
   PERMISSION_MODULE_ORDER,
   PermissionMatchMode,
   SYSTEM_ROLE,
 } from '../constants/rbac.constant.ts'
+import type { KnownPermissionModuleKey } from '../constants/rbac.constant.ts'
 import type { PermissionItem, PermissionModuleGroup, RoleItem } from '../types/role.type.ts'
+
+export type RolesTranslator = TFunction<typeof I18N_NAMESPACES.ROLES>
+
+export interface PermissionCodeModuleGroup {
+  moduleKey: string
+  permissionCodes: string[]
+}
 
 export interface RbacSubject {
   roles?: readonly string[]
@@ -113,12 +124,36 @@ export function isProtectedAdminRole(role: Pick<RoleItem, 'code'>): boolean {
   return role.code === SYSTEM_ROLE.ADMIN
 }
 
+export function isDefaultUserRole(role: Pick<RoleItem, 'code'>): boolean {
+  return role.code === SYSTEM_ROLE.USER
+}
+
 export function canDeleteRole(role: Pick<RoleItem, 'isSystem'>): boolean {
   return !role.isSystem
 }
 
 export function canEditRolePermissions(role: Pick<RoleItem, 'code'>): boolean {
   return !isProtectedAdminRole(role)
+}
+
+function isKnownPermissionModuleKey(value: string): value is KnownPermissionModuleKey {
+  return Object.prototype.hasOwnProperty.call(PERMISSION_MODULE_LABEL_KEYS, value)
+}
+
+// Trả về nhãn nhóm quyền đa ngôn ngữ, tự fallback viết hoa chữ đầu cho module mới từ BE
+export function getPermissionModuleLabel(
+  moduleKey: string,
+  translateRoles: RolesTranslator,
+): string {
+  if (isKnownPermissionModuleKey(moduleKey)) {
+    return translateRoles(PERMISSION_MODULE_LABEL_KEYS[moduleKey])
+  }
+
+  return moduleKey
+    .split(/[_-]+/)
+    .filter((segment) => segment.length > 0)
+    .map((segment) => `${segment.charAt(0).toUpperCase()}${segment.slice(1)}`)
+    .join(' ')
 }
 
 // Tách tên nhóm module từ mã quyền định dạng <module>.<action>
@@ -186,6 +221,33 @@ export function groupPermissionsByModule(
       moduleKey,
       permissions: [...items].sort((firstItem, secondItem) =>
         firstItem.code.localeCompare(secondItem.code),
+      ),
+    }))
+}
+
+// Gom nhóm danh sách mã quyền thuần (dùng cho tóm tắt bảng và fallback khi không có permissions.read)
+export function groupPermissionCodesByModule(
+  permissionCodes: readonly string[],
+): PermissionCodeModuleGroup[] {
+  const groupMap = new Map<string, string[]>()
+
+  for (const code of permissionCodes) {
+    const moduleKey = extractPermissionModule(code)
+    const existingGroup = groupMap.get(moduleKey)
+
+    if (existingGroup) {
+      existingGroup.push(code)
+    } else {
+      groupMap.set(moduleKey, [code])
+    }
+  }
+
+  return [...groupMap.entries()]
+    .sort(([firstKey], [secondKey]) => comparePermissionModuleKeys(firstKey, secondKey))
+    .map(([moduleKey, codes]) => ({
+      moduleKey,
+      permissionCodes: [...new Set(codes)].sort((firstCode, secondCode) =>
+        firstCode.localeCompare(secondCode),
       ),
     }))
 }

@@ -13,6 +13,7 @@ export const I18N_NAMESPACES = {
   COMMON: 'common',
   AUTH: 'auth',
   ACCOUNT: 'account',
+  ROLES: 'roles',
   SETTINGS: 'settings',
   VALIDATION: 'validation',
 } as const

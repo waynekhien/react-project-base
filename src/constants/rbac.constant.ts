@@ -57,6 +57,34 @@ export const PERMISSION_CODE_SEPARATOR = '.'
 export const FALLBACK_PERMISSION_MODULE = 'other'
 export const PERMISSION_MODULE_ORDER: readonly string[] = ['users', 'roles', 'permissions']
 
+export const PERMISSION_MODULE_LABEL_KEYS = {
+  users: 'permissions.modules.users',
+  roles: 'permissions.modules.roles',
+  permissions: 'permissions.modules.permissions',
+  other: 'permissions.modules.other',
+} as const
+
+export type KnownPermissionModuleKey = keyof typeof PERMISSION_MODULE_LABEL_KEYS
+export type PermissionModuleLabelKey =
+  (typeof PERMISSION_MODULE_LABEL_KEYS)[KnownPermissionModuleKey]
+
+export const ROLE_FILTER_QUERY_KEYS = {
+  SEARCH: 'q',
+  TYPE: 'type',
+} as const
+
+export const ROLE_FILTER_TYPE_LIST = [
+  RoleFilterType.ALL,
+  RoleFilterType.SYSTEM,
+  RoleFilterType.CUSTOM,
+] as const
+
+export const ROLE_UI_CONFIG = {
+  TABLE_PAGE_SIZE: 10,
+  TABLE_MAX_VISIBLE_MODULES: 3,
+  DETAIL_DRAWER_SIZE: 'min(560px, 100vw)',
+} as const
+
 export const ROLE_QUERY_STALE_TIME_MS = {
   ROLES: 60 * 1000,
   PERMISSIONS: 5 * 60 * 1000,
