@@ -57,7 +57,7 @@ function RoleTable({
             <span className="block text-sm font-semibold text-heading transition-colors group-hover:text-primary">
               {role.name}
             </span>
-            <span className="mt-0.5 block font-mono text-xs text-foreground-muted">
+            <span className="mt-0.5 block text-xs text-foreground-muted">
               {role.code}
             </span>
           </button>
@@ -136,7 +136,7 @@ function RoleTable({
         key: 'updatedAt',
         width: 168,
         render: (updatedAt: string) => (
-          <span className="whitespace-nowrap font-mono text-xs tabular-nums text-foreground-muted">
+          <span className="whitespace-nowrap text-sm tabular-nums text-foreground-secondary">
             {formatDate(updatedAt, DATE_FORMATS.DISPLAY_DATE_TIME)}
           </span>
         ),

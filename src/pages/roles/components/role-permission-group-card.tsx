@@ -45,7 +45,7 @@ function RolePermissionGroupCard({
 
         <Tag
           color={isAllSelected ? 'processing' : 'default'}
-          className="m-0 font-mono text-xs tabular-nums"
+          className="m-0 text-xs tabular-nums"
         >
           {selectedCount}/{totalCount}
         </Tag>
@@ -72,9 +72,9 @@ function RolePermissionGroupCard({
               <span className="block text-sm font-medium leading-5 text-heading">
                 {permission.name}
               </span>
-              <code className="mt-0.5 block font-mono text-xs text-foreground-muted">
+              <span className="mt-0.5 block text-xs text-foreground-muted">
                 {permission.code}
-              </code>
+              </span>
               {permission.description ? (
                 <span className="mt-1 block text-xs leading-4 text-foreground-muted">
                   {permission.description}

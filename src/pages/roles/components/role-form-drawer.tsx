@@ -172,7 +172,6 @@ function RoleFormDrawer({ open, mode, roleId, onClose, onSuccess }: RoleFormDraw
                       maxLength={ROLE_FIELD_LIMITS.CODE_MAX_LENGTH}
                       showCount={!isEditMode}
                       placeholder={translate('form.codePlaceholder')}
-                      className="font-mono"
                       autoComplete="off"
                     />
                   </Form.Item>

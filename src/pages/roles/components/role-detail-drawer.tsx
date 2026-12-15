@@ -193,9 +193,9 @@ function RoleDetailDrawer({
                   {translate('detail.codeLabel')}
                 </dt>
                 <dd className="mt-1 mb-0">
-                  <code className="rounded-sm border border-subtle bg-surface-subtle px-1.5 py-0.5 font-mono text-xs text-heading">
+                  <span className="inline-block rounded-sm border border-subtle bg-surface-subtle px-1.5 py-0.5 text-xs font-medium text-heading">
                     {role.code}
-                  </code>
+                  </span>
                 </dd>
               </div>
 
@@ -212,7 +212,7 @@ function RoleDetailDrawer({
                 <dt className="text-xs font-medium text-foreground-muted">
                   {translate('detail.createdAtLabel')}
                 </dt>
-                <dd className="mt-1 mb-0 font-mono text-xs tabular-nums text-foreground">
+                <dd className="mt-1 mb-0 text-sm tabular-nums text-foreground">
                   {formatDate(role.createdAt, DATE_FORMATS.DISPLAY_DATE_TIME)}
                 </dd>
               </div>
@@ -221,7 +221,7 @@ function RoleDetailDrawer({
                 <dt className="text-xs font-medium text-foreground-muted">
                   {translate('detail.updatedAtLabel')}
                 </dt>
-                <dd className="mt-1 mb-0 font-mono text-xs tabular-nums text-foreground">
+                <dd className="mt-1 mb-0 text-sm tabular-nums text-foreground">
                   {formatDate(role.updatedAt, DATE_FORMATS.DISPLAY_DATE_TIME)}
                 </dd>
               </div>
@@ -261,7 +261,7 @@ function RoleDetailDrawer({
                       <span className="text-sm font-semibold text-heading">
                         {getPermissionModuleLabel(group.moduleKey, translate)}
                       </span>
-                      <Tag className="m-0 font-mono text-xs tabular-nums">
+                      <Tag className="m-0 text-xs tabular-nums">
                         {group.permissions.length}
                       </Tag>
                     </div>
@@ -277,14 +277,14 @@ function RoleDetailDrawer({
                               <span className="text-sm font-medium text-foreground">
                                 {permission.name}
                               </span>
-                              <code className="font-mono text-xs text-foreground-muted">
+                              <span className="text-xs text-foreground-muted">
                                 {permission.code}
-                              </code>
+                              </span>
                             </div>
                           ) : (
-                            <code className="font-mono text-xs font-medium text-heading">
+                            <span className="text-xs font-medium text-heading">
                               {permission.code}
-                            </code>
+                            </span>
                           )}
 
                           {permission.description ? (

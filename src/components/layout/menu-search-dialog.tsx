@@ -106,7 +106,7 @@ function MenuSearchDialog({ open, onClose }: MenuSearchDialogProps) {
           type="button"
           aria-label={translate('search.closeAriaLabel')}
           onClick={handleClose}
-          className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 font-mono text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
+          className="shrink-0 cursor-pointer rounded-md border border-default bg-surface-subtle px-2 py-1 text-xs font-medium leading-none text-foreground-muted hover:border-strong hover:text-heading"
         >
           {translate('search.closeKey')}
         </button>
