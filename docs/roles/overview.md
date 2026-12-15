@@ -43,7 +43,7 @@ Quy ước trạng thái:
 
 ### Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles`) ([chi tiết](./phase-3.md))
 - [x] Thay thế `PageInDevelopment` trong `src/pages/roles/roles.tsx` bằng trang Quản lý Vai trò chuẩn `PageContainer` + `ProCard` + semantic tokens (`DESIGN.md`)
-- [x] Tích hợp bộ lọc URL bằng **`nuqs`** (`q` — từ khóa tìm kiếm theo tên/mã/mô tả/quyền hỗ trợ tiếng Việt không dấu qua `filterBySearchQuery`; `type` — `all | system | custom`) và thanh công cụ tìm kiếm + làm mới + nút **Tạo vai trò** (chỉ hiển thị khi có `roles.create`)
+- [x] Tích hợp bộ lọc URL bằng **`nuqs`** qua hook dùng chung `useFilter` (`search` — từ khóa tìm kiếm theo tên/mã/mô tả/quyền hỗ trợ tiếng Việt không dấu qua `filterBySearchQuery`; `type` — `all | system | custom`) và thanh công cụ tìm kiếm + làm mới + nút **Tạo vai trò** (chỉ hiển thị khi có `roles.create`)
 - [x] Xây dựng bảng danh sách vai trò (`src/pages/roles/components/role-table.tsx` & `role-type-badge.tsx`): hiển thị tên + mã `font-mono`, nhãn `Hệ thống` / `Tùy chỉnh`, mô tả, tóm tắt số quyền + nhóm module, ngày cập nhật qua `formatDate` (`src/lib/date.ts`), các nút hành động phân quyền (`Xem chi tiết`, `Chỉnh sửa`, `Xóa` disabled kèm `Tooltip` cho vai trò hệ thống)
 - [x] Xử lý đầy đủ các trạng thái loading (table loading), rỗng (`EmptySearch` + nút xóa bộ lọc), lỗi API (`ErrorState` tự map `403`/`500` qua `resolveErrorStateCode` + nút thử lại + tự invalidate `authKeys.me()` qua `useSyncAuthOnForbidden`)
 - [x] Xây dựng `src/pages/roles/components/role-detail-drawer.tsx` hiển thị thông tin đầy đủ của vai trò, ngày tạo/cập nhật, danh sách quyền gom nhóm theo module (có nút chuyển nhanh sang chế độ Chỉnh sửa/Xóa theo quyền)
@@ -118,7 +118,7 @@ Tuân thủ nghiêm ngặt [AGENTS.md](../../AGENTS.md) và bộ rule chuyên bi
 | Tầng | Công cụ bắt buộc | Vai trò trong Module Roles | Tài liệu quy tắc |
 | :--- | :--- | :--- | :--- |
 | **Server State** | **TanStack Query v5** | Quản lý `GET /admin/roles`, `GET /admin/roles/:id`, `GET /admin/roles/permissions` và mutations `create`, `update`, `delete`. **Cấm copy danh sách role/permission vào Redux.** | [tanstack-query.md](../../.agents/rules/tanstack-query.md) |
-| **URL Filter State** | **`nuqs`** | Lưu từ khóa tìm kiếm (`q`) và bộ lọc loại vai trò (`type`) trên URL `/roles`, chia sẻ/F5 giữ nguyên trạng thái lọc. | [tanstack-query.md](../../.agents/rules/tanstack-query.md) |
+| **URL Filter State** | **`nuqs` (`useFilter`)** | Lưu từ khóa tìm kiếm (`search`) và bộ lọc loại vai trò (`type`) trên URL `/roles`, chia sẻ/F5 giữ nguyên trạng thái lọc. | [tanstack-query.md](../../.agents/rules/tanstack-query.md) |
 | **Authorization State** | **Derived từ `authKeys.me()` (`useAuth`)** | Kiểm tra `user.roles` / `user.permissions` từ TanStack Query cache; không nhân bản quyền sang Redux slice. | [redux.md](../../.agents/rules/redux.md) |
 | **Form & Validation** | **React Hook Form + Zod v4** | Form tạo/sửa vai trò dùng schema factory `create*RoleSchema(translate)` + `<Controller>` + `<Form component={false}>` + `useRevalidateFormOnLocaleChange`. **Cấm dùng `Form.useForm()`.** | [react-hook-form-zod.md](../../.agents/rules/react-hook-form-zod.md) |
 | **Date Formatting** | **`src/lib/date.ts` + `DATE_FORMATS`** | Hiển thị `createdAt` / `updatedAt` qua `formatDate(..., DATE_FORMATS.DISPLAY_DATE_TIME)`. Cấm import trực tiếp `dayjs`. | [date-time.md](../../.agents/rules/date-time.md) |

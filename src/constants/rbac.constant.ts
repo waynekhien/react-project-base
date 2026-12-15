@@ -1,3 +1,5 @@
+import { FILTER_QUERY_KEY } from './filter.constant.ts'
+
 export const PERMISSION_CODE = {
   USERS_READ: 'users.read',
   USERS_CREATE: 'users.create',
@@ -69,7 +71,7 @@ export type PermissionModuleLabelKey =
   (typeof PERMISSION_MODULE_LABEL_KEYS)[KnownPermissionModuleKey]
 
 export const ROLE_FILTER_QUERY_KEYS = {
-  SEARCH: 'q',
+  SEARCH: FILTER_QUERY_KEY.SEARCH,
   TYPE: 'type',
 } as const
 

@@ -15,7 +15,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 
 - **Lọc client-side trên dữ liệu `GET /admin/roles` + giữ state URL bằng `nuqs`:**
   - BE `GET /admin/roles` trả về toàn bộ mảng `RoleItem[]` (sắp xếp `isSystem DESC, code ASC`, không phân trang).
-  - FE dùng `nuqs` (`useQueryStates` với `parseAsString` cho `q` và `parseAsStringLiteral` cho `type`: `'all' | 'system' | 'custom'`) để giữ bộ lọc khi tải lại trang hoặc chia sẻ link, kết hợp `filterBySearchQuery` (`src/lib/string.ts`) hỗ trợ tìm không dấu tiếng Việt trên `name`, `code`, `description` và `permissions`.
+  - FE dùng `nuqs` qua hook dùng chung `useFilter` (`parseAsString` cho `search` và `parseAsStringLiteral` cho `type`: `'all' | 'system' | 'custom'`) để giữ bộ lọc khi tải lại trang hoặc chia sẻ link, kết hợp `filterBySearchQuery` (`src/lib/string.ts`) hỗ trợ tìm không dấu tiếng Việt trên `name`, `code`, `description` và `permissions`.
 - **Thẩm mỹ Modern Enterprise SaaS (`DESIGN.md` & `.agents/rules/theming.md`):**
   - Bố cục `PageContainer` + `ProCard` (`variant="outlined"`, `className="shadow-sm"`), dùng 100% semantic tokens (`bg-surface`, `text-heading`, `text-foreground-muted`, `border-default`, `bg-surface-subtle`...), cấm `dark:*` và màu palette thô.
   - Mã vai trò (`code`) và mã quyền (`permissions`) hiển thị bằng `font-mono` (`text-xs`) dễ quét mắt; số lượng quyền dùng `tabular-nums`.
@@ -35,8 +35,8 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 ### 3.1. Bộ lọc URL & Hook quản lý trạng thái danh sách (`src/hooks/role/use-roles-filter.ts`)
 - [x] **Tạo `src/hooks/role/use-roles-filter.ts`**
   - *Công việc:*
-    - Dùng `useQueryStates` từ `nuqs` để quản lý 2 query params trên URL:
-      - `q`: `parseAsString.withDefault('')` (từ khóa tìm kiếm)
+    - Dùng hook dùng chung `useFilter` (`src/hooks/common/use-filter.ts`) để quản lý 2 query params trên URL:
+      - `search`: `parseAsString.withDefault('')` (từ khóa tìm kiếm)
       - `type`: `parseAsStringLiteral([RoleFilterType.ALL, RoleFilterType.SYSTEM, RoleFilterType.CUSTOM]).withDefault(RoleFilterType.ALL)`
     - Tính toán trực tiếp (derived state, không `useEffect`) danh sách đã lọc `filteredRoles` từ `roles` + `q` + `type` (dùng `filterBySearchQuery` từ `src/lib/string.ts`), kèm thống kê đếm nhanh (`totalCount`, `systemCount`, `customCount`) và helper `hasActiveFilters`, `resetFilters`.
 
@@ -94,7 +94,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 | Mới | `src/locales/en/roles.json` & `src/locales/vi/roles.json` | Bộ từ điển song ngữ cho toàn bộ UI danh sách & chi tiết vai trò |
 | Sửa | `src/constants/rbac.constant.ts` & `src/lib/rbac.ts` | Bổ sung hằng số lọc/UI, `getPermissionModuleLabel` và `groupPermissionCodesByModule` |
 | Mới | `src/hooks/auth/use-sync-auth-on-forbidden.ts` | Hook tái sử dụng tự invalidate `authKeys.me()` khi nhận `403 resource_forbidden` |
-| Mới | `src/hooks/role/use-roles-filter.ts` | Quản lý URL query params (`nuqs`: `q`, `type`) và lọc client-side danh sách vai trò |
+| Mới | `src/hooks/role/use-roles-filter.ts` | Quản lý URL query params (`useFilter`: `search`, `type`) và lọc client-side danh sách vai trò |
 | Mới | `src/pages/roles/components/role-type-badge.tsx` | Badge phân biệt vai trò `Hệ thống` / `Tùy chỉnh` (`rfce`) |
 | Mới | `src/pages/roles/components/role-toolbar.tsx` | Thanh tìm kiếm, bộ lọc loại vai trò và nút làm mới (`rfce`) |
 | Mới | `src/pages/roles/components/role-table.tsx` | Bảng danh sách vai trò với nút hành động theo quyền (`rfce`) |
@@ -106,7 +106,7 @@ Thay thế trang placeholder `PageInDevelopment` tại `src/pages/roles/roles.ts
 ## 5. Tiêu chí hoàn thành Phase 3
 
 - [x] Truy cập `/roles` bằng tài khoản có `roles.read` hiển thị đúng danh sách vai trò từ BE (`admin`, `user` lên trước, tiếp theo các vai trò tùy chỉnh theo `code ASC`).
-- [x] Gõ tìm kiếm (kể cả tiếng Việt không dấu) và chọn lọc `Hệ thống` / `Tùy chỉnh` cập nhật URL (`?q=...&type=...`); F5 vẫn giữ nguyên kết quả lọc.
+- [x] Gõ tìm kiếm (kể cả tiếng Việt không dấu) và chọn lọc `Hệ thống` / `Tùy chỉnh` cập nhật URL (`?search=...&type=...`); F5 vẫn giữ nguyên kết quả lọc.
 - [x] Bấm vào tên vai trò hoặc nút **Xem chi tiết** mở `RoleDetailDrawer`, gọi `GET /admin/roles/:id` và hiển thị quyền gom nhóm rõ ràng kể cả khi user không có `permissions.read`.
 - [x] Nút **Xóa** bị vô hiệu hóa kèm `Tooltip` giải thích đối với `admin` và `user`; các nút Tạo/Sửa/Xóa ẩn sạch khi tài khoản không có quyền tương ứng.
 - [x] Giao diện dùng 100% semantic tokens (không `dark:*`), hiển thị đẹp trên Light/Dark mode và màn hình Mobile `375px`; `yarn lint` & `yarn build` sạch lỗi.

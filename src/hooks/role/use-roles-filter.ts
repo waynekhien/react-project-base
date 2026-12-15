@@ -1,4 +1,4 @@
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { parseAsString, parseAsStringLiteral } from 'nuqs'
 import { useCallback, useMemo } from 'react'
 import {
   ROLE_FILTER_QUERY_KEYS,
@@ -7,6 +7,7 @@ import {
 } from '../../constants/rbac.constant.ts'
 import { filterBySearchQuery } from '../../lib/string.ts'
 import type { RoleItem } from '../../types/role.type.ts'
+import { useFilter } from '../common/use-filter.ts'
 
 const ROLE_FILTER_PARSERS = {
   [ROLE_FILTER_QUERY_KEYS.SEARCH]: parseAsString.withDefault(''),
@@ -40,11 +41,16 @@ function matchesRoleType(role: RoleItem, roleType: RoleFilterType): boolean {
   return true
 }
 
-// Hook quản lý bộ lọc URL (nuqs) và lọc danh sách vai trò client-side hỗ trợ tiếng Việt không dấu
+// Hook quản lý bộ lọc URL (dùng chung useFilter) và lọc danh sách vai trò client-side hỗ trợ tiếng Việt không dấu
 export function useRolesFilter(roles: readonly RoleItem[]): UseRolesFilterResult {
-  const [filterState, setFilterState] = useQueryStates(ROLE_FILTER_PARSERS)
-  const searchQuery = filterState[ROLE_FILTER_QUERY_KEYS.SEARCH]
-  const roleType = filterState[ROLE_FILTER_QUERY_KEYS.TYPE]
+  const {
+    filters,
+    hasActiveFilters,
+    setFilter,
+    resetFilters: clearFilters,
+  } = useFilter(ROLE_FILTER_PARSERS)
+  const searchQuery = filters[ROLE_FILTER_QUERY_KEYS.SEARCH]
+  const roleType = filters[ROLE_FILTER_QUERY_KEYS.TYPE]
 
   const { totalCount, systemCount, customCount } = useMemo(() => {
     let systemTotal = 0
@@ -72,32 +78,23 @@ export function useRolesFilter(roles: readonly RoleItem[]): UseRolesFilterResult
     ])
   }, [roleType, roles, searchQuery])
 
-  const hasActiveFilters = searchQuery.trim().length > 0 || roleType !== RoleFilterType.ALL
-
   const setSearchQuery = useCallback(
     (value: string): void => {
-      void setFilterState({
-        [ROLE_FILTER_QUERY_KEYS.SEARCH]: value.length > 0 ? value : null,
-      })
+      void setFilter(ROLE_FILTER_QUERY_KEYS.SEARCH, value)
     },
-    [setFilterState],
+    [setFilter],
   )
 
   const setRoleType = useCallback(
     (value: RoleFilterType): void => {
-      void setFilterState({
-        [ROLE_FILTER_QUERY_KEYS.TYPE]: value === RoleFilterType.ALL ? null : value,
-      })
+      void setFilter(ROLE_FILTER_QUERY_KEYS.TYPE, value)
     },
-    [setFilterState],
+    [setFilter],
   )
 
   const resetFilters = useCallback((): void => {
-    void setFilterState({
-      [ROLE_FILTER_QUERY_KEYS.SEARCH]: null,
-      [ROLE_FILTER_QUERY_KEYS.TYPE]: null,
-    })
-  }, [setFilterState])
+    void clearFilters()
+  }, [clearFilters])
 
   return {
     searchQuery,

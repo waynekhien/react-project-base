@@ -7,7 +7,7 @@
 ## 1. Phân định ranh giới State: TanStack Query chỉ quản lý Server State
 - Mọi dữ liệu lấy từ API (danh sách, chi tiết, thống kê, danh mục...) **bắt buộc quản lý bằng TanStack Query**.
 - **Không sao chép dữ liệu API sang Redux slice hay `useState`** (chỉ ngoại lệ khi nạp giá trị ban đầu vào form để người dùng chỉnh sửa cục bộ).
-- Trạng thái bộ lọc, tìm kiếm, phân trang, sắp xếp trên URL quản lý bằng **`nuqs`** rồi truyền trực tiếp vào `queryKey` của TanStack Query.
+- Trạng thái bộ lọc, tìm kiếm, phân trang, sắp xếp trên URL quản lý tập trung bằng hook dùng chung **`useFilter`** (`src/hooks/common/use-filter.ts`, bọc `nuqs` kèm `FILTER_QUERY_KEY` tại `src/constants/filter.constant.ts`) rồi truyền trực tiếp vào `queryKey` của TanStack Query.
 
 ---
 

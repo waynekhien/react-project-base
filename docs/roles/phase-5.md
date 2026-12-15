@@ -63,7 +63,7 @@ Hoàn thiện 100% bộ từ điển song ngữ Tiếng Anh (`en` — mặc đ�
   - Gõ trực tiếp `/roles` hoặc `/users` hiển thị màn hình `403 Access denied` với nút `Back to home`.
 - [ ] **Kịch bản 2 — Tài khoản `admin` xem & lọc danh sách `/roles`:**
   - Hiển thị đủ `admin`, `user` (nhãn `Hệ thống`) và các vai trò tùy chỉnh.
-  - Tìm kiếm theo tên / mã / mô tả (có dấu & không dấu tiếng Việt) + lọc `Hệ thống` / `Tùy chỉnh` đồng bộ URL `?q=...&type=...` và giữ nguyên sau F5.
+  - Tìm kiếm theo tên / mã / mô tả (có dấu & không dấu tiếng Việt) + lọc `Hệ thống` / `Tùy chỉnh` đồng bộ URL `?search=...&type=...` và giữ nguyên sau F5.
   - Mở `RoleDetailDrawer` xem chi tiết từng vai trò, quyền được gom nhóm rõ ràng theo `users` / `roles` / `permissions`.
 - [ ] **Kịch bản 3 — Tạo mới vai trò tùy chỉnh (`POST /admin/roles`):**
   - Validate client bắt đủ: để trống `code`/`name`, `code` chứa chữ hoa hoặc khoảng trắng/ký tự lạ, vượt quá 50/100 ký tự.
