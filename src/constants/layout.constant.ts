@@ -9,10 +9,13 @@ import type { ProLayoutProps } from '@ant-design/pro-components'
 import type { TFunction } from 'i18next'
 import { createElement } from 'react'
 import type { ReactNode } from 'react'
+import { canAccessByRbac } from '../lib/rbac.ts'
+import type { RbacSubject } from '../lib/rbac.ts'
 import type { ResolvedNavTheme } from '../types/layout-settings.type.ts'
 import { ENV } from './env.constant.ts'
 import type { I18N_NAMESPACES } from './i18n.constant.ts'
-import { ROUTES, ROUTE_TITLE_KEYS } from './routes.constant.ts'
+import type { PermissionCode } from './rbac.constant.ts'
+import { ROUTES, ROUTE_REQUIRED_PERMISSIONS, ROUTE_TITLE_KEYS } from './routes.constant.ts'
 import type { RouteTitleKey } from './routes.constant.ts'
 import { getSelectedMenuBgColor, getThemeColorPalette } from './theme.constant.ts'
 
@@ -93,6 +96,7 @@ export interface MenuSearchItemConfig {
   descriptionKey: MenuSearchItemDescriptionKey
   keywordsKey: MenuSearchItemKeywordsKey
   icon: ReactNode
+  requiredPermissions?: readonly PermissionCode[]
 }
 
 export const MENU_SEARCH_DIALOG_CONFIG = {
@@ -114,6 +118,7 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
     descriptionKey: MenuSearchItemDescriptionKey.USERS,
     keywordsKey: MenuSearchItemKeywordsKey.USERS,
     icon: createElement(ContactsFilled),
+    requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.USERS,
   },
   {
     path: ROUTES.ROLES,
@@ -121,6 +126,7 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
     descriptionKey: MenuSearchItemDescriptionKey.ROLES,
     keywordsKey: MenuSearchItemKeywordsKey.ROLES,
     icon: createElement(SafetyCertificateFilled),
+    requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.ROLES,
   },
   {
     path: ROUTES.SETTINGS,
@@ -138,36 +144,59 @@ export const MENU_SEARCH_ITEM_CONFIGS: readonly MenuSearchItemConfig[] = [
   },
 ]
 
-export function createLayoutRouteConfig(translate: CommonTranslator): NonNullable<ProLayoutProps['route']> {
+interface LayoutRouteItemConfig {
+  path: string
+  name: string
+  icon?: ReactNode
+  hideInMenu?: boolean
+  requiredPermissions?: readonly PermissionCode[]
+}
+
+export function createLayoutRouteConfig(
+  translate: CommonTranslator,
+  subject?: RbacSubject | null,
+): NonNullable<ProLayoutProps['route']> {
+  const routeItems: LayoutRouteItemConfig[] = [
+    {
+      path: ROUTES.HOME,
+      name: translate(ROUTE_TITLE_KEYS.HOME),
+      icon: createElement(HomeFilled),
+    },
+    {
+      path: ROUTES.USERS,
+      name: translate(ROUTE_TITLE_KEYS.USERS),
+      icon: createElement(ContactsFilled),
+      requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.USERS,
+    },
+    {
+      path: ROUTES.ROLES,
+      name: translate(ROUTE_TITLE_KEYS.ROLES),
+      icon: createElement(SafetyCertificateFilled),
+      requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.ROLES,
+    },
+    {
+      path: ROUTES.SETTINGS,
+      name: translate(ROUTE_TITLE_KEYS.SETTINGS),
+      icon: createElement(SettingFilled),
+    },
+    {
+      path: ROUTES.ACCOUNT,
+      name: translate(ROUTE_TITLE_KEYS.ACCOUNT),
+      hideInMenu: true,
+    },
+  ]
+
+  const accessibleChildren = routeItems
+    .filter((item) =>
+      canAccessByRbac(subject, {
+        requiredPermissions: item.requiredPermissions,
+      }),
+    )
+    .map(({ requiredPermissions: _requiredPermissions, ...routeProps }) => routeProps)
+
   return {
     path: ROUTES.HOME,
-    children: [
-      {
-        path: ROUTES.HOME,
-        name: translate(ROUTE_TITLE_KEYS.HOME),
-        icon: createElement(HomeFilled),
-      },
-      {
-        path: ROUTES.USERS,
-        name: translate(ROUTE_TITLE_KEYS.USERS),
-        icon: createElement(ContactsFilled),
-      },
-      {
-        path: ROUTES.ROLES,
-        name: translate(ROUTE_TITLE_KEYS.ROLES),
-        icon: createElement(SafetyCertificateFilled),
-      },
-      {
-        path: ROUTES.SETTINGS,
-        name: translate(ROUTE_TITLE_KEYS.SETTINGS),
-        icon: createElement(SettingFilled),
-      },
-      {
-        path: ROUTES.ACCOUNT,
-        name: translate(ROUTE_TITLE_KEYS.ACCOUNT),
-        hideInMenu: true,
-      },
-    ],
+    children: accessibleChildren,
   }
 }
 

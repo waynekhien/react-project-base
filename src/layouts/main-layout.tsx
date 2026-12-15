@@ -23,6 +23,7 @@ import {
   createLayoutToken,
 } from '../constants/layout.constant.ts'
 import { ROUTES } from '../constants/routes.constant.ts'
+import { useAuth } from '../hooks/auth/use-auth.ts'
 import { useResolvedNavTheme } from '../hooks/theme/use-resolved-nav-theme.ts'
 import {
   renderProLayoutBreadcrumbItem,
@@ -41,6 +42,7 @@ function MainLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
+  const { user } = useAuth()
   const sidebarCollapsed = useAppSelector((state) => state.ui.sidebarCollapsed)
   const layoutMode = useAppSelector((state) => state.layoutSettings.layoutMode)
   const colorPrimary = useAppSelector((state) => state.layoutSettings.colorPrimary)
@@ -51,7 +53,10 @@ function MainLayout() {
     () => createLayoutToken(colorPrimary, resolvedNavTheme),
     [colorPrimary, resolvedNavTheme],
   )
-  const layoutRouteConfig = useMemo(() => createLayoutRouteConfig(translate), [translate])
+  const layoutRouteConfig = useMemo(
+    () => createLayoutRouteConfig(translate, user),
+    [translate, user],
+  )
 
   return (
     <ProLayout

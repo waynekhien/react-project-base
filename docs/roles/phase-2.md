@@ -1,6 +1,6 @@
 # Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Module Roles](./overview.md)
 
 ---
@@ -29,7 +29,7 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Mở rộng `useAuth` (`src/hooks/auth/use-auth.ts`)
-- [ ] **Cập nhật `src/hooks/auth/use-auth.ts`**
+- [x] **Cập nhật `src/hooks/auth/use-auth.ts`**
   - *Công việc:*
     - Tái sử dụng các helper từ `src/lib/rbac.ts` thay cho logic inline `Boolean(user?.roles.includes(...))`.
     - Bổ sung vào `UseAuthResult`:
@@ -39,7 +39,7 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
     - Giữ nguyên `hasRole` và `hasPermission` tương thích ngược 100% với code hiện có.
 
 ### 3.2. Component UI Guard tái sử dụng (`src/components/auth/permission-gate.tsx`)
-- [ ] **Tạo `src/components/auth/permission-gate.tsx`**
+- [x] **Tạo `src/components/auth/permission-gate.tsx`**
   - *Công việc:*
     - Props tường minh `PermissionGateProps`:
       - `requiredRoles?: readonly string[]`
@@ -51,7 +51,7 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
     - Tách hàm thuần đánh giá quyền `canAccessByRbac(user, requirements)` vào `src/lib/rbac.ts` để dùng chung cho cả `PermissionGate`, `PermissionRoute`, `MainLayout` và `MenuSearchDialog`.
 
 ### 3.3. Route Guard phân quyền (`src/components/auth/permission-route.tsx`)
-- [ ] **Tạo `src/components/auth/permission-route.tsx`**
+- [x] **Tạo `src/components/auth/permission-route.tsx`**
   - *Công việc:*
     - Props tường minh `PermissionRouteProps`:
       - `requiredRoles?: readonly string[]`
@@ -62,22 +62,23 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
     - Nếu thỏa mãn, render `<Outlet />`.
 
 ### 3.4. Lọc Sidebar Menu & `MenuSearchDialog` theo quyền
-- [ ] **Cập nhật `src/constants/layout.constant.ts`**
+- [x] **Cập nhật `src/constants/routes.constant.ts` & `src/constants/layout.constant.ts`**
   - *Công việc:*
+    - Khai báo `ROUTE_REQUIRED_PERMISSIONS` (`USERS: [PERMISSION_CODE.USERS_READ]`, `ROLES: [PERMISSION_CODE.ROLES_READ]`) làm single source of truth trong `src/constants/routes.constant.ts`.
     - Bổ sung trường tùy chọn `requiredPermissions?: readonly PermissionCode[]` vào `MenuSearchItemConfig` và cấu hình mục menu:
-      - `ROUTES.USERS` → `requiredPermissions: [PERMISSION_CODE.USERS_READ]`
-      - `ROUTES.ROLES` → `requiredPermissions: [PERMISSION_CODE.ROLES_READ]`
+      - `ROUTES.USERS` → `requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.USERS`
+      - `ROUTES.ROLES` → `requiredPermissions: ROUTE_REQUIRED_PERMISSIONS.ROLES`
       - `ROUTES.HOME`, `ROUTES.SETTINGS`, `ROUTES.ACCOUNT` → không yêu cầu admin permission (mọi user đã đăng nhập đều thấy).
-    - Cập nhật `createLayoutRouteConfig(translate: CommonTranslator, userPermissions?: readonly string[])` (hoặc nhận `canAccess` / `user`) để lọc các route con không thỏa mãn `requiredPermissions` khỏi Sidebar `ProLayout`.
-- [ ] **Cập nhật `src/layouts/main-layout.tsx`**
+    - Cập nhật `createLayoutRouteConfig(translate: CommonTranslator, subject?: RbacSubject | null)` để lọc các route con không thỏa mãn `requiredPermissions` khỏi Sidebar `ProLayout`.
+- [x] **Cập nhật `src/layouts/main-layout.tsx`**
   - *Công việc:*
-    - Lấy `user` từ `useAuth()` và truyền `user?.permissions` vào `useMemo(() => createLayoutRouteConfig(translate, user?.permissions), [translate, user?.permissions])`.
-- [ ] **Cập nhật `src/components/layout/menu-search-dialog.tsx`**
+    - Lấy `user` từ `useAuth()` và truyền `user` vào `useMemo(() => createLayoutRouteConfig(translate, user), [translate, user])`.
+- [x] **Cập nhật `src/components/layout/menu-search-dialog.tsx`**
   - *Công việc:*
     - Lấy `user` từ `useAuth()`, lọc `MENU_SEARCH_ITEM_CONFIGS` qua `canAccessByRbac(...)` trước khi chạy `filterBySearchQuery` để người dùng không thấy kết quả tìm kiếm dẫn tới trang họ không có quyền vào.
 
 ### 3.5. Áp dụng `PermissionRoute` trong `src/app.tsx`
-- [ ] **Cập nhật `src/app.tsx`**
+- [x] **Cập nhật `src/app.tsx`**
   - *Công việc:*
     - Bọc route `/users` trong `<Route element={<PermissionRoute requiredPermissions={[PERMISSION_CODE.USERS_READ]} />}>`.
     - Bọc route `/roles` trong `<Route element={<PermissionRoute requiredPermissions={[PERMISSION_CODE.ROLES_READ]} />}>`.
@@ -89,12 +90,12 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
 
 | Loại | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
-| Sửa | `src/lib/rbac.ts` | Bổ sung `PermissionMatchMode` và hàm đánh giá tổng hợp `canAccessByRbac` |
-| Sửa | `src/hooks/auth/use-auth.ts` | Bổ sung `hasAnyRole`, `hasAllPermissions`, `hasAnyPermission` |
+| Sửa | `src/hooks/auth/use-auth.ts` | Tái sử dụng `src/lib/rbac.ts` và bổ sung `hasAnyRole`, `hasAllPermissions`, `hasAnyPermission` |
 | Mới | `src/components/auth/permission-gate.tsx` | Component ẩn/hiện phần tử UI theo role/permission (`rfce`) |
 | Mới | `src/components/auth/permission-route.tsx` | Route guard phân quyền, render `ErrorState` 403 bên trong `MainLayout` (`rfce`) |
+| Sửa | `src/constants/routes.constant.ts` | Khai báo `ROUTE_REQUIRED_PERMISSIONS` làm single source of truth cho `USERS` & `ROLES` |
 | Sửa | `src/constants/layout.constant.ts` | Gắn `requiredPermissions` cho `USERS` & `ROLES` và lọc danh sách menu trong `createLayoutRouteConfig` |
-| Sửa | `src/layouts/main-layout.tsx` | Truyền quyền của `currentUser` vào `createLayoutRouteConfig` |
+| Sửa | `src/layouts/main-layout.tsx` | Truyền `user` của `useAuth()` vào `createLayoutRouteConfig` |
 | Sửa | `src/components/layout/menu-search-dialog.tsx` | Lọc các trang trong hộp tìm kiếm nhanh theo quyền hiện có của người dùng |
 | Sửa | `src/app.tsx` | Bọc route `/roles` và `/users` bằng `PermissionRoute` |
 
@@ -102,7 +103,7 @@ Xây dựng lớp bảo vệ phân quyền dùng chung toàn ứng dụng trên 
 
 ## 5. Tiêu chí hoàn thành Phase 2
 
-- [ ] Đăng nhập tài khoản vai trò `user` (`permissions: []`): Sidebar và `MenuSearchDialog` **không hiển thị** mục `User management` và `Roles`; gõ trực tiếp `/roles` hoặc `/users` hiển thị màn hình `403 Access denied` kèm nút `Back to home` hoạt động đúng trên cả Light & Dark mode.
-- [ ] Đăng nhập tài khoản có quyền `roles.read` (như `admin`): Sidebar và `MenuSearchDialog` hiển thị `Roles`, vào được `/roles` bình thường.
-- [ ] Khi thay đổi ngôn ngữ `en` ↔ `vi`, nhãn menu, `MenuSearchDialog` và màn hình 403 tự cập nhật tức thì.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Đăng nhập tài khoản vai trò `user` (`permissions: []`): Sidebar và `MenuSearchDialog` **không hiển thị** mục `User management` và `Roles`; gõ trực tiếp `/roles` hoặc `/users` hiển thị màn hình `403 Access denied` kèm nút `Back to home` hoạt động đúng trên cả Light & Dark mode.
+- [x] Đăng nhập tài khoản có quyền `roles.read` (như `admin`): Sidebar và `MenuSearchDialog` hiển thị `Roles`, vào được `/roles` bình thường.
+- [x] Khi thay đổi ngôn ngữ `en` ↔ `vi`, nhãn menu, `MenuSearchDialog` và màn hình 403 tự cập nhật tức thì.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

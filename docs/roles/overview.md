@@ -18,7 +18,7 @@ Quy ước trạng thái:
 
 ### Danh sách các Phase triển khai
 - [x] [Phase 1 — Nền tảng RBAC FE: Types, Constants, Endpoints, Query Keys & TanStack Query Services](./phase-1.md)
-- [ ] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
+- [x] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
 - [ ] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
 - [ ] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)](./phase-5.md)
@@ -35,11 +35,11 @@ Quy ước trạng thái:
 - [x] Xây dựng tầng TanStack Query v5 tại `src/services/role/` (`role.keys.ts`, `role.service.ts`, `role.queries.ts`, `role.mutations.ts`) kèm cơ chế invalidate đồng bộ `roleKeys.lists()`, `roleKeys.detail(id)` và `authKeys.me()` khi sửa/xóa vai trò
 
 ### Phase 2 — Hạ tầng Phân quyền Route, Menu & UI Guard dùng chung ([chi tiết](./phase-2.md))
-- [ ] Nâng cấp `src/hooks/auth/use-auth.ts` dùng lại `src/lib/rbac.ts` để expose thêm `hasAnyPermission`, `hasAllPermissions`, `hasAnyRole`
-- [ ] Tạo `src/components/auth/permission-gate.tsx` (`rfce`) phục vụ ẩn/hiện hoặc render fallback cho nút bấm / khối UI theo quyền/vai trò
-- [ ] Tạo `src/components/auth/permission-route.tsx` (`rfce`) bảo vệ route con bên trong `MainLayout`; khi người dùng truy cập URL trái phép sẽ hiển thị `ErrorState` (`code={ErrorStateCode.FORBIDDEN}`, `fullScreen={false}`) kèm nút quay về trang chủ `/` (giữ nguyên URL và Sidebar để UX mượt)
-- [ ] Cập nhật `src/constants/layout.constant.ts`, `src/layouts/main-layout.tsx` và `src/components/layout/menu-search-dialog.tsx`: gắn metadata `requiredPermissions` cho `/users` (`users.read`) và `/roles` (`roles.read`) để tự động ẩn khỏi Sidebar và hộp tìm kiếm nhanh khi người dùng không đủ quyền
-- [ ] Gắn `<PermissionRoute>` bảo vệ route `/roles` (`roles.read`) và `/users` (`users.read`) trong `src/app.tsx`
+- [x] Nâng cấp `src/hooks/auth/use-auth.ts` dùng lại `src/lib/rbac.ts` để expose thêm `hasAnyPermission`, `hasAllPermissions`, `hasAnyRole`
+- [x] Tạo `src/components/auth/permission-gate.tsx` (`rfce`) phục vụ ẩn/hiện hoặc render fallback cho nút bấm / khối UI theo quyền/vai trò
+- [x] Tạo `src/components/auth/permission-route.tsx` (`rfce`) bảo vệ route con bên trong `MainLayout`; khi người dùng truy cập URL trái phép sẽ hiển thị `ErrorState` (`code={ErrorStateCode.FORBIDDEN}`, `fullScreen={false}`) kèm nút quay về trang chủ `/` (giữ nguyên URL và Sidebar để UX mượt)
+- [x] Cập nhật `src/constants/routes.constant.ts` (`ROUTE_REQUIRED_PERMISSIONS`), `src/constants/layout.constant.ts`, `src/layouts/main-layout.tsx` và `src/components/layout/menu-search-dialog.tsx`: gắn metadata `requiredPermissions` cho `/users` (`users.read`) và `/roles` (`roles.read`) để tự động ẩn khỏi Sidebar và hộp tìm kiếm nhanh khi người dùng không đủ quyền
+- [x] Gắn `<PermissionRoute>` bảo vệ route `/roles` (`roles.read`) và `/users` (`users.read`) trong `src/app.tsx`
 
 ### Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles`) ([chi tiết](./phase-3.md))
 - [ ] Thay thế `PageInDevelopment` trong `src/pages/roles/roles.tsx` bằng trang Quản lý Vai trò chuẩn `PageContainer` + `ProCard` + semantic tokens (`DESIGN.md`)
