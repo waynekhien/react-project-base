@@ -1,6 +1,6 @@
 # Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò
 
-- **Trạng thái:** `[ ]` Chưa thực hiện
+- **Trạng thái:** `[x]` Đã hoàn thành và kiểm chứng
 - **Quay lại:** [Tổng quan & Tiến độ Module Roles](./overview.md)
 
 ---
@@ -43,7 +43,7 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
 ## 3. Checklist đầu việc chi tiết
 
 ### 3.1. Zod v4 Schema Factory (`src/schemas/role.schema.ts`)
-- [ ] **Tạo `src/schemas/role.schema.ts`**
+- [x] **Tạo `src/schemas/role.schema.ts`**
   - *Công việc:*
     - Export `createCreateRoleSchema(translate: ValidationTranslator)`:
       - `code`: `z.string().trim().min(1, translate('roleCodeRequired')).max(ROLE_FIELD_LIMITS.CODE_MAX_LENGTH, ...).transform((val) => val.toLowerCase())` hoặc giữ input `string` rồi kiểm tra regex sau khi lowercase/trim (lưu ý tránh `.transform` làm lệch `z.input` / `z.output` bằng cách chuẩn hóa trong `onChange` hoặc `.refine` kết hợp normalize ở `buildPayload` để `z.input === z.output` mượt mà với `zodResolver`!).
@@ -54,7 +54,7 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
     - Suy diễn type: `RoleFormValues = z.infer<ReturnType<typeof createCreateRoleSchema>>` (có thể dùng chung 1 `RoleFormValues` với `mode: 'create' | 'edit'` để form gọn và nhất quán).
 
 ### 3.2. Custom Hook quản lý Form (`src/hooks/role/use-role-form.ts`)
-- [ ] **Tạo `src/hooks/role/use-role-form.ts`**
+- [x] **Tạo `src/hooks/role/use-role-form.ts`**
   - *Công việc:*
     - Tham số rõ ràng: `{ mode: RoleFormMode; role?: RoleItem; canReadPermissions: boolean; onSuccess: (savedRole: RoleItem) => void; onRoleNotFound?: () => void }`.
     - Chọn schema theo `mode` (`create` vs `edit`), memoize theo `translateValidation`.
@@ -67,13 +67,13 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
     - Gọi `useRevalidateFormOnLocaleChange`.
 
 ### 3.3. Component Ma trận Phân quyền (`RolePermissionMatrix` & `RolePermissionGroupCard`)
-- [ ] **Tạo `src/pages/roles/components/role-permission-group-card.tsx`** (`rfce`, 1 component/file)
+- [x] **Tạo `src/pages/roles/components/role-permission-group-card.tsx`** (`rfce`, 1 component/file)
   - *Công việc:*
     - Hiển thị 1 nhóm quyền (ví dụ: `Users`, `Roles`, `Permissions`, hoặc tên module viết hoa chữ cái đầu nếu là module mở rộng).
     - Header nhóm: Checkbox chọn/bỏ chọn cả nhóm hỗ trợ trạng thái **`indeterminate`** (khi chọn 1 phần) + nhãn tên nhóm + badge đếm `selectedCount / totalCount` (`tabular-nums`).
     - Body nhóm: danh sách checkbox từng quyền hiển thị tên quyền (`permission.name`), mã quyền (`font-mono text-xs text-foreground-muted`) và mô tả ngắn (`permission.description`).
     - Hỗ trợ `disabled` đồng bộ khi vai trò bị khóa sửa quyền (`admin`) hoặc đang submit.
-- [ ] **Tạo `src/pages/roles/components/role-permission-matrix.tsx`** (`rfce`, 1 component/file)
+- [x] **Tạo `src/pages/roles/components/role-permission-matrix.tsx`** (`rfce`, 1 component/file)
   - *Công việc:*
     - Props controlled tích hợp `<Controller name="permissionCodes">`: `value: readonly string[]`, `onChange: (nextCodes: string[]) => void`, `permissions: readonly PermissionItem[]`, `isLoading: boolean`, `isError: boolean`, `onRetry?: () => void`, `disabled?: boolean`, `disabledReason?: string`, `canReadPermissions: boolean`.
     - Nếu `!canReadPermissions`: hiển thị `<Alert type="warning" showIcon ... />` giải thích tài khoản hiện tại thiếu quyền `permissions.read` nên không thể xem/thay đổi danh sách quyền (vẫn sửa được tên & mô tả nếu đang Edit).
@@ -82,7 +82,7 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
     - Render danh sách `<RolePermissionGroupCard>` từ `groupPermissionsByModule(filteredPermissions)` dùng implicit return trong `.map()` với `key={group.moduleKey}`.
 
 ### 3.4. Drawer Tạo mới / Chỉnh sửa Vai trò (`src/pages/roles/components/role-form-drawer.tsx`)
-- [ ] **Tạo `src/pages/roles/components/role-form-drawer.tsx`** (`rfce`)
+- [x] **Tạo `src/pages/roles/components/role-form-drawer.tsx`** (`rfce`)
   - *Công việc:*
     - Props rõ ràng: `open`, `mode` (`RoleFormMode.CREATE | RoleFormMode.EDIT`), `roleId: string | null`, `onClose`, `onSuccess?: (savedRole: RoleItem) => void`.
     - Khi `mode === EDIT`: nạp dữ liệu mới nhất qua `useQuery(roleDetailQueryOptions(roleId, open && mode === EDIT))` (đảm bảo không sửa dữ liệu cũ bị stale).
@@ -97,7 +97,7 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
     - Footer Drawer cố định: nút **Hủy** (`disabled={isSubmitting}`) và nút **Tạo vai trò** / **Lưu thay đổi** (`type="primary"`, `htmlType="submit"`, `form={ROLE_FORM_ID}`, `loading={isSubmitting}`, `disabled={isSubmitting || (isEdit && !isDirty)}`).
 
 ### 3.5. Luồng Xóa Vai trò & Nối hoàn chỉnh vào `src/pages/roles/roles.tsx`
-- [ ] **Cập nhật `src/pages/roles/roles.tsx`**
+- [x] **Cập nhật `src/pages/roles/roles.tsx`**
   - *Công việc:*
     - Quản lý state cho `RoleFormDrawer` (`formState: { open: boolean; mode: RoleFormMode; roleId: string | null }`) và `ConfirmModal` xóa (`roleToDelete: RoleItem | null`).
     - Kết nối nút **Tạo vai trò** trên `PageContainer`, nút **Chỉnh sửa** / **Xóa** trên `RoleTable` và trong `RoleDetailDrawer`.
@@ -116,6 +116,8 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
 
 | Loại | Đường dẫn | Vai trò |
 | :--- | :--- | :--- |
+| Sửa | `src/constants/rbac.constant.ts` | Bổ sung `RoleFormMode`, `ROLE_FORM_ID`, cấu hình Drawer form & TextArea |
+| Sửa | `src/locales/{en,vi}/roles.json` & `validation.json` | Bổ sung keys i18n cho form, ma trận quyền, modal xóa và 5 keys validate role |
 | Mới | `src/schemas/role.schema.ts` | Zod v4 schema factories (`createCreateRoleSchema`, `createUpdateRoleSchema`) & `RoleFormValues` |
 | Mới | `src/hooks/role/use-role-form.ts` | Hook quản lý form tạo/sửa vai trò, build payload an toàn cho `admin`/`PATCH`, map lỗi server |
 | Mới | `src/pages/roles/components/role-permission-group-card.tsx` | Card 1 nhóm quyền có checkbox `indeterminate` (`rfce`) |
@@ -127,11 +129,11 @@ Hoàn thiện toàn bộ luồng ghi dữ liệu (Create / Update / Delete) cho 
 
 ## 5. Tiêu chí hoàn thành Phase 4
 
-- [ ] Tạo mới vai trò tùy chỉnh (có quyền và không có quyền) hoạt động trơn tru; gửi trùng `code` hiển thị lỗi ngay dưới ô `code` (`409 role_already_exists`); nhập sai regex hoặc để trống bị chặn validate ngay tại client.
-- [ ] Chỉnh sửa vai trò tùy chỉnh cập nhật đúng `name`, `description` (kể cả xóa trắng gửi `null`), và `permissionCodes` (kể cả gỡ hết gửi `[]`), tuyệt đối không gửi `code` trong request `PATCH`.
-- [ ] Chỉnh sửa vai trò hệ thống **`admin`**: ma trận quyền bị khóa kèm giải thích; bấm Lưu chỉ gửi `{ name, description }` (không có key `permissionCodes`) và lưu thành công `200 OK`.
-- [ ] Chỉnh sửa vai trò hệ thống **`user`**: sửa được cả `name`, `description` lẫn `permissionCodes`.
-- [ ] Tài khoản có `roles.update` nhưng không có `permissions.read`: không bắn request lỗi `403` tới `/admin/roles/permissions`, vẫn chỉnh sửa tên/mô tả vai trò an toàn mà không làm mất quyền hiện tại của vai trò.
-- [ ] Xóa vai trò tùy chỉnh hiển thị `ConfirmModal` cảnh báo tác động lên người dùng đang mang vai trò, xóa thành công (`204`) và cập nhật lại bảng ngay lập tức.
-- [ ] Đổi ngôn ngữ trong lúc form đang hiển thị lỗi client làm đổi ngôn ngữ thông báo lỗi tức thì mà không làm mất lỗi server.
-- [ ] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.
+- [x] Tạo mới vai trò tùy chỉnh (có quyền và không có quyền) hoạt động trơn tru; gửi trùng `code` hiển thị lỗi ngay dưới ô `code` (`409 role_already_exists`); nhập sai regex hoặc để trống bị chặn validate ngay tại client.
+- [x] Chỉnh sửa vai trò tùy chỉnh cập nhật đúng `name`, `description` (kể cả xóa trắng gửi `null`), và `permissionCodes` (kể cả gỡ hết gửi `[]`), tuyệt đối không gửi `code` trong request `PATCH`.
+- [x] Chỉnh sửa vai trò hệ thống **`admin`**: ma trận quyền bị khóa kèm giải thích; bấm Lưu chỉ gửi `{ name, description }` (không có key `permissionCodes`) và lưu thành công `200 OK`.
+- [x] Chỉnh sửa vai trò hệ thống **`user`**: sửa được cả `name`, `description` lẫn `permissionCodes`.
+- [x] Tài khoản có `roles.update` nhưng không có `permissions.read`: không bắn request lỗi `403` tới `/admin/roles/permissions`, vẫn chỉnh sửa tên/mô tả vai trò an toàn mà không làm mất quyền hiện tại của vai trò.
+- [x] Xóa vai trò tùy chỉnh hiển thị `ConfirmModal` cảnh báo tác động lên người dùng đang mang vai trò, xóa thành công (`204`) và cập nhật lại bảng ngay lập tức.
+- [x] Đổi ngôn ngữ trong lúc form đang hiển thị lỗi client làm đổi ngôn ngữ thông báo lỗi tức thì mà không làm mất lỗi server.
+- [x] `yarn lint` và `yarn build` pass với `0 warnings, 0 errors`.

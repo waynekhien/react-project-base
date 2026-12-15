@@ -5,7 +5,10 @@
     "edit": "Edit",
     "delete": "Delete",
     "refresh": "Refresh",
-    "resetFilters": "Reset filters"
+    "resetFilters": "Reset filters",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "saveChanges": "Save changes"
   },
   "filters": {
     "searchPlaceholder": "Search by role name, code, description, or permission...",
@@ -53,6 +56,34 @@
     "userDefaultNoticeDescription": "Automatically assigned to newly registered accounts. This role cannot be deleted, though its details and permissions can be updated.",
     "emptyPermissions": "This role has no administrative permissions assigned yet.",
     "loadErrorTitle": "Unable to load role details"
+  },
+  "form": {
+    "createTitle": "Create new role",
+    "editTitle": "Edit role",
+    "codeLabel": "Role code",
+    "codePlaceholder": "e.g. editor, content_manager",
+    "codeHelp": "Must start with a lowercase letter and contain only lowercase letters, numbers, underscores, or hyphens.",
+    "codeReadonlyHint": "Role code cannot be changed after creation.",
+    "nameLabel": "Role name",
+    "namePlaceholder": "e.g. Content Editor",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Briefly describe the purpose and scope of this role...",
+    "permissionsLabel": "Permissions",
+    "permissionsSearchPlaceholder": "Search permissions by name, code, or description...",
+    "permissionsSearchAriaLabel": "Search permissions",
+    "selectedSummary": "{{selected}} / {{total}} selected",
+    "adminPermissionsLockedTitle": "Administrator permissions are locked",
+    "adminPermissionsLockedNotice": "The default admin role always retains all system permissions. You can still update its display name and description.",
+    "missingPermissionsReadTitle": "Permission catalog unavailable",
+    "missingPermissionsReadNotice": "Your account does not have the permissions.read permission, so permissions cannot be viewed or modified. Existing role permissions will remain unchanged.",
+    "permissionsLoadError": "Unable to load system permissions. Please try again.",
+    "emptyPermissionsSearch": "No matching permissions found"
+  },
+  "deleteModal": {
+    "title": "Delete role \"{{name}}\"?",
+    "subtitle": "This action cannot be undone. Role \"{{code}}\" will be permanently removed and automatically unassigned from any users who currently have it.",
+    "confirmText": "Delete role",
+    "success": "Deleted role \"{{name}}\" successfully"
   },
   "permissions": {
     "modules": {

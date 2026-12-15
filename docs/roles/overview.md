@@ -20,7 +20,7 @@ Quy ước trạng thái:
 - [x] [Phase 1 — Nền tảng RBAC FE: Types, Constants, Endpoints, Query Keys & TanStack Query Services](./phase-1.md)
 - [x] [Phase 2 — Hạ tầng Phân quyền Dùng chung: `useAuth` nâng cao, `PermissionRoute`, `PermissionGate` & Lọc Menu/Search](./phase-2.md)
 - [x] [Phase 3 — Giao diện Danh sách & Chi tiết Vai trò (`/roles` + `RoleDetailDrawer` + URL Filter `nuqs`)](./phase-3.md)
-- [ ] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
+- [x] [Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền (`RolePermissionMatrix`) & Xóa Vai trò](./phase-4.md)
 - [ ] [Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End (FE ↔ BE)](./phase-5.md)
 
 ---
@@ -50,11 +50,12 @@ Quy ước trạng thái:
 - [x] Đăng ký sớm namespace `I18N_NAMESPACES.ROLES` (`src/locales/{en,vi}/roles.json`) để toàn bộ UI Phase 3 không có bất kỳ chuỗi hiển thị cứng nào
 
 ### Phase 4 — Tạo mới, Chỉnh sửa, Ma trận Phân quyền & Xóa Vai trò ([chi tiết](./phase-4.md))
-- [ ] Tạo Zod v4 schema factory tại `src/schemas/role.schema.ts` (`createCreateRoleSchema`, `createUpdateRoleSchema`) khớp 100% quy tắc BE (`code` max 50 + `/^[a-z][a-z0-9_-]*$/`, `name` max 100, `description` optional, `permissionCodes` mảng chuỗi duy nhất)
-- [ ] Tạo custom hook `src/hooks/role/use-role-form.ts` tích hợp `react-hook-form`, `zodResolver`, `useRevalidateFormOnLocaleChange`, `applyServerFormErrors` (`409 role_already_exists` → gắn vào `code`; `422` → map `details`), và **tự động loại bỏ `code` và (khi sửa `admin`) loại bỏ hoàn toàn `permissionCodes` khỏi payload `PATCH`**
-- [ ] Xây dựng component Ma trận Phân quyền `src/pages/roles/components/role-permission-matrix.tsx` & `role-permission-group-card.tsx` (`rfce`, 1 component/file): tải danh mục từ `GET /admin/roles/permissions` (chỉ gọi khi có `permissions.read`), gom nhóm tự động theo `<module>`, hỗ trợ chọn/bỏ chọn từng nhóm (`indeterminate`) + chọn/bỏ chọn toàn bộ + lọc nhanh quyền; khóa read-only kèm banner giải thích khi sửa role `admin` hoặc khi thiếu quyền `permissions.read`
-- [ ] Xây dựng `src/pages/roles/components/role-form-drawer.tsx` (`Drawer` tái sử dụng cho cả Tạo mới & Chỉnh sửa) có cảnh báo chống mất dữ liệu khi đang chỉnh sửa hoặc khóa đóng khi đang submit
-- [ ] Tích hợp luồng Xóa vai trò bằng `ConfirmModal` (`variant={ConfirmModalVariant.DANGER}`) kèm cảnh báo gỡ vai trò khỏi người dùng đang mang vai trò đó (`ON DELETE CASCADE`), khóa nút khi `isPending` và xử lý lỗi `400 system_role_protected` / `404 role_not_found`
+- [x] Tạo Zod v4 schema factory tại `src/schemas/role.schema.ts` (`createCreateRoleSchema`, `createUpdateRoleSchema`) khớp 100% quy tắc BE (`code` max 50 + `/^[a-z][a-z0-9_-]*$/`, `name` max 100, `description` optional, `permissionCodes` mảng chuỗi duy nhất)
+- [x] Tạo custom hook `src/hooks/role/use-role-form.ts` tích hợp `react-hook-form`, `zodResolver`, `useRevalidateFormOnLocaleChange`, `applyServerFormErrors` (`409 role_already_exists` → gắn vào `code`; `404 permission_not_found` → gắn vào `permissionCodes`; `422` → map `details`), và **tự động loại bỏ `code` và (khi sửa `admin` hoặc thiếu `permissions.read`) loại bỏ hoàn toàn `permissionCodes` khỏi payload `PATCH`**
+- [x] Xây dựng component Ma trận Phân quyền `src/pages/roles/components/role-permission-matrix.tsx` & `role-permission-group-card.tsx` (`rfce`, 1 component/file): tải danh mục từ `GET /admin/roles/permissions` (chỉ gọi khi có `permissions.read`), gom nhóm tự động theo `<module>`, hỗ trợ chọn/bỏ chọn từng nhóm (`indeterminate`) + chọn/bỏ chọn toàn bộ + lọc nhanh quyền; khóa read-only kèm banner giải thích khi sửa role `admin` hoặc khi thiếu quyền `permissions.read`
+- [x] Xây dựng `src/pages/roles/components/role-form-drawer.tsx` (`Drawer` tái sử dụng cho cả Tạo mới & Chỉnh sửa) khóa đóng khi đang submit và tự đồng bộ lại dữ liệu khi mở/đóng
+- [x] Tích hợp luồng Xóa vai trò bằng `ConfirmModal` (`variant={ConfirmModalVariant.DANGER}`) kèm cảnh báo gỡ vai trò khỏi người dùng đang mang vai trò đó (`ON DELETE CASCADE`), khóa nút khi `isPending` và xử lý lỗi `400 system_role_protected` / `404 role_not_found` / `403 resource_forbidden`
+- [x] Đồng bộ đầy đủ keys i18n cho form, ma trận quyền, modal xóa (`src/locales/{en,vi}/roles.json`) và 5 keys validate role (`src/locales/{en,vi}/validation.json`)
 
 ### Phase 5 — Đa ngôn ngữ (`en` / `vi`), Theme/Responsive & Kiểm chứng End-to-End ([chi tiết](./phase-5.md))
 - [ ] Bổ sung namespace `I18N_NAMESPACES.ROLES = 'roles'` vào `src/constants/i18n.constant.ts`, `src/lib/i18n.ts` và tạo cặp từ điển song ngữ `src/locales/en/roles.json` & `src/locales/vi/roles.json` (khớp 1-1 keys & placeholders `{{...}}`), cùng các key validate mới trong `src/locales/{en,vi}/validation.json`

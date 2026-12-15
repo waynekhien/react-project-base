@@ -19,5 +19,10 @@
   "descriptionMaxLength": "Giới thiệu tối đa {{max}} ký tự",
   "dateOfBirthInvalid": "Ngày sinh không hợp lệ",
   "dateOfBirthMin": "Ngày sinh phải từ năm {{minYear}} trở đi",
-  "dateOfBirthFuture": "Ngày sinh không được lớn hơn ngày hiện tại"
+  "dateOfBirthFuture": "Ngày sinh không được lớn hơn ngày hiện tại",
+  "roleCodeRequired": "Vui lòng nhập mã vai trò",
+  "roleCodeMaxLength": "Mã vai trò tối đa {{max}} ký tự",
+  "roleCodeInvalid": "Mã vai trò phải bắt đầu bằng chữ cái thường và chỉ gồm chữ thường, chữ số, dấu gạch dưới hoặc gạch ngang",
+  "roleNameRequired": "Vui lòng nhập tên vai trò",
+  "roleNameMaxLength": "Tên vai trò tối đa {{max}} ký tự"
 }

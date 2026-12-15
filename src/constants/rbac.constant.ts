@@ -79,10 +79,21 @@ export const ROLE_FILTER_TYPE_LIST = [
   RoleFilterType.CUSTOM,
 ] as const
 
+export const RoleFormMode = {
+  CREATE: 'create',
+  EDIT: 'edit',
+} as const
+
+export type RoleFormMode = (typeof RoleFormMode)[keyof typeof RoleFormMode]
+
+export const ROLE_FORM_ID = 'role-management-form'
+
 export const ROLE_UI_CONFIG = {
   TABLE_PAGE_SIZE: 10,
   TABLE_MAX_VISIBLE_MODULES: 3,
   DETAIL_DRAWER_SIZE: 'min(560px, 100vw)',
+  FORM_DRAWER_SIZE: 'min(680px, 100vw)',
+  DESCRIPTION_TEXTAREA_ROWS: 3,
 } as const
 
 export const ROLE_QUERY_STALE_TIME_MS = {

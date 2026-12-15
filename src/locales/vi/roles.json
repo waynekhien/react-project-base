@@ -5,7 +5,10 @@
     "edit": "Chỉnh sửa",
     "delete": "Xóa",
     "refresh": "Làm mới",
-    "resetFilters": "Xóa bộ lọc"
+    "resetFilters": "Xóa bộ lọc",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "saveChanges": "Lưu thay đổi"
   },
   "filters": {
     "searchPlaceholder": "Tìm theo tên, mã vai trò, mô tả hoặc mã quyền...",
@@ -53,6 +56,34 @@
     "userDefaultNoticeDescription": "Được gán tự động cho tài khoản mới đăng ký. Không thể xóa vai trò này nhưng có thể cập nhật thông tin và danh sách quyền.",
     "emptyPermissions": "Vai trò này chưa được gán quyền quản trị nào.",
     "loadErrorTitle": "Không thể tải chi tiết vai trò"
+  },
+  "form": {
+    "createTitle": "Tạo vai trò mới",
+    "editTitle": "Chỉnh sửa vai trò",
+    "codeLabel": "Mã vai trò",
+    "codePlaceholder": "Ví dụ: editor, content_manager",
+    "codeHelp": "Bắt đầu bằng chữ cái thường, chỉ gồm chữ thường, chữ số, dấu gạch dưới (_) hoặc gạch ngang (-).",
+    "codeReadonlyHint": "Không thể thay đổi mã vai trò sau khi đã tạo.",
+    "nameLabel": "Tên vai trò",
+    "namePlaceholder": "Ví dụ: Biên tập viên nội dung",
+    "descriptionLabel": "Mô tả",
+    "descriptionPlaceholder": "Mô tả ngắn gọn chức năng và phạm vi của vai trò này...",
+    "permissionsLabel": "Danh sách quyền",
+    "permissionsSearchPlaceholder": "Tìm quyền theo tên, mã quyền hoặc mô tả...",
+    "permissionsSearchAriaLabel": "Tìm kiếm quyền",
+    "selectedSummary": "Đã chọn {{selected}} / {{total}}",
+    "adminPermissionsLockedTitle": "Quyền của vai trò quản trị được khóa",
+    "adminPermissionsLockedNotice": "Vai trò admin mặc định luôn giữ toàn bộ quyền hệ thống. Bạn vẫn có thể cập nhật tên hiển thị và mô tả.",
+    "missingPermissionsReadTitle": "Không thể xem danh mục quyền",
+    "missingPermissionsReadNotice": "Tài khoản hiện tại không có quyền permissions.read nên không thể xem hoặc chỉnh sửa danh sách quyền. Các quyền hiện có của vai trò sẽ được giữ nguyên.",
+    "permissionsLoadError": "Không thể tải danh mục quyền hệ thống. Vui lòng thử lại.",
+    "emptyPermissionsSearch": "Không tìm thấy quyền phù hợp"
+  },
+  "deleteModal": {
+    "title": "Xóa vai trò \"{{name}}\"?",
+    "subtitle": "Hành động này không thể hoàn tác. Vai trò \"{{code}}\" sẽ bị xóa vĩnh viễn và tự động gỡ khỏi tất cả người dùng đang được gán vai trò này.",
+    "confirmText": "Xóa vai trò",
+    "success": "Đã xóa vai trò \"{{name}}\" thành công"
   },
   "permissions": {
     "modules": {
